@@ -1,0 +1,204 @@
+// 图鉴数据自动同步：从 xinggu.i7f.cn 公开接口拉取（菜谱/友邻/花卉/星海/兑换码）
+// 用法：
+//   node scripts/sync-data.mjs            只同步有变化的
+//   node scripts/sync-data.mjs --force    强制重写
+//   node scripts/sync-data.mjs --dry      只看会改什么
+// 说明：这些接口都带 version 字段，版本没变就跳过，避免无意义写盘。
+import fs from "node:fs/promises"
+import path from "node:path"
+
+const ROOT = path.resolve(import.meta.dirname, "..")
+const CODEX = path.join(ROOT, "data", "codex")
+const STATE = path.join(CODEX, "sync-state.json")
+const UA = "planet-plugin/0.9 (data sync; low rate)"
+const BASE = "https://xinggu.i7f.cn/api"
+
+const args = process.argv.slice(2)
+const FORCE = args.includes("--force")
+const DRY = args.includes("--dry")
+
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
+
+async function getJSON(p, retries = 2) {
+  for (let i = 0; i <= retries; i++) {
+    const ac = new AbortController()
+    const timer = setTimeout(() => ac.abort(), 25000)
+    try {
+      const r = await fetch(`${BASE}${p}`, { headers: { "User-Agent": UA }, signal: ac.signal })
+      if (!r.ok) throw new Error(`HTTP ${r.status}`)
+      const j = await r.json()
+      if (j?.code !== 0) throw new Error(`接口返回 code=${j?.code}`)
+      return j.data
+    } catch (e) {
+      if (i === retries) throw e
+      await new Promise((r) => setTimeout(r, 1200 * (i + 1)))
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+}
+
+async function readState() {
+  try {
+    return JSON.parse(await fs.readFile(STATE, "utf8"))
+  } catch {
+    return { versions: {}, updatedAt: "" }
+  }
+}
+
+async function writeJSON(file, data) {
+  if (DRY) {
+    log(`[dry] 会写入 ${path.relative(ROOT, file)}（${JSON.stringify(data).length} 字节）`)
+    return
+  }
+  await fs.mkdir(path.dirname(file), { recursive: true })
+  await fs.writeFile(file, JSON.stringify(data, null, 1), "utf8")
+}
+
+/** 菜谱：xinggu 字段已经很接近，做一次映射 */
+function mapRecipes(d) {
+  const items = (d.recipes || []).map((r) => ({
+    name: r.name,
+    category: r.type ? `${r.type}菜` : "",
+    cooker: r.kitchen || "",
+    stamina: r.strength ?? null,
+    quality: r.quality || "",
+    level: r.level ?? null,
+    cuisine: r.cuisine || "",
+    buff: r.buff?.name ? `${r.buff.name}${r.buff.tier ? `（${r.buff.tier}）` : ""}` : null,
+    neighbor: r.neighbor || null,
+    miracle: Boolean(r.miracle),
+    tags: r.tags || [],
+    ingredients: (r.ingredients || []).map((i) => ({ names: i.names || [], quality: i.quality || null, note: i.note || null })),
+    description: r.description || "",
+    image: r.image || "",
+    details: r.supplement?.details || null
+  }))
+  return { version: d.version ?? null, count: items.length, items }
+}
+
+function mapNeighbors(d) {
+  const items = (d.neighbors || []).map((n) => ({
+    id: n.id,
+    name: n.name,
+    origin: n.origin || "",
+    birthday: n.birthday || "",
+    job: n.job || "",
+    intro_title: n.intro_title || "",
+    intro_text: n.intro_text || "",
+    avatar: n.avatar || "",
+    portrait: n.portrait || "",
+    likes: n.likes || [],
+    dislikes: n.dislikes || [],
+    goodwill: n.goodwill || [],
+    abilities: n.abilities || [],
+    recipes: n.recipes || [],
+    maps: n.maps || [],
+    details: n.supplement?.details || null
+  }))
+  return { version: d.version ?? null, count: items.length, items }
+}
+
+function mapFlowers(d) {
+  const flowers = (d.flowers || []).map((f) => ({
+    id: f.id,
+    name: f.name,
+    family: f.family || "",
+    colors: f.colors || [],
+    grade: f.grade || "",
+    area: f.area || "",
+    icon: f.icon || "",
+    details: f.supplement?.details || null
+  }))
+  const crossbreed = (d.recipes || []).map((c) => ({
+    id: c.id,
+    family: c.family || "",
+    parent1: c.parent1 || "",
+    parent2: c.parent2 || "",
+    result: c.result || "",
+    grade: c.grade || ""
+  }))
+  return { version: d.version ?? null, flowerCount: flowers.length, crossbreedCount: crossbreed.length, flowers, crossbreed }
+}
+
+function mapStarsea(d) {
+  const regions = (d.maps || []).map((m) => ({
+    id: m.code,
+    name: m.name,
+    note: m.note || null,
+    image: m.image || "",
+    thumb: m.thumb || "",
+    islands: (m.points || m.islets || m.islands || []).map((i) => ({
+      id: i.id,
+      name: i.name,
+      type: i.type || "",
+      note: i.note || "",
+      specialty: Array.isArray(i.specialty) ? i.specialty.join("、") : i.specialty || "",
+      creatures: (i.creatures || []).map((x) => (typeof x === "string" ? x : x?.name)).filter(Boolean).join("、"),
+      trees: (i.trees || []).map((x) => (typeof x === "string" ? x : x?.name)).filter(Boolean).join("、"),
+      flowers: (i.flowers || []).map((x) => (typeof x === "string" ? x : x?.name)).filter(Boolean).join("、")
+    })),
+    encounters: (m.encounters || []).map((e) => ({ name: e.name, id: e.id, avatar: e.avatar || "" }))
+  }))
+  return { version: d.version ?? null, regions, maps: regions, species: d.species || [], notes: d.notes || {}, point_types: d.point_types || [] }
+}
+
+const JOBS = [
+  { key: "recipes", path: "/recipes", file: "recipes.json", map: mapRecipes, label: "菜谱" },
+  { key: "neighbors", path: "/neighbors", file: "neighbors.json", map: mapNeighbors, label: "友邻" },
+  { key: "flowers", path: "/flowers", file: "flowers.json", map: mapFlowers, label: "花卉" },
+  { key: "starsea", path: "/starsea", file: "island-maps.json", map: mapStarsea, label: "星屿" }
+]
+
+const state = await readState()
+const summary = []
+let changed = 0
+
+for (const job of JOBS) {
+  try {
+    const data = await getJSON(job.path)
+    const mapped = job.map(data)
+    const prev = state.versions?.[job.key]
+    const same = prev != null && prev === mapped.version && !FORCE
+    if (same) {
+      log(`= ${job.label} 版本未变（v${mapped.version}），跳过`)
+      summary.push(`${job.label} 未变`)
+      continue
+    }
+    await writeJSON(path.join(CODEX, job.file), mapped)
+    state.versions = { ...(state.versions || {}), [job.key]: mapped.version }
+    changed++
+    const count = mapped.count ?? mapped.flowerCount ?? (mapped.maps || []).length
+    log(`✓ ${job.label} 已更新 v${prev ?? "?"} → v${mapped.version}（${count} 条）`)
+    summary.push(`${job.label} 更新到 v${mapped.version}`)
+  } catch (err) {
+    log(`✗ ${job.label} 同步失败：${err.message}`)
+    summary.push(`${job.label} 失败：${err.message}`)
+  }
+  await new Promise((r) => setTimeout(r, 400))
+}
+
+// 兑换码（单独存，不参与图鉴索引）
+try {
+  const codes = await getJSON("/redeem-codes")
+  const list = (codes.items || []).map((c) => ({
+    code: c.code,
+    reward: c.reward || "",
+    scope: c.scope || "",
+    expiry: c.expiry || "",
+    note: c.note || ""
+  }))
+  await writeJSON(path.join(CODEX, "codes.json"), { count: list.length, items: list, instructions: codes.instructions || [] })
+  summary.push(`兑换码 ${list.length} 条`)
+} catch (err) {
+  summary.push(`兑换码失败：${err.message}`)
+}
+
+if (!DRY) {
+  state.updatedAt = new Date().toISOString()
+  state.changed = changed
+  await fs.writeFile(STATE, JSON.stringify(state, null, 1), "utf8")
+}
+
+log(`完成：${changed} 项有更新`)
+console.log(summary.join(" | "))

@@ -1,0 +1,348 @@
+# planet-plugin · 星布谷地助手
+
+《星布谷地》（Petit Planet）的 Yunzai 插件，提供图鉴查询与米游社个人数据查询。
+
+适用于 **TRSS-Yunzai** 与 **Yunzai-Bot**，纯 JavaScript，无第三方依赖。
+
+---
+
+## 功能
+
+### 图鉴查询
+
+| 指令 | 说明 |
+| --- | --- |
+| `p图鉴 <名称>` | 跨图鉴查找，物品 / 生物 / 花卉 / 菜谱 / 作物 / 友邻 |
+| `p物品 <名称>` | 物品详情：品质、套装、获取方式 |
+| `p生物 <名称>` | 生物详情：栖息地、季节、时间、天气 |
+| `p服装 <名称>` | 服饰与发型 |
+| `p作物 <名称>` | 作物：生长时间、产量 |
+| `p花卉 <名称>` | 花卉详情与杂交来源 |
+| `p菜谱 <名称>` | 菜谱详情；查不到菜名时按食材反查 |
+| `p友邻 <名称>` | 友邻档案：生日、职业、故事 |
+| `p好感 <名称>` | 同 `p友邻` |
+
+### 图鉴整表
+
+`p海洋生物列表`　`p海岸生物列表`　`p陆地生物列表`　`p生物列表`　`p物品列表`　`p家具列表`　`p服饰列表`　`p发型列表`　`p花卉列表`　`p菜谱列表`　`p友邻列表`　`p作物列表`
+
+均支持追加页码，例如 `p家具列表 2`。
+
+### 星屿
+
+| 指令 | 说明 |
+| --- | --- |
+| `p星屿列表` | 三个区域的全部星屿 |
+| `p星屿 <名称>` | 单岛产出与所在区域 |
+| `p星屿特产 <名称>` | 反查哪座岛产出该特产 |
+
+### 米游社
+
+| 指令 | 说明 |
+| --- | --- |
+| `p绑定ck <Cookie>` | 绑定米游社 Cookie，自动同步星布谷地角色 |
+| `p解绑ck` | 解绑 |
+| `p名片` | 星球名片：入住天数、露卡树等级、房屋评分、友邻、万象收藏 |
+| `p资料 [uid]` | 同 `p名片`，可指定他人 UID |
+| `p战绩 [uid]` | 同 `p资料` |
+| `p签到` | 星布谷地每日签到 |
+| `p签到奖励` | 本月签到奖励日历 |
+
+### 兑换码
+
+| 指令 | 说明 |
+| --- | --- |
+| `p兑换码` | 全部可用兑换码，标注来源 |
+| `p兑换码 <码>` | 查询单个兑换码 |
+| `p兑换 <码>` | 兑换单个 |
+| `p一键兑换` | 逐个兑换所有未使用过的码 |
+
+### 其他
+
+| 指令 | 说明 |
+| --- | --- |
+| `p帮助` | 指令帮助（出图） |
+| `p同步数据` | 手动触发图鉴数据同步（管理员） |
+
+### 指令前缀
+
+以下前缀任选，效果相同：
+
+```
+p   P   planet   Planet   #星布   #星布谷地   #星谷   #杏鲍菇
+```
+
+例如 `p帮助`、`planet帮助`、`#星布帮助` 等价。
+
+---
+
+## 安装
+
+进入 Yunzai 根目录：
+
+```bash
+git clone https://github.com/<你的用户名>/planet-plugin.git ./plugins/planet-plugin
+```
+
+重启 Yunzai 即可。插件无 npm 依赖，不需要 `pnpm install`。
+
+首次启动会自动生成 `config/config.yaml`。
+
+---
+
+## 配置
+
+编辑 `plugins/planet-plugin/config/config.yaml`：
+
+```yaml
+enabled: true          # 是否启用
+priority: 720          # 插件优先级
+
+render:
+  enabled: true        # 关闭后只回纯文本
+  timeout: 20000       # 截图超时（毫秒）
+  fallbackText: true   # 渲染失败回退文本
+  scale: 2             # 清晰度倍率
+  cache: false         # 结果缓存
+
+sync:
+  enabled: true             # 图鉴数据自动同步
+  cron: "0 10 4 * * ?"      # 每天 04:10
+
+mys:
+  cookie: ""        # 直接填米游社 Cookie
+  cookieFile: ""    # 或指向 cookie 文件
+  cookieDir: ""     # 或指向 cookie 目录
+```
+
+`mys` 三项留空时，插件会自动读取本机 Yunzai 已绑定的米游社账号。
+
+---
+
+## 接口说明
+
+### 一、米游社官方接口
+
+所有请求需要携带 Cookie。部分接口还需要 `DS` 签名。
+
+#### DS 签名
+
+```
+salt = xV8v4Qu54lUKrEYFZkJhB8cuOh9Asafs
+DS   = md5(`salt=${salt}&t=${timestamp}&r=${random}&b=${body}&q=${query}`)
+DS2  = md5(`salt=${salt}&t=${timestamp}&r=${random}&b=${body}&q=${query}`)  // 新版走 DS2
+```
+
+#### 1. 查询账号下绑定的游戏角色
+
+```
+GET https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie?game_biz=hyg_cn
+```
+
+- 只需 Cookie，**不需要 DS**
+- 返回 `data.list[]`，星布谷地角色满足 `game_biz = hyg_cn`、`region = prod_gf_cn`（露卡之心）
+
+#### 2. 游戏名片卡
+
+```
+GET https://api-takumi-record.mihoyo.com/game_record/card/wapi/getGameRecordCard?uid=<ltuid>
+```
+
+- 路径是 `card/wapi`，写成 `card/api` 会返回 `-10001`
+- 返回 `data.list[]`，取 `game_id = 10` 的那张
+- `data[]` 是 `{ name, value }` 数组，含：入住天数 / 入住友邻数 / 万象收藏完成度 / 房屋评分
+
+#### 3. 角色基础信息
+
+```
+GET https://api-takumi.mihoyo.com/event/game_record_hyg/api/hyg/role/basicInfo?uid=<uid>&region=<region>
+```
+
+返回头像、昵称、星系（1 = 禾夏，2 = 塔法）、主星球名、露卡树等级、累计登录天数、在线状态。
+
+> 参数名必须是 `uid` 和 `region`。写成 `role_id` / `server` 会返回 `-400005 参数错误`。
+
+#### 4. 星球名片（友邻与收藏）
+
+```
+GET https://api-takumi.mihoyo.com/event/game_record_hyg/api/hyg/index?uid=<uid>&region=<region>
+```
+
+返回：
+
+- `npc_list[]` — 友邻名称、好感等级、官方头像
+- `codex` — 六类收藏（动物 / 植物 / 食物 / 家具 / 服饰 / 材料）、总进度、收藏值
+
+#### 5. 签到
+
+```
+GET  https://api-takumi.mihoyo.com/event/luna/info?lang=zh-cn&region=<region>&act_id=e202611241658231&uid=<uid>
+GET  https://api-takumi.mihoyo.com/event/luna/home?lang=zh-cn&act_id=e202611241658231
+POST https://api-takumi.mihoyo.com/event/luna/sign
+     body: { lang, act_id, region, uid }
+```
+
+请求头需要额外带 `x-rpc-signgame: hyg`，否则会判定为无效活动。
+
+#### 6. 兑换码
+
+```
+POST https://hyg-sdk.mihoyo.com/common/apicdkey/api/webExchangeCdkeyRisk
+     body: { cdkey, game_biz: "hyg_cn", region: "prod_gf_cn", uid, lang: "zh-cn" }
+```
+
+- **不需要 DS 签名**
+- 请求头：`x-rpc-app_id: bll8iq97cem8`、`x-rpc-client_type: 5`、`x-rpc-game_biz: hyg_cn`
+- 风控接口异常时回退到 `.../webExchangeCdkey`
+
+返回码含义：
+
+| retcode | 含义 |
+| --- | --- |
+| `0` | 兑换成功 |
+| `-2017` / `-2018` | 兑换码已被使用 |
+| `-2001` | 兑换码已过期 |
+| `-2003` / `-2004` | 无效兑换码 |
+| `-1071` / `-100` | Cookie 失效 |
+
+同一账号连续兑换会触发冷却，`p一键兑换` 因此每个码之间间隔 6 秒。
+
+---
+
+### 二、图鉴数据接口
+
+图鉴数据来自公开的社区图鉴站，接口返回 JSON 且带 `version` 字段，版本未变时同步脚本会跳过写入。
+
+| 接口 | 内容 |
+| --- | --- |
+| `GET https://xinggu.i7f.cn/api/recipes` | 菜谱、厨具、食材、风味 |
+| `GET https://xinggu.i7f.cn/api/neighbors` | 友邻档案、喜好、能力 |
+| `GET https://xinggu.i7f.cn/api/flowers` | 花卉与杂交配方 |
+| `GET https://xinggu.i7f.cn/api/starsea` | 星屿地图、岛屿产出、物种 |
+| `GET https://xinggu.i7f.cn/api/redeem-codes` | 兑换码 |
+
+同步脚本会把结果转成插件内部格式，写入 `data/codex/`。
+
+图标不落盘，直接引用图鉴站返回的图片直链，因此数据目录只有文本，约 9 MB。
+
+---
+
+## 数据同步
+
+### 自动
+
+`config.yaml` 里 `sync.enabled: true` 时，每天按 `sync.cron` 自动执行一次。
+
+### 手动
+
+```bash
+node scripts/sync-data.mjs           # 只同步有变化的
+node scripts/sync-data.mjs --force   # 强制重写
+node scripts/sync-data.mjs --dry     # 预览会改什么
+```
+
+或在群里发 `p同步数据`（管理员）。
+
+同步状态记录在 `data/codex/sync-state.json`，包含各域版本号与更新时间。
+
+---
+
+## 视觉风格
+
+所有卡片共用同一套设计系统，定义在 `src/render/theme.js`。
+
+色板：
+
+| 用途 | 颜色 |
+| --- | --- |
+| 页面底色 | `#f0edd9` |
+| 顶栏 | `#4b433e` |
+| 面板渐变 | `#c8d28b` → `#aebc6e` |
+| 卡纸 | `#fff9e8` |
+| 强调金 | `#d6ad35` |
+
+面板的层次由四层叠加构成：
+
+1. 渐变底 `linear-gradient(145deg, #c8d28b, #aebc6e)`
+2. 内嵌白环 `inset 0 0 0 3px rgba(255,255,255,.12)`
+3. 半透明内层 `::before inset:18px` + `rgba(255,249,211,.19)`
+4. 径向高光 `::after` 椭圆 `radial-gradient` + `rotate(-18deg)`
+
+字号以星球名片（522 宽）为基准，按画布宽度等比换算：
+
+| 元素 | 名片 | 1180 宽卡片 |
+| --- | --- | --- |
+| 区块标题 | 22px | 50px |
+| 正文 | 17px | 36px |
+| 列表名 | 20px | 44px |
+| 页标题 | 22px | 70px |
+
+星球名片固定 522 宽，按游戏内个人名片版式排版，不使用通用外壳。
+
+---
+
+## 目录结构
+
+```
+planet-plugin/
+├── index.js                 插件入口，动态加载 apps/
+├── apps/
+│   ├── codex.js             图鉴、星屿、兑换码查询
+│   ├── help.js              帮助
+│   ├── mys.js               米游社：绑定、名片、签到、兑换
+│   └── sync.js              数据同步与定时任务
+├── src/
+│   ├── app/base.js          插件基类：前缀解析、出图、文本回退
+│   ├── codex/store.js       图鉴数据索引
+│   ├── config/config.js     配置读取
+│   ├── mys/account.js       米游社账号与 Cookie 管理
+│   ├── mys/hygApi.js        米游社接口封装
+│   └── render/
+│       ├── theme.js         设计系统与通用外壳
+│       ├── shoot.js         调用宿主渲染器截图
+│       ├── profileCard.js   星球名片
+│       ├── codexCard.js     图鉴详情与列表
+│       ├── codeCard.js      兑换码
+│       ├── helpCard.js      帮助
+│       └── cards.js         空结果
+├── data/codex/              图鉴数据
+├── resources/img/official/  头像与图标运行时缓存
+├── scripts/
+│   ├── sync-data.mjs        数据同步
+│   ├── install.mjs          安装到指定目录
+│   └── fetch-cute-font.mjs  可选字体下载
+└── config/default.yaml      默认配置
+```
+
+---
+
+## 常见问题
+
+**渲染失败，只收到文字**
+
+插件通过宿主渲染器出图。若宿主的 puppeteer 不可用，会自动回退纯文本。检查 Yunzai 启动日志里是否有渲染器报错。
+
+**`p名片` 提示未绑定**
+
+先发 `p绑定ck <Cookie>`。Cookie 需要包含 `ltoken` 与 `ltuid`，建议私聊发送。
+
+**名片显示的是别人的数据**
+
+`p绑定ck` 按 QQ 号隔离存储，存在 `data/bind.json`。若曾用其他方式绑定过，发 `p解绑ck` 后重新绑定。
+
+**图鉴数据不全**
+
+发 `p同步数据` 或执行 `node scripts/sync-data.mjs --force`。
+
+---
+
+## 声明
+
+- 本项目为玩家自制的非官方工具，与米哈游无关。
+- 图鉴数据来自公开社区图鉴站，为玩家共建内容，数值以游戏内实际显示为准。
+- 插件只读取你自己账号的数据，不做登录、不绕过风控、不修改游戏内容。
+- 请勿用于商业用途。
+
+## 许可
+
+MIT

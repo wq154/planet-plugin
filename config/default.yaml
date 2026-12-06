@@ -1,0 +1,37 @@
+# 星布谷地插件 · 默认配置
+# 首次启动时若 config/config.yaml 不存在，会自动复制本文件生成一份。
+# 修改 config/config.yaml 后需重启 Yunzai 生效。
+
+# 是否启用插件
+enabled: true
+
+# 插件优先级，数字越小越先处理
+priority: 720
+
+render:
+  # 关闭后所有指令只回纯文本
+  enabled: true
+  # 截图超时（毫秒），超时回退纯文本
+  timeout: 20000
+  # 渲染失败时是否回退纯文本
+  fallbackText: true
+  # 清晰度倍率，2 为高清
+  scale: 2
+  # 同一份 HTML 的结果缓存，默认关闭
+  cache: false
+
+sync:
+  # 图鉴数据自动同步（菜谱 / 友邻 / 花卉 / 星屿 / 兑换码）
+  enabled: true
+  # 定时任务 cron（秒 分 时 日 月 周）
+  cron: "0 10 4 * * ?"
+
+# 米游社账号。留空时会自动读取本机 Yunzai 已绑定的账号，
+# 也可以通过指令 p绑定ck 单独绑定。
+mys:
+  # 直接填米游社 Cookie（需含 ltoken / ltuid）
+  cookie: ""
+  # 或指向一个 cookie 文件（纯字符串、单行文本、YAML 均可，绝对路径）
+  cookieFile: ""
+  # 或指向一个 cookie 目录（兼容 xiaoyao-cvs-plugin 的 yaml 目录）
+  cookieDir: ""

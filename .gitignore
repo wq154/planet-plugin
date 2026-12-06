@@ -1,0 +1,15 @@
+# 运行时生成或本地开发产物，不入库
+node_modules/
+config/config.yaml
+temp/
+test/
+*.log
+
+# 运行时数据
+data/cdk-used.json
+data/bind.json
+data/feedback.jsonl
+resources/img/official/npc/*
+resources/img/official/player/*
+!resources/img/official/npc/.gitkeep
+!resources/img/official/player/.gitkeep

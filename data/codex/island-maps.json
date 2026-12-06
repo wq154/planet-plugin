@@ -1,0 +1,7303 @@
+{
+ "version": "12",
+ "regions": [
+  {
+   "id": "H83",
+   "name": "禾夏H83区",
+   "note": null,
+   "image": "https://xinggu.i7f.cn/media/catalog-png/starsea/map/H83.png",
+   "thumb": "https://xinggu.i7f.cn/media/catalog-png/starsea/H83/%E7%A6%BE%E5%A4%8FH83%E5%8C%BA.png",
+   "islands": [
+    {
+     "id": 1,
+     "name": "由此前往塔法T31区",
+     "type": "StarDoor",
+     "note": "通往其他星球的门",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 2,
+     "name": "迷途小屋之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "苹果树、李树、银杏树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 3,
+     "name": "滩岸小憩之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "苹果树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 4,
+     "name": "海滨之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "苹果树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 5,
+     "name": "屏水小聚之屿",
+     "type": "SPFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼、海鱼",
+     "trees": "苹果树",
+     "flowers": "风铃草"
+    },
+    {
+     "id": 6,
+     "name": "转角湖心露屿",
+     "type": "Fish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼",
+     "trees": "苹果树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 7,
+     "name": "金秋麦浪之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "银杏树",
+     "flowers": "向日葵"
+    },
+    {
+     "id": 8,
+     "name": "篝话之屿",
+     "type": "SeaFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "海鱼",
+     "trees": "苹果树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 9,
+     "name": "禾夏H83区",
+     "type": "Station",
+     "note": "",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 10,
+     "name": "灰矿之屿",
+     "type": "Ore",
+     "note": "",
+     "specialty": "流金石/石英/铁矿/碎石",
+     "creatures": "昆虫",
+     "trees": "李树",
+     "flowers": "风铃草"
+    },
+    {
+     "id": 11,
+     "name": "心海之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "李树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 12,
+     "name": "识蒜之屿",
+     "type": "Crops",
+     "note": "",
+     "specialty": "大蒜",
+     "creatures": "河鱼",
+     "trees": "苹果树",
+     "flowers": "风铃草"
+    },
+    {
+     "id": 13,
+     "name": "竹夜之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "竹子",
+     "creatures": "河鱼、昆虫",
+     "trees": "竹子",
+     "flowers": "雏菊"
+    },
+    {
+     "id": 14,
+     "name": "花园灌木之屿",
+     "type": "TidesStar",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "李树",
+     "flowers": "雏菊"
+    },
+    {
+     "id": 15,
+     "name": "由此前往沐雪季·禾夏H84区",
+     "type": "StarDoor",
+     "note": "通往其他星球的门",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    }
+   ],
+   "encounters": [
+    {
+     "name": "伊佐奇",
+     "id": 2,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/896a3397cf3a383cabad09ea2ebb07ee7a0f55d9163165caae090502ccdd852b.png"
+    },
+    {
+     "name": "多杰朗",
+     "id": 3,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/75185b69ac3270b5b526606fda0e5887d77f0d8ef6977155cf7e3e5ee65b4639.png"
+    },
+    {
+     "name": "蛮蛮",
+     "id": 4,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a6f93c12be0b0ac07313c002d86553caa6757ece061806e955fe818322f42013.png"
+    }
+   ]
+  },
+  {
+   "id": "H84",
+   "name": "沐雪季·禾夏H84区",
+   "note": null,
+   "image": "https://xinggu.i7f.cn/media/catalog-png/starsea/map/H84.png",
+   "thumb": "https://xinggu.i7f.cn/media/catalog-png/starsea/H84/%E6%B2%90%E9%9B%AA%E5%AD%A3%C2%B7%E7%A6%BE%E5%A4%8FH84%E5%8C%BA.png",
+   "islands": [
+    {
+     "id": 16,
+     "name": "由此前往禾夏H83区",
+     "type": "StarDoor",
+     "note": "通往其他星球的门",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 17,
+     "name": "矿山之屿",
+     "type": "Ore",
+     "note": "",
+     "specialty": "流金石/石英/铁矿/碎石",
+     "creatures": "昆虫",
+     "trees": "杉树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 18,
+     "name": "夜泊之屿",
+     "type": "SPFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼、海鱼",
+     "trees": "李树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 19,
+     "name": "桥栈迷踪露屿",
+     "type": "TidesStar",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "苹果树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 20,
+     "name": "夜栀之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "苹果树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 21,
+     "name": "沐雪季·禾夏H84区",
+     "type": "Station",
+     "note": "",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 22,
+     "name": "莓果之屿",
+     "type": "Crops",
+     "note": "",
+     "specialty": "蓝莓",
+     "creatures": "河鱼、昆虫",
+     "trees": "李树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 23,
+     "name": "竹音流水之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "竹子",
+     "creatures": "河鱼、昆虫",
+     "trees": "竹子",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 24,
+     "name": "峡湾之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "苹果树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 25,
+     "name": "流水湖心之屿",
+     "type": "Fish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼",
+     "trees": "苹果树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 26,
+     "name": "镜泊之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "迎客松",
+     "creatures": "河鱼、昆虫",
+     "trees": "迎客松",
+     "flowers": "风铃草"
+    },
+    {
+     "id": 27,
+     "name": "风车小港之屿",
+     "type": "SeaFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "海鱼",
+     "trees": "李树、苹果树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 28,
+     "name": "夜影蜓风之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "苹果树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 29,
+     "name": "游园之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "李树",
+     "flowers": "风铃草"
+    }
+   ],
+   "encounters": [
+    {
+     "name": "热贝尔",
+     "id": 8,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/59491151c7c315732aadfbe0befb99dd994387d77a53313791fa5326651dcd44.png"
+    },
+    {
+     "name": "绵朵莉",
+     "id": 9,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5c30bcba40b788359a92b7a4846228b28eb28657538818362624e1375eab8d0b.png"
+    },
+    {
+     "name": "鹤玉",
+     "id": 10,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4ee1b361b415ca1cb3c83917257642152b1eb2f86b04ac85fbec0a21601d7e39.png"
+    }
+   ]
+  },
+  {
+   "id": "T31",
+   "name": "塔法T31区",
+   "note": null,
+   "image": "https://xinggu.i7f.cn/media/catalog-png/starsea/map/T31.png",
+   "thumb": "https://xinggu.i7f.cn/media/catalog-png/starsea/T31/%E5%A1%94%E6%B3%95T31%E5%8C%BA.png",
+   "islands": [
+    {
+     "id": 30,
+     "name": "火龙果乡之屿",
+     "type": "Crops",
+     "note": "",
+     "specialty": "火龙果",
+     "creatures": "河鱼、昆虫",
+     "trees": "芒果树、牛油果树",
+     "flowers": "向日葵"
+    },
+    {
+     "id": 31,
+     "name": "望洋之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "芒果",
+     "creatures": "河鱼、昆虫",
+     "trees": "龙血树",
+     "flowers": "大花马齿苋"
+    },
+    {
+     "id": 32,
+     "name": "步梯向阳之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "火龙果",
+     "creatures": "河鱼、昆虫",
+     "trees": "芒果树、牛油果树",
+     "flowers": "向日葵、百子莲"
+    },
+    {
+     "id": 33,
+     "name": "港岸之屿",
+     "type": "SeaFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "海鱼",
+     "trees": "牛油果树",
+     "flowers": "百子莲"
+    },
+    {
+     "id": 34,
+     "name": "夜市之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "牛油果树",
+     "flowers": "美人蕉"
+    },
+    {
+     "id": 35,
+     "name": "塔法T31区",
+     "type": "Station",
+     "note": "",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 36,
+     "name": "矿谷之屿",
+     "type": "Ore",
+     "note": "",
+     "specialty": "流金石/石英/铁矿",
+     "creatures": "昆虫",
+     "trees": "芒果树",
+     "flowers": "大花马齿苋"
+    },
+    {
+     "id": 37,
+     "name": "流瀑之屿",
+     "type": "Fish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼",
+     "trees": "芒果树",
+     "flowers": "向日葵、美人蕉"
+    },
+    {
+     "id": 38,
+     "name": "陶罐之屿",
+     "type": "SPFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼、海鱼",
+     "trees": "牛油果树、龙血树",
+     "flowers": "向日葵、大花马齿苋"
+    },
+    {
+     "id": 39,
+     "name": "灰崖蓝洞之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "牛油果树",
+     "flowers": "百子莲"
+    },
+    {
+     "id": 40,
+     "name": "仙人忘星之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "仙人掌",
+     "creatures": "河鱼、昆虫",
+     "trees": "仙人掌",
+     "flowers": "美人蕉"
+    },
+    {
+     "id": 41,
+     "name": "栅栏小圈露屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "芒果树、牛油果树",
+     "flowers": "向日葵"
+    },
+    {
+     "id": 42,
+     "name": "陶罐花池露屿",
+     "type": "TidesStar",
+     "note": "该星屿9种花均有，但每种只有1~2朵。",
+     "specialty": "",
+     "creatures": "河鱼",
+     "trees": "牛油果树",
+     "flowers": "美人蕉、大花马齿苋、百子莲"
+    },
+    {
+     "id": 43,
+     "name": "由此前往禾夏H83区",
+     "type": "StarDoor",
+     "note": "通往其他星球的门",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    }
+   ],
+   "encounters": [
+    {
+     "name": "萨飞里",
+     "id": 5,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8ec7a443f459aaf988e28b98a3cda65b70aa4ebcbe8de173c8cbbd7db81bcd90.png"
+    },
+    {
+     "name": "哈佩诺",
+     "id": 6,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4121b1f74035ac6f2aca33436a206b463c24102d597596b619fc22b20cbf392e.png"
+    },
+    {
+     "name": "缇卡",
+     "id": 7,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/182203b4ec863cde4d95d3ca6da908bc43f7dadd61c77cfe396ec1dd7935c6d9.png"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  {
+   "id": "H83",
+   "name": "禾夏H83区",
+   "note": null,
+   "image": "https://xinggu.i7f.cn/media/catalog-png/starsea/map/H83.png",
+   "thumb": "https://xinggu.i7f.cn/media/catalog-png/starsea/H83/%E7%A6%BE%E5%A4%8FH83%E5%8C%BA.png",
+   "islands": [
+    {
+     "id": 1,
+     "name": "由此前往塔法T31区",
+     "type": "StarDoor",
+     "note": "通往其他星球的门",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 2,
+     "name": "迷途小屋之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "苹果树、李树、银杏树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 3,
+     "name": "滩岸小憩之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "苹果树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 4,
+     "name": "海滨之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "苹果树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 5,
+     "name": "屏水小聚之屿",
+     "type": "SPFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼、海鱼",
+     "trees": "苹果树",
+     "flowers": "风铃草"
+    },
+    {
+     "id": 6,
+     "name": "转角湖心露屿",
+     "type": "Fish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼",
+     "trees": "苹果树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 7,
+     "name": "金秋麦浪之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "银杏树",
+     "flowers": "向日葵"
+    },
+    {
+     "id": 8,
+     "name": "篝话之屿",
+     "type": "SeaFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "海鱼",
+     "trees": "苹果树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 9,
+     "name": "禾夏H83区",
+     "type": "Station",
+     "note": "",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 10,
+     "name": "灰矿之屿",
+     "type": "Ore",
+     "note": "",
+     "specialty": "流金石/石英/铁矿/碎石",
+     "creatures": "昆虫",
+     "trees": "李树",
+     "flowers": "风铃草"
+    },
+    {
+     "id": 11,
+     "name": "心海之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "李树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 12,
+     "name": "识蒜之屿",
+     "type": "Crops",
+     "note": "",
+     "specialty": "大蒜",
+     "creatures": "河鱼",
+     "trees": "苹果树",
+     "flowers": "风铃草"
+    },
+    {
+     "id": 13,
+     "name": "竹夜之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "竹子",
+     "creatures": "河鱼、昆虫",
+     "trees": "竹子",
+     "flowers": "雏菊"
+    },
+    {
+     "id": 14,
+     "name": "花园灌木之屿",
+     "type": "TidesStar",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "李树",
+     "flowers": "雏菊"
+    },
+    {
+     "id": 15,
+     "name": "由此前往沐雪季·禾夏H84区",
+     "type": "StarDoor",
+     "note": "通往其他星球的门",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    }
+   ],
+   "encounters": [
+    {
+     "name": "伊佐奇",
+     "id": 2,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/896a3397cf3a383cabad09ea2ebb07ee7a0f55d9163165caae090502ccdd852b.png"
+    },
+    {
+     "name": "多杰朗",
+     "id": 3,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/75185b69ac3270b5b526606fda0e5887d77f0d8ef6977155cf7e3e5ee65b4639.png"
+    },
+    {
+     "name": "蛮蛮",
+     "id": 4,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a6f93c12be0b0ac07313c002d86553caa6757ece061806e955fe818322f42013.png"
+    }
+   ]
+  },
+  {
+   "id": "H84",
+   "name": "沐雪季·禾夏H84区",
+   "note": null,
+   "image": "https://xinggu.i7f.cn/media/catalog-png/starsea/map/H84.png",
+   "thumb": "https://xinggu.i7f.cn/media/catalog-png/starsea/H84/%E6%B2%90%E9%9B%AA%E5%AD%A3%C2%B7%E7%A6%BE%E5%A4%8FH84%E5%8C%BA.png",
+   "islands": [
+    {
+     "id": 16,
+     "name": "由此前往禾夏H83区",
+     "type": "StarDoor",
+     "note": "通往其他星球的门",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 17,
+     "name": "矿山之屿",
+     "type": "Ore",
+     "note": "",
+     "specialty": "流金石/石英/铁矿/碎石",
+     "creatures": "昆虫",
+     "trees": "杉树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 18,
+     "name": "夜泊之屿",
+     "type": "SPFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼、海鱼",
+     "trees": "李树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 19,
+     "name": "桥栈迷踪露屿",
+     "type": "TidesStar",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "苹果树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 20,
+     "name": "夜栀之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "苹果树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 21,
+     "name": "沐雪季·禾夏H84区",
+     "type": "Station",
+     "note": "",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 22,
+     "name": "莓果之屿",
+     "type": "Crops",
+     "note": "",
+     "specialty": "蓝莓",
+     "creatures": "河鱼、昆虫",
+     "trees": "李树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 23,
+     "name": "竹音流水之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "竹子",
+     "creatures": "河鱼、昆虫",
+     "trees": "竹子",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 24,
+     "name": "峡湾之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "苹果树",
+     "flowers": "紫罗兰"
+    },
+    {
+     "id": 25,
+     "name": "流水湖心之屿",
+     "type": "Fish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼",
+     "trees": "苹果树",
+     "flowers": "小丽花"
+    },
+    {
+     "id": 26,
+     "name": "镜泊之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "迎客松",
+     "creatures": "河鱼、昆虫",
+     "trees": "迎客松",
+     "flowers": "风铃草"
+    },
+    {
+     "id": 27,
+     "name": "风车小港之屿",
+     "type": "SeaFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "海鱼",
+     "trees": "李树、苹果树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 28,
+     "name": "夜影蜓风之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "苹果树",
+     "flowers": "冰凌花"
+    },
+    {
+     "id": 29,
+     "name": "游园之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "李树",
+     "flowers": "风铃草"
+    }
+   ],
+   "encounters": [
+    {
+     "name": "热贝尔",
+     "id": 8,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/59491151c7c315732aadfbe0befb99dd994387d77a53313791fa5326651dcd44.png"
+    },
+    {
+     "name": "绵朵莉",
+     "id": 9,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5c30bcba40b788359a92b7a4846228b28eb28657538818362624e1375eab8d0b.png"
+    },
+    {
+     "name": "鹤玉",
+     "id": 10,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4ee1b361b415ca1cb3c83917257642152b1eb2f86b04ac85fbec0a21601d7e39.png"
+    }
+   ]
+  },
+  {
+   "id": "T31",
+   "name": "塔法T31区",
+   "note": null,
+   "image": "https://xinggu.i7f.cn/media/catalog-png/starsea/map/T31.png",
+   "thumb": "https://xinggu.i7f.cn/media/catalog-png/starsea/T31/%E5%A1%94%E6%B3%95T31%E5%8C%BA.png",
+   "islands": [
+    {
+     "id": 30,
+     "name": "火龙果乡之屿",
+     "type": "Crops",
+     "note": "",
+     "specialty": "火龙果",
+     "creatures": "河鱼、昆虫",
+     "trees": "芒果树、牛油果树",
+     "flowers": "向日葵"
+    },
+    {
+     "id": 31,
+     "name": "望洋之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "芒果",
+     "creatures": "河鱼、昆虫",
+     "trees": "龙血树",
+     "flowers": "大花马齿苋"
+    },
+    {
+     "id": 32,
+     "name": "步梯向阳之屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "火龙果",
+     "creatures": "河鱼、昆虫",
+     "trees": "芒果树、牛油果树",
+     "flowers": "向日葵、百子莲"
+    },
+    {
+     "id": 33,
+     "name": "港岸之屿",
+     "type": "SeaFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "海鱼",
+     "trees": "牛油果树",
+     "flowers": "百子莲"
+    },
+    {
+     "id": 34,
+     "name": "夜市之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "牛油果树",
+     "flowers": "美人蕉"
+    },
+    {
+     "id": 35,
+     "name": "塔法T31区",
+     "type": "Station",
+     "note": "",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    },
+    {
+     "id": 36,
+     "name": "矿谷之屿",
+     "type": "Ore",
+     "note": "",
+     "specialty": "流金石/石英/铁矿",
+     "creatures": "昆虫",
+     "trees": "芒果树",
+     "flowers": "大花马齿苋"
+    },
+    {
+     "id": 37,
+     "name": "流瀑之屿",
+     "type": "Fish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼",
+     "trees": "芒果树",
+     "flowers": "向日葵、美人蕉"
+    },
+    {
+     "id": 38,
+     "name": "陶罐之屿",
+     "type": "SPFish",
+     "note": "",
+     "specialty": "",
+     "creatures": "河鱼、海鱼",
+     "trees": "牛油果树、龙血树",
+     "flowers": "向日葵、大花马齿苋"
+    },
+    {
+     "id": 39,
+     "name": "灰崖蓝洞之屿",
+     "type": "Seafood",
+     "note": "",
+     "specialty": "",
+     "creatures": "海岸生物",
+     "trees": "牛油果树",
+     "flowers": "百子莲"
+    },
+    {
+     "id": 40,
+     "name": "仙人忘星之屿",
+     "type": "LocalSpecialties",
+     "note": "",
+     "specialty": "仙人掌",
+     "creatures": "河鱼、昆虫",
+     "trees": "仙人掌",
+     "flowers": "美人蕉"
+    },
+    {
+     "id": 41,
+     "name": "栅栏小圈露屿",
+     "type": "Insect",
+     "note": "",
+     "specialty": "",
+     "creatures": "昆虫",
+     "trees": "芒果树、牛油果树",
+     "flowers": "向日葵"
+    },
+    {
+     "id": 42,
+     "name": "陶罐花池露屿",
+     "type": "TidesStar",
+     "note": "该星屿9种花均有，但每种只有1~2朵。",
+     "specialty": "",
+     "creatures": "河鱼",
+     "trees": "牛油果树",
+     "flowers": "美人蕉、大花马齿苋、百子莲"
+    },
+    {
+     "id": 43,
+     "name": "由此前往禾夏H83区",
+     "type": "StarDoor",
+     "note": "通往其他星球的门",
+     "specialty": "",
+     "creatures": "",
+     "trees": "",
+     "flowers": ""
+    }
+   ],
+   "encounters": [
+    {
+     "name": "萨飞里",
+     "id": 5,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8ec7a443f459aaf988e28b98a3cda65b70aa4ebcbe8de173c8cbbd7db81bcd90.png"
+    },
+    {
+     "name": "哈佩诺",
+     "id": 6,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4121b1f74035ac6f2aca33436a206b463c24102d597596b619fc22b20cbf392e.png"
+    },
+    {
+     "name": "缇卡",
+     "id": 7,
+     "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/182203b4ec863cde4d95d3ca6da908bc43f7dadd61c77cfe396ec1dd7935c6d9.png"
+    }
+   ]
+  }
+ ],
+ "species": [
+  {
+   "id": 130,
+   "name": "向日葵双耳陶罐",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：向日葵双耳陶罐",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "绘有向日葵双耳陶罐的创想卡，用于学习如何制作向日葵双耳陶罐。\n\n向日葵系列家具，\n灼灼如初升的太阳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E5%90%91%E6%97%A5%E8%91%B5/%E5%90%91%E6%97%A5%E8%91%B5%E5%8F%8C%E8%80%B3%E9%99%B6%E7%BD%90.png",
+   "flower": null,
+   "points": [
+    2
+   ]
+  },
+  {
+   "id": 131,
+   "name": "向日葵拱门",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：向日葵拱门",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "绘有向日葵拱门的创想卡，用于学习如何制作向日葵拱门。\n\n向日葵系列家具，\n灼灼如初升的太阳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E5%90%91%E6%97%A5%E8%91%B5/%E5%90%91%E6%97%A5%E8%91%B5%E6%8B%B1%E9%97%A8.png",
+   "flower": null,
+   "points": [
+    13
+   ]
+  },
+  {
+   "id": 132,
+   "name": "向日葵流水池",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：向日葵流水池",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "绘有向日葵流水池的创想卡，用于学习如何制作向日葵流水池。\n\n向日葵系列家具，\n灼灼如初升的太阳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E5%90%91%E6%97%A5%E8%91%B5/%E5%90%91%E6%97%A5%E8%91%B5%E6%B5%81%E6%B0%B4%E6%B1%A0.png",
+   "flower": null,
+   "points": [
+    10
+   ]
+  },
+  {
+   "id": 133,
+   "name": "向日葵砖火炉",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：向日葵砖火炉",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "绘有向日葵砖火炉的创想卡，用于学习如何制作向日葵砖火炉。\n\n向日葵系列家具，\n灼灼如初升的太阳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E5%90%91%E6%97%A5%E8%91%B5/%E5%90%91%E6%97%A5%E8%91%B5%E7%A0%96%E7%81%AB%E7%82%89.png",
+   "flower": null,
+   "points": [
+    37
+   ]
+  },
+  {
+   "id": 134,
+   "name": "向日葵编织吊椅",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：向日葵编织吊椅",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "绘有向日葵编织吊椅的创想卡，用于学习如何制作向日葵编织吊椅。\n\n向日葵系列家具，\n灼灼如初升的太阳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E5%90%91%E6%97%A5%E8%91%B5/%E5%90%91%E6%97%A5%E8%91%B5%E7%BC%96%E7%BB%87%E5%90%8A%E6%A4%85.png",
+   "flower": null,
+   "points": [
+    11
+   ]
+  },
+  {
+   "id": 135,
+   "name": "向日葵路灯",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：向日葵路灯",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "绘有向日葵路灯的创想卡，用于学习如何制作向日葵路灯。\n\n向日葵系列家具，\n灼灼如初升的太阳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E5%90%91%E6%97%A5%E8%91%B5/%E5%90%91%E6%97%A5%E8%91%B5%E8%B7%AF%E7%81%AF.png",
+   "flower": null,
+   "points": [
+    8
+   ]
+  },
+  {
+   "id": 136,
+   "name": "向日葵遮阳伞",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：向日葵遮阳伞",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "绘有向日葵遮阳伞的创想卡，用于学习如何制作向日葵遮阳伞。\n\n向日葵系列家具，\n灼灼如初升的太阳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E5%90%91%E6%97%A5%E8%91%B5/%E5%90%91%E6%97%A5%E8%91%B5%E9%81%AE%E9%98%B3%E4%BC%9E.png",
+   "flower": null,
+   "points": [
+    40
+   ]
+  },
+  {
+   "id": 137,
+   "name": "拾穗心形挂饰",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗心形挂饰",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗心形挂饰的创想卡，用于学习如何制作拾穗心形挂饰。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E5%BF%83%E5%BD%A2%E6%8C%82%E9%A5%B0.png",
+   "flower": null,
+   "points": [
+    33
+   ]
+  },
+  {
+   "id": 138,
+   "name": "拾穗方桌",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗方桌",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗方桌的创想卡，用于学习如何制作拾穗方桌。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E6%96%B9%E6%A1%8C.png",
+   "flower": null,
+   "points": [
+    39
+   ]
+  },
+  {
+   "id": 139,
+   "name": "拾穗椅",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗椅",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗椅的创想卡，用于学习如何制作拾穗椅。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E6%A4%85.png",
+   "flower": null,
+   "points": [
+    34
+   ]
+  },
+  {
+   "id": 140,
+   "name": "拾穗路灯",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗路灯",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗路灯的创想卡，用于学习如何制作拾穗路灯。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E8%B7%AF%E7%81%AF.png",
+   "flower": null,
+   "points": [
+    36
+   ]
+  },
+  {
+   "id": 141,
+   "name": "拾穗长椅",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗长椅",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗长椅的创想卡，用于学习如何制作拾穗长椅。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E9%95%BF%E6%A4%85.png",
+   "flower": null,
+   "points": [
+    5
+   ]
+  },
+  {
+   "id": 142,
+   "name": "拾穗麦草垛",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗麦草垛",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗麦草垛的创想卡，用于学习如何制作拾穗麦草垛。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E9%BA%A6%E8%8D%89%E5%9E%9B.png",
+   "flower": null,
+   "points": [
+    38
+   ]
+  },
+  {
+   "id": 143,
+   "name": "拾穗黄昏墙纸",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗黄昏墙纸",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗黄昏墙纸的创想卡，用于学习如何制作拾穗黄昏墙纸。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E9%BB%84%E6%98%8F%E5%A2%99%E7%BA%B8.png",
+   "flower": null,
+   "points": [
+    4
+   ]
+  },
+  {
+   "id": 161,
+   "name": "拾穗黄昏秋千",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗黄昏秋千",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗黄昏秋千的创想卡，用于学习如何制作拾穗黄昏秋千。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E9%BB%84%E6%98%8F%E7%A7%8B%E5%8D%83.png",
+   "flower": null,
+   "points": [
+    32
+   ]
+  },
+  {
+   "id": 162,
+   "name": "拾穗麦草围栏",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗麦草围栏",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗麦草围栏的创想卡，用于学习如何制作拾穗麦草围栏。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E9%BA%A6%E8%8D%89%E5%9B%B4%E6%A0%8F.png",
+   "flower": null,
+   "points": [
+    41
+   ]
+  },
+  {
+   "id": 163,
+   "name": "拾穗阳伞",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：拾穗阳伞",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "绘有拾穗阳伞的创想卡，用于学习如何制作拾穗阳伞。\n\n麦田拾穗系列家具，\n将丰收的喜悦融入生活的每个时刻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E9%BA%A6%E7%94%B0%E6%8B%BE%E7%A9%97/%E6%8B%BE%E7%A9%97%E9%98%B3%E4%BC%9E.png",
+   "flower": null,
+   "points": [
+    6
+   ]
+  },
+  {
+   "id": 164,
+   "name": "向日葵水井",
+   "kind": "创想卡",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "创想卡：向日葵水井",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "绘有向日葵水井的创想卡，用于学习如何制作向日葵水井。\n\n向日葵系列家具，\n灼灼如初升的太阳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/furniture/%E5%90%91%E6%97%A5%E8%91%B5/%E5%90%91%E6%97%A5%E8%91%B5%E6%B0%B4%E4%BA%95.png",
+   "flower": null,
+   "points": [
+    3
+   ]
+  },
+  {
+   "id": 1,
+   "name": "疆星步甲",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "疆星步甲",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它是个冷酷无情的杀手，对它的猎物来说。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E7%96%86%E6%98%9F%E6%AD%A5%E7%94%B2.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14,
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 2,
+   "name": "独角仙",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "独角仙",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "威武的大角只用来和同类争斗。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E7%8B%AC%E8%A7%92%E4%BB%99.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14,
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 3,
+   "name": "晓褐蜻",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "晓褐蜻",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "贯彻“晓”之名，就连翅膀都是紫红色的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E6%99%93%E8%A4%90%E8%9C%BB.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14
+   ]
+  },
+  {
+   "id": 39,
+   "name": "藤豹大蚕蛾",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "藤豹大蚕蛾",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "藤豹大蚕蛾的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E8%97%A4%E8%B1%B9%E5%A4%A7%E8%9A%95%E8%9B%BE.png",
+   "flower": null,
+   "points": [
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 113,
+   "name": "红裙伪珍蛱蝶",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "红裙伪珍蛱蝶",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "长得像珍蛱蝶，所以叫伪珍蛱蝶。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E7%BA%A2%E8%A3%99%E4%BC%AA%E7%8F%8D%E8%9B%B1%E8%9D%B6.png",
+   "flower": null,
+   "points": [
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 122,
+   "name": "幽灵蛾",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "幽灵蛾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "可以确定的是，幽灵蛾是真实存在的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E5%B9%BD%E7%81%B5%E8%9B%BE.png",
+   "flower": null,
+   "points": [
+    31,
+    32
+   ]
+  },
+  {
+   "id": 4,
+   "name": "琉璃小灰蝶",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "琉璃小灰蝶",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "正面是“琉璃”，反面是“灰”。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E7%90%89%E7%92%83%E5%B0%8F%E7%81%B0%E8%9D%B6.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14,
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 5,
+   "name": "青带凤蝶",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "青带凤蝶",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "破茧而出之后，就没法再伪装树叶了。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E9%9D%92%E5%B8%A6%E5%87%A4%E8%9D%B6.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14,
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 147,
+   "name": "绿缘扁角叶甲",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "绿缘扁角叶甲",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "远看像是糖果，但请不要好奇舔一口。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E7%BB%BF%E7%BC%98%E6%89%81%E8%A7%92%E5%8F%B6%E7%94%B2.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14
+   ]
+  },
+  {
+   "id": 126,
+   "name": "黑紫蛱蝶",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "黑紫蛱蝶",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "黑紫蛱蝶的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E9%BB%91%E7%B4%AB%E8%9B%B1%E8%9D%B6.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14
+   ]
+  },
+  {
+   "id": 34,
+   "name": "帝王彩吉丁",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "帝王彩吉丁",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "其之大，仅仅相对昆虫而言。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E5%B8%9D%E7%8E%8B%E5%BD%A9%E5%90%89%E4%B8%81.png",
+   "flower": null,
+   "points": [
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 33,
+   "name": "大王花金龟",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "大王花金龟",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "喜欢糖分的大块头。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E5%A4%A7%E7%8E%8B%E8%8A%B1%E9%87%91%E9%BE%9F.png",
+   "flower": null,
+   "points": [
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 156,
+   "name": "猫头鹰环蝶",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "猫头鹰环蝶",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "在特定角度看，才会像猫头鹰。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E7%8C%AB%E5%A4%B4%E9%B9%B0%E7%8E%AF%E8%9D%B6.png",
+   "flower": null,
+   "points": [
+    31,
+    32
+   ]
+  },
+  {
+   "id": 6,
+   "name": "甘薯龟花金虫",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "甘薯龟花金虫",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它可以比金币还值钱。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E7%94%98%E8%96%AF%E9%BE%9F%E8%8A%B1%E9%87%91%E8%99%AB.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14,
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 7,
+   "name": "气步甲",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "气步甲",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它喷出来的怪味气体，的确算是……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E6%B0%94%E6%AD%A5%E7%94%B2.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14,
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 8,
+   "name": "霸王叶春蜓",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "霸王叶春蜓",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "凶猛的猎食方式，也很霸王。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E9%9C%B8%E7%8E%8B%E5%8F%B6%E6%98%A5%E8%9C%93.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14
+   ]
+  },
+  {
+   "id": 9,
+   "name": "两点赤锯锹",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "两点赤锯锹",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "它的锯子，锯不动树。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E4%B8%A4%E7%82%B9%E8%B5%A4%E9%94%AF%E9%94%B9.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14
+   ]
+  },
+  {
+   "id": 10,
+   "name": "网丝蛱蝶",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "网丝蛱蝶",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "它也可能是在伪装成经纬线。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E7%BD%91%E4%B8%9D%E8%9B%B1%E8%9D%B6.png",
+   "flower": null,
+   "points": [
+    2,
+    4,
+    7,
+    10,
+    13,
+    14
+   ]
+  },
+  {
+   "id": 36,
+   "name": "蓝大角花金龟",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "蓝大角花金龟",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "漂亮，所以价值高。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E8%93%9D%E5%A4%A7%E8%A7%92%E8%8A%B1%E9%87%91%E9%BE%9F.png",
+   "flower": null,
+   "points": [
+    30,
+    31,
+    32,
+    36,
+    40,
+    41
+   ]
+  },
+  {
+   "id": 38,
+   "name": "青山蜗牛",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "青山蜗牛",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "青山蜗牛的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E9%9D%92%E5%B1%B1%E8%9C%97%E7%89%9B.png",
+   "flower": null,
+   "points": [
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 158,
+   "name": "宝绿灰蝶",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "宝绿灰蝶",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "宝绿灰蝶的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E5%AE%9D%E7%BB%BF%E7%81%B0%E8%9D%B6.png",
+   "flower": null,
+   "points": [
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 159,
+   "name": "暴风雪豹纹守宫",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "暴风雪豹纹守宫",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "暴风雪豹纹守宫的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E6%9A%B4%E9%A3%8E%E9%9B%AA%E8%B1%B9%E7%BA%B9%E5%AE%88%E5%AE%AB.png",
+   "flower": null,
+   "points": [
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 41,
+   "name": "血红环瓢虫",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "血红环瓢虫",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "血红环瓢虫的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E8%A1%80%E7%BA%A2%E7%8E%AF%E7%93%A2%E8%99%AB.png",
+   "flower": null,
+   "points": [
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 37,
+   "name": "蓝额疏脉蜻",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "蓝额疏脉蜻",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "蓝额疏脉蜻的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E8%93%9D%E9%A2%9D%E7%96%8F%E8%84%89%E8%9C%BB.png",
+   "flower": null,
+   "points": [
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 35,
+   "name": "金斑黑花金龟",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "金斑黑花金龟",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "金斑黑花金龟的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E9%87%91%E6%96%91%E9%BB%91%E8%8A%B1%E9%87%91%E9%BE%9F.png",
+   "flower": null,
+   "points": [
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 40,
+   "name": "行军蚁",
+   "kind": "昆虫",
+   "kind_note": null,
+   "display_name": "行军蚁",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "行军蚁的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/insect/%E8%A1%8C%E5%86%9B%E8%9A%81.png",
+   "flower": null,
+   "points": [
+    17,
+    19,
+    22,
+    23,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": 14,
+   "name": "苹果树",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "苹果树",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "成熟的苹果树，\n会结出成熟的苹果。\n\n产物：苹果、原木",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E8%8B%B9%E6%9E%9C%E6%A0%91.png",
+   "flower": null,
+   "points": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    12,
+    19,
+    20,
+    24,
+    25,
+    27,
+    28
+   ]
+  },
+  {
+   "id": 15,
+   "name": "李树",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "李树",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "成熟的李树，\n会结出成熟的李子。\n\n产物：李子、原木",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E6%9D%8E%E6%A0%91.png",
+   "flower": null,
+   "points": [
+    2,
+    10,
+    11,
+    14,
+    18,
+    22,
+    27,
+    29
+   ]
+  },
+  {
+   "id": 16,
+   "name": "银杏树",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "银杏树",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "成熟的银杏树，\n会跟随季节变化而变色。\n\n产物：银杏木",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E9%93%B6%E6%9D%8F%E6%A0%91.png",
+   "flower": null,
+   "points": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": 26,
+   "name": "杉树",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "杉树",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "成熟的杉树，\n耐寒能力很强。产物：杉木",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E6%9D%89%E6%A0%91.png",
+   "flower": null,
+   "points": [
+    17
+   ]
+  },
+  {
+   "id": 27,
+   "name": "竹子",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "竹子",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "成熟的竹子，\n散发出了独特的清香。\n\n产物：竹子（杂物）、竹笋",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E7%AB%B9%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    13,
+    23
+   ]
+  },
+  {
+   "id": 28,
+   "name": "龙血树",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "龙血树",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "成熟的龙血树，\n龙血树的树盖，就像一把大伞。\n\n产物：龙血木",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E9%BE%99%E8%A1%80%E6%A0%91.png",
+   "flower": null,
+   "points": [
+    31,
+    38
+   ]
+  },
+  {
+   "id": 29,
+   "name": "芒果树",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "芒果树",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "成熟的芒果树，\n会结出成熟的芒果。\n\n产物：芒果、热木",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E8%8A%92%E6%9E%9C%E6%A0%91.png",
+   "flower": null,
+   "points": [
+    30,
+    32,
+    36,
+    37,
+    41
+   ]
+  },
+  {
+   "id": 30,
+   "name": "牛油果树",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "牛油果树",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "成熟的牛油果树，\n会结出成熟的牛油果。\n\n产物：牛油果、热木",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E7%89%9B%E6%B2%B9%E6%9E%9C%E6%A0%91.png",
+   "flower": null,
+   "points": [
+    30,
+    32,
+    33,
+    34,
+    38,
+    39,
+    41,
+    42
+   ]
+  },
+  {
+   "id": 31,
+   "name": "仙人掌",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "仙人掌",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "成熟的仙人掌，\n储存了大量水分。\n\n产物：仙人掌纤维、仙人掌果",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E4%BB%99%E4%BA%BA%E6%8E%8C.png",
+   "flower": null,
+   "points": [
+    40
+   ]
+  },
+  {
+   "id": 32,
+   "name": "迎客松",
+   "kind": "树木",
+   "kind_note": null,
+   "display_name": "迎客松",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "产物：寒松木",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/trees/%E8%BF%8E%E5%AE%A2%E6%9D%BE.png",
+   "flower": null,
+   "points": [
+    26
+   ]
+  },
+  {
+   "id": 55,
+   "name": "三色锦鲤",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "三色锦鲤",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "会不会带来好运，取决于好运的定义是什么。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E4%B8%89%E8%89%B2%E9%94%A6%E9%B2%A4.png",
+   "flower": null,
+   "points": [
+    5,
+    6,
+    12,
+    13
+   ]
+  },
+  {
+   "id": 56,
+   "name": "太阳鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "太阳鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它应该不希望自己可以刚好放在煎锅里。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E5%A4%AA%E9%98%B3%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    5,
+    6,
+    12,
+    30,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 53,
+   "name": "青鳉",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "青鳉",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "观赏青鳉的最好角度，是自上而下。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E9%9D%92%E9%B3%89.png",
+   "flower": null,
+   "points": [
+    5,
+    6,
+    12,
+    13,
+    18,
+    19,
+    22,
+    23,
+    25,
+    26,
+    30,
+    31,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 42,
+   "name": "薄荷炫彩灯鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "薄荷炫彩灯鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "薄荷炫彩灯鱼的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E8%96%84%E8%8D%B7%E7%82%AB%E5%BD%A9%E7%81%AF%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    18,
+    19,
+    22,
+    23,
+    25,
+    26
+   ]
+  },
+  {
+   "id": 58,
+   "name": "阴影钝鲈",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "阴影钝鲈",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "“光即是影”，阴影钝鲈也是一种太阳鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E9%98%B4%E5%BD%B1%E9%92%9D%E9%B2%88.png",
+   "flower": null,
+   "points": [
+    13,
+    18,
+    19,
+    22,
+    23,
+    25,
+    26,
+    31
+   ]
+  },
+  {
+   "id": 43,
+   "name": "伯氏妊丽鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "伯氏妊丽鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "伯氏妊丽鱼的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E4%BC%AF%E6%B0%8F%E5%A6%8A%E4%B8%BD%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    18,
+    19,
+    22,
+    23,
+    25,
+    26
+   ]
+  },
+  {
+   "id": 44,
+   "name": "带纹狗鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "带纹狗鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "带纹狗鱼的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E5%B8%A6%E7%BA%B9%E7%8B%97%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    18,
+    19,
+    22,
+    23,
+    25,
+    26
+   ]
+  },
+  {
+   "id": 145,
+   "name": "小盾鳢",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "小盾鳢",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "小盾鳢的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E5%B0%8F%E7%9B%BE%E9%B3%A2.png",
+   "flower": null,
+   "points": [
+    5,
+    6,
+    12,
+    13
+   ]
+  },
+  {
+   "id": 47,
+   "name": "黑珍珠鳉",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "黑珍珠鳉",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "让它孵化，要有水，也要有泥。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E9%BB%91%E7%8F%8D%E7%8F%A0%E9%B3%89.png",
+   "flower": null,
+   "points": [
+    30,
+    31,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 48,
+   "name": "红鲑",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "红鲑",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "红鲑在回到河流的时候，才会变成红色。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E7%BA%A2%E9%B2%91.png",
+   "flower": null,
+   "points": [
+    5,
+    6,
+    12,
+    19,
+    22,
+    23,
+    25,
+    26,
+    30,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 49,
+   "name": "红纹鳜",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "红纹鳜",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "长得好看，也不影响食用。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E7%BA%A2%E7%BA%B9%E9%B3%9C.png",
+   "flower": null,
+   "points": [
+    5,
+    6,
+    12,
+    13,
+    18,
+    19,
+    22,
+    23,
+    25,
+    26,
+    30,
+    31,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 51,
+   "name": "黄金鳉",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "黄金鳉",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "像黄金一样金灿灿，但卖不出黄金的价。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E9%BB%84%E9%87%91%E9%B3%89.png",
+   "flower": null,
+   "points": [
+    5,
+    6,
+    12,
+    13
+   ]
+  },
+  {
+   "id": 54,
+   "name": "青竹鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "青竹鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "脸红，是因为成熟，不是因为害羞。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E9%9D%92%E7%AB%B9%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    5,
+    6,
+    12,
+    13
+   ]
+  },
+  {
+   "id": 115,
+   "name": "银龙鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "银龙鱼",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "银龙鱼的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E9%93%B6%E9%BE%99%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    18,
+    19,
+    22,
+    25,
+    26
+   ]
+  },
+  {
+   "id": 116,
+   "name": "多鳞沙粒魟",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "多鳞沙粒魟",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "多鳞沙粒魟的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E5%A4%9A%E9%B3%9E%E6%B2%99%E7%B2%92%E9%AD%9F.png",
+   "flower": null,
+   "points": [
+    18,
+    19,
+    22,
+    25,
+    26
+   ]
+  },
+  {
+   "id": 119,
+   "name": "彩虹雷龙",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "彩虹雷龙",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "不爱动，也可以观赏。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E5%BD%A9%E8%99%B9%E9%9B%B7%E9%BE%99.png",
+   "flower": null,
+   "points": [
+    5,
+    6,
+    12,
+    13
+   ]
+  },
+  {
+   "id": 121,
+   "name": "蓝翼蓝珍珠",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "蓝翼蓝珍珠",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "胆子不大，领地意识很强。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E8%93%9D%E7%BF%BC%E8%93%9D%E7%8F%8D%E7%8F%A0.png",
+   "flower": null,
+   "points": [
+    30,
+    31,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 45,
+   "name": "帝王三间鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "帝王三间鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "幼鱼时期，就可一口吞下其他小鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E5%B8%9D%E7%8E%8B%E4%B8%89%E9%97%B4%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    30,
+    31,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 153,
+   "name": "暴君银板",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "暴君银板",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "“暴君”可能是虚有其名。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E6%9A%B4%E5%90%9B%E9%93%B6%E6%9D%BF.png",
+   "flower": null,
+   "points": [
+    31,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 123,
+   "name": "费氏舌鳎",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "费氏舌鳎",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "它有脊椎，涡虫没有。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E8%B4%B9%E6%B0%8F%E8%88%8C%E9%B3%8E.png",
+   "flower": null,
+   "points": [
+    13
+   ]
+  },
+  {
+   "id": 50,
+   "name": "花鳅",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "花鳅",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "观赏花鳅的同时，也可以练就非凡观察力。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E8%8A%B1%E9%B3%85.png",
+   "flower": null,
+   "points": [
+    13,
+    18,
+    31
+   ]
+  },
+  {
+   "id": 52,
+   "name": "七彩水晶旗",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "七彩水晶旗",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "有多闪耀，取决于它的身体有多健康。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E4%B8%83%E5%BD%A9%E6%B0%B4%E6%99%B6%E6%97%97.png",
+   "flower": null,
+   "points": [
+    30,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 154,
+   "name": "电光毒药灯",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "电光毒药灯",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "起个怪名字是提高市场吸引力的捷径。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E7%94%B5%E5%85%89%E6%AF%92%E8%8D%AF%E7%81%AF.png",
+   "flower": null,
+   "points": [
+    31,
+    37,
+    38,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 152,
+   "name": "黑斑狗鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "黑斑狗鱼",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "黑斑狗鱼的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E9%BB%91%E6%96%91%E7%8B%97%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    18,
+    22,
+    23,
+    25,
+    26
+   ]
+  },
+  {
+   "id": 57,
+   "name": "雪丽旗鳉",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "雪丽旗鳉",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "雪丽旗鳉的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E9%9B%AA%E4%B8%BD%E6%97%97%E9%B3%89.png",
+   "flower": null,
+   "points": [
+    18,
+    19,
+    22,
+    23,
+    25,
+    26
+   ]
+  },
+  {
+   "id": 114,
+   "name": "写鲤",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "写鲤",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "写鲤的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E5%86%99%E9%B2%A4.png",
+   "flower": null,
+   "points": [
+    18,
+    19,
+    22,
+    23,
+    25,
+    26
+   ]
+  },
+  {
+   "id": 46,
+   "name": "黑鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "黑鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "黑鱼的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/fish/%E9%BB%91%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    18,
+    19,
+    22,
+    23,
+    25,
+    26
+   ]
+  },
+  {
+   "id": 17,
+   "name": "火焰海胆",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "火焰海胆",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "有毒，被扎到会痛得像被火烧。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E7%81%AB%E7%84%B0%E6%B5%B7%E8%83%86.png",
+   "flower": null,
+   "points": [
+    3,
+    11,
+    39
+   ]
+  },
+  {
+   "id": 18,
+   "name": "螯龙虾",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "螯龙虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "不同的螯龙虾，会有不同的惯用“手”。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E8%9E%AF%E9%BE%99%E8%99%BE.png",
+   "flower": null,
+   "points": [
+    3,
+    11,
+    20,
+    24,
+    34,
+    39
+   ]
+  },
+  {
+   "id": 20,
+   "name": "裸掌盾牌蟹",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "裸掌盾牌蟹",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "“赤手空拳”，也算是一种武器。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E8%A3%B8%E6%8E%8C%E7%9B%BE%E7%89%8C%E8%9F%B9.png",
+   "flower": null,
+   "points": [
+    3,
+    11,
+    39
+   ]
+  },
+  {
+   "id": 19,
+   "name": "心鸟蛤",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "心鸟蛤",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "心形之中，是一个藻类温室。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E5%BF%83%E9%B8%9F%E8%9B%A4.png",
+   "flower": null,
+   "points": [
+    3,
+    11,
+    20,
+    24,
+    34,
+    39
+   ]
+  },
+  {
+   "id": 77,
+   "name": "蓝礼服海胆",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "蓝礼服海胆",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "没有很扎手的刺，给人感觉很有礼貌。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E8%93%9D%E7%A4%BC%E6%9C%8D%E6%B5%B7%E8%83%86.png",
+   "flower": null,
+   "points": [
+    20,
+    24,
+    34
+   ]
+  },
+  {
+   "id": 22,
+   "name": "美人虾",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "美人虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "身为美人，当然是比较喜欢“风平浪静”。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E7%BE%8E%E4%BA%BA%E8%99%BE.png",
+   "flower": null,
+   "points": [
+    3,
+    11,
+    20,
+    24,
+    34,
+    39
+   ]
+  },
+  {
+   "id": 157,
+   "name": "红纹寄居蟹",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "红纹寄居蟹",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "比一般寄居蟹长得更大，所以更热衷于追杀海螺。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E7%BA%A2%E7%BA%B9%E5%AF%84%E5%B1%85%E8%9F%B9.png",
+   "flower": null,
+   "points": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": 21,
+   "name": "六腕辐射海星",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "六腕辐射海星",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "六条腿不是变异，它天生就是六条腿。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E5%85%AD%E8%85%95%E8%BE%90%E5%B0%84%E6%B5%B7%E6%98%9F.png",
+   "flower": null,
+   "points": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": 124,
+   "name": "糖果条纹虾",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "糖果条纹虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "看起来像糖果，但舔起来没有糖果味。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E7%B3%96%E6%9E%9C%E6%9D%A1%E7%BA%B9%E8%99%BE.png",
+   "flower": null,
+   "points": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": 149,
+   "name": "彩虹螳螂虾",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "彩虹螳螂虾",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "很美丽，但不要把手指伸到它面前",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E5%BD%A9%E8%99%B9%E8%9E%B3%E8%9E%82%E8%99%BE.png",
+   "flower": null,
+   "points": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": 80,
+   "name": "天使红虾",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "天使红虾",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "体型比一般虾大，虾线也比一般虾粗。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E5%A4%A9%E4%BD%BF%E7%BA%A2%E8%99%BE.png",
+   "flower": null,
+   "points": [
+    34,
+    39
+   ]
+  },
+  {
+   "id": 84,
+   "name": "紫海扇蛤",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "紫海扇蛤",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "它的奔跑速度，超乎想象。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E7%B4%AB%E6%B5%B7%E6%89%87%E8%9B%A4.png",
+   "flower": null,
+   "points": [
+    34,
+    39
+   ]
+  },
+  {
+   "id": 76,
+   "name": "机械虾",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "机械虾",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "机械虾跳的不是机械舞。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E6%9C%BA%E6%A2%B0%E8%99%BE.png",
+   "flower": null,
+   "points": [
+    34,
+    39
+   ]
+  },
+  {
+   "id": 151,
+   "name": "斑马螳螂虾",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "斑马螳螂虾",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "体型更大，出拳更猛。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E6%96%91%E9%A9%AC%E8%9E%B3%E8%9E%82%E8%99%BE.png",
+   "flower": null,
+   "points": [
+    34,
+    39
+   ]
+  },
+  {
+   "id": 72,
+   "name": "扁趾寄居蟹",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "扁趾寄居蟹",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "平平无奇，却是宠物市场的明星物种。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E6%89%81%E8%B6%BE%E5%AF%84%E5%B1%85%E8%9F%B9.png",
+   "flower": null,
+   "points": [
+    34,
+    39
+   ]
+  },
+  {
+   "id": 125,
+   "name": "太阳海星",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "太阳海星",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "太阳海星的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E5%A4%AA%E9%98%B3%E6%B5%B7%E6%98%9F.png",
+   "flower": null,
+   "points": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": 73,
+   "name": "肥胖秃头蟹",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "肥胖秃头蟹",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "肥胖秃头蟹的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E8%82%A5%E8%83%96%E7%A7%83%E5%A4%B4%E8%9F%B9.png",
+   "flower": null,
+   "points": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": 79,
+   "name": "水晶蟹",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "水晶蟹",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "水晶蟹的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E6%B0%B4%E6%99%B6%E8%9F%B9.png",
+   "flower": null,
+   "points": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": 74,
+   "name": "花斑箱蟹",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "花斑箱蟹",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "花斑箱蟹的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E8%8A%B1%E6%96%91%E7%AE%B1%E8%9F%B9.png",
+   "flower": null,
+   "points": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": 82,
+   "name": "秀丽硬壳寄居蟹",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "秀丽硬壳寄居蟹",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "秀丽硬壳寄居蟹的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E7%A7%80%E4%B8%BD%E7%A1%AC%E5%A3%B3%E5%AF%84%E5%B1%85%E8%9F%B9.png",
+   "flower": null,
+   "points": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": 75,
+   "name": "皇金鲍",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "皇金鲍",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "皇金鲍的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E7%9A%87%E9%87%91%E9%B2%8D.png",
+   "flower": null,
+   "points": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": 83,
+   "name": "拥剑梭子蟹",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "拥剑梭子蟹",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "拥剑梭子蟹的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E6%8B%A5%E5%89%91%E6%A2%AD%E5%AD%90%E8%9F%B9.png",
+   "flower": null,
+   "points": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": 78,
+   "name": "拟海螯虾",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "拟海螯虾",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "拟海螯虾的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E6%8B%9F%E6%B5%B7%E8%9E%AF%E8%99%BE.png",
+   "flower": null,
+   "points": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": 81,
+   "name": "猩猩海菊蛤",
+   "kind": "海岸生物",
+   "kind_note": null,
+   "display_name": "猩猩海菊蛤",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "猩猩海菊蛤的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafood/%E7%8C%A9%E7%8C%A9%E6%B5%B7%E8%8F%8A%E8%9B%A4.png",
+   "flower": null,
+   "points": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": 61,
+   "name": "黑带软棘鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "黑带软棘鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "为了在洞穴里生存，它只得将棘刺变软。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E9%BB%91%E5%B8%A6%E8%BD%AF%E6%A3%98%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    8,
+    18
+   ]
+  },
+  {
+   "id": 62,
+   "name": "花尾燕魟",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "花尾燕魟",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "不要被它的柔软所迷惑，尾刺的毒性有致命危险。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E8%8A%B1%E5%B0%BE%E7%87%95%E9%AD%9F.png",
+   "flower": null,
+   "points": [
+    5,
+    8,
+    18,
+    27,
+    33,
+    38
+   ]
+  },
+  {
+   "id": 63,
+   "name": "孔雀鲆",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "孔雀鲆",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "孔雀鲆的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E5%AD%94%E9%9B%80%E9%B2%86.png",
+   "flower": null,
+   "points": [
+    18,
+    27
+   ]
+  },
+  {
+   "id": 65,
+   "name": "蓝刺尾鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "蓝刺尾鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "当它高频闪烁着萤光，可能是在同伴吵架。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E8%93%9D%E5%88%BA%E5%B0%BE%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    33,
+    38
+   ]
+  },
+  {
+   "id": 66,
+   "name": "蓝唐王鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "蓝唐王鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "尾巴那一抹明亮的黄，实在太抢眼了。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E8%93%9D%E5%94%90%E7%8E%8B%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    5,
+    8,
+    18,
+    27,
+    33,
+    38
+   ]
+  },
+  {
+   "id": 67,
+   "name": "狮鲆",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "狮鲆",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "狮鲆的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E7%8B%AE%E9%B2%86.png",
+   "flower": null,
+   "points": [
+    18,
+    27
+   ]
+  },
+  {
+   "id": 69,
+   "name": "四线拉隆鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "四线拉隆鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "长大了，就不会为其他鱼提供清洁服务了。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E5%9B%9B%E7%BA%BF%E6%8B%89%E9%9A%86%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    33,
+    38
+   ]
+  },
+  {
+   "id": 71,
+   "name": "真多棘鳞鲀",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "真多棘鳞鲀",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "真多棘鳞鲀的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E7%9C%9F%E5%A4%9A%E6%A3%98%E9%B3%9E%E9%B2%80.png",
+   "flower": null,
+   "points": [
+    18,
+    27
+   ]
+  },
+  {
+   "id": 146,
+   "name": "香拟花鮨",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "香拟花鮨",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "花里胡哨的，反而能融入环境。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E9%A6%99%E6%8B%9F%E8%8A%B1%E9%AE%A8.png",
+   "flower": null,
+   "points": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": 150,
+   "name": "豹纹魟",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "豹纹魟",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "欣赏时尚豹纹的时候，要注意 有毒 的尾刺。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E8%B1%B9%E7%BA%B9%E9%AD%9F.png",
+   "flower": null,
+   "points": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": 155,
+   "name": "黄鳍金枪鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "黄鳍金枪鱼",
+   "grade": "S",
+   "islet_specialty": true,
+   "detail": "长得越大，越爱吃鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E9%BB%84%E9%B3%8D%E9%87%91%E6%9E%AA%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    33,
+    38
+   ]
+  },
+  {
+   "id": 160,
+   "name": "豹鳎",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "豹鳎",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "豹鳎的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E8%B1%B9%E9%B3%8E.png",
+   "flower": null,
+   "points": [
+    18,
+    27
+   ]
+  },
+  {
+   "id": 59,
+   "name": "大黄鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "大黄鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "学名就是大黄鱼，不是长大了的小黄鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E5%A4%A7%E9%BB%84%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    5,
+    8,
+    18,
+    27,
+    33,
+    38
+   ]
+  },
+  {
+   "id": 120,
+   "name": "青点鹦嘴鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "青点鹦嘴鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "白色的沙滩，几乎都是由它们打造的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E9%9D%92%E7%82%B9%E9%B9%A6%E5%98%B4%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": 148,
+   "name": "横带唇鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "横带唇鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "第一眼看见它，就被那性感的厚唇吸引了。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E6%A8%AA%E5%B8%A6%E5%94%87%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": 117,
+   "name": "甲尻鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "甲尻鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "得名“甲尻”，皆因它有一个很硬的臀鳍。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E7%94%B2%E5%B0%BB%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": 70,
+   "name": "小丑鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "小丑鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "三文鱼刺身未必有它鲜艳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E5%B0%8F%E4%B8%91%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    5,
+    8,
+    18,
+    27,
+    33,
+    38
+   ]
+  },
+  {
+   "id": 68,
+   "name": "双带狐狸鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "双带狐狸鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "有毒刺，不过去掉毒刺后可放心食用。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E5%8F%8C%E5%B8%A6%E7%8B%90%E7%8B%B8%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    5,
+    8,
+    18,
+    27,
+    33,
+    38
+   ]
+  },
+  {
+   "id": 60,
+   "name": "帝王鲑",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "帝王鲑",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "帝王鲑的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E5%B8%9D%E7%8E%8B%E9%B2%91.png",
+   "flower": null,
+   "points": [
+    18,
+    27
+   ]
+  },
+  {
+   "id": 144,
+   "name": "半光密光鳃鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "半光密光鳃鱼",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "半光密光鳃鱼的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E5%8D%8A%E5%85%89%E5%AF%86%E5%85%89%E9%B3%83%E9%B1%BC.png",
+   "flower": null,
+   "points": [
+    18,
+    27
+   ]
+  },
+  {
+   "id": 64,
+   "name": "蓝斑条尾魟",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "蓝斑条尾魟",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "蓝斑条尾魟的生物习性，尚在研究中……",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/creatures/seafish/%E8%93%9D%E6%96%91%E6%9D%A1%E5%B0%BE%E9%AD%9F.png",
+   "flower": null,
+   "points": [
+    18,
+    27
+   ]
+  },
+  {
+   "id": 127,
+   "name": "杜鹃花丛",
+   "kind": "灌木丛",
+   "kind_note": null,
+   "display_name": "杜鹃花丛",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": null,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/bushes/%E6%9D%9C%E9%B9%83%E8%8A%B1%E4%B8%9B.png",
+   "flower": null,
+   "points": [
+    13,
+    17
+   ]
+  },
+  {
+   "id": 111,
+   "name": "栀子花丛",
+   "kind": "灌木丛",
+   "kind_note": null,
+   "display_name": "栀子花丛",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "成熟的栀子花丛。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/bushes/%E6%A0%80%E5%AD%90%E8%8A%B1%E4%B8%9B.png",
+   "flower": null,
+   "points": [
+    7
+   ]
+  },
+  {
+   "id": 128,
+   "name": "沙漠玫瑰丛",
+   "kind": "灌木丛",
+   "kind_note": null,
+   "display_name": "沙漠玫瑰丛",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": null,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/bushes/%E6%B2%99%E6%BC%A0%E7%8E%AB%E7%91%B0%E4%B8%9B.png",
+   "flower": null,
+   "points": [
+    30,
+    41
+   ]
+  },
+  {
+   "id": 129,
+   "name": "南天竹丛",
+   "kind": "灌木丛",
+   "kind_note": null,
+   "display_name": "南天竹丛",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": null,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/bushes/%E5%8D%97%E5%A4%A9%E7%AB%B9%E4%B8%9B.png",
+   "flower": null,
+   "points": [
+    17
+   ]
+  },
+  {
+   "id": 100,
+   "name": "流金石",
+   "kind": "矿产",
+   "kind_note": null,
+   "display_name": "流金石",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "敲矿产生的稀有材料，拥有很高的价值。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/ore/%E6%B5%81%E9%87%91%E7%9F%B3.png",
+   "flower": null,
+   "points": [
+    10,
+    17,
+    36
+   ]
+  },
+  {
+   "id": 101,
+   "name": "石英",
+   "kind": "矿产",
+   "kind_note": null,
+   "display_name": "石英",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "从石矿上敲下来的材料，可以用于打造物品。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/ore/%E7%9F%B3%E8%8B%B1.png",
+   "flower": null,
+   "points": [
+    10,
+    17,
+    36
+   ]
+  },
+  {
+   "id": 102,
+   "name": "碎石",
+   "kind": "矿产",
+   "kind_note": null,
+   "display_name": "碎石",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "敲矿产生的细碎材料，可以用于打造物品。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/ore/%E7%A2%8E%E7%9F%B3.png",
+   "flower": null,
+   "points": [
+    10
+   ]
+  },
+  {
+   "id": 103,
+   "name": "铁矿石",
+   "kind": "矿产",
+   "kind_note": null,
+   "display_name": "铁矿石",
+   "grade": "B",
+   "islet_specialty": false,
+   "detail": "从铁矿上敲下来的材料，可以用于打造物品。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/ore/%E9%93%81%E7%9F%BF%E7%9F%B3.png",
+   "flower": null,
+   "points": [
+    10,
+    17,
+    36
+   ]
+  },
+  {
+   "id": 165,
+   "name": "橙美人蕉种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "橙美人蕉种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "橙美人蕉的种子，可以种出橙美人蕉。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E6%A9%99%E7%BE%8E%E4%BA%BA%E8%95%89%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    37
+   ]
+  },
+  {
+   "id": 166,
+   "name": "红美人蕉种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "红美人蕉种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "红美人蕉的种子，可以种出红美人蕉。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E7%BA%A2%E7%BE%8E%E4%BA%BA%E8%95%89%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    40
+   ]
+  },
+  {
+   "id": 167,
+   "name": "黄美人蕉种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "黄美人蕉种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "黄美人蕉的种子，可以种出黄美人蕉。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E9%BB%84%E7%BE%8E%E4%BA%BA%E8%95%89%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    11
+   ]
+  },
+  {
+   "id": 168,
+   "name": "黄大花马齿苋种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "黄大花马齿苋种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "黄大花马齿苋的种子，可以种出黄大花马齿苋。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E9%BB%84%E5%A4%A7%E8%8A%B1%E9%A9%AC%E9%BD%BF%E8%8B%8B%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    8
+   ]
+  },
+  {
+   "id": 169,
+   "name": "白大花马齿苋种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "白大花马齿苋种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "白大花马齿苋的种子，可以种出白大花马齿苋。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E7%99%BD%E5%A4%A7%E8%8A%B1%E9%A9%AC%E9%BD%BF%E8%8B%8B%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    2
+   ]
+  },
+  {
+   "id": 170,
+   "name": "紫大花马齿苋种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "紫大花马齿苋种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "紫大花马齿苋的种子，可以种出紫大花马齿苋。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E7%B4%AB%E5%A4%A7%E8%8A%B1%E9%A9%AC%E9%BD%BF%E8%8B%8B%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    10
+   ]
+  },
+  {
+   "id": 171,
+   "name": "白风铃草种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "白风铃草种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "白风铃草的种子，可以种出白风铃草。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E7%99%BD%E9%A3%8E%E9%93%83%E8%8D%89%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    36
+   ]
+  },
+  {
+   "id": 172,
+   "name": "青风铃草种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "青风铃草种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "青风铃草的种子，可以种出青风铃草。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E9%9D%92%E9%A3%8E%E9%93%83%E8%8D%89%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    6
+   ]
+  },
+  {
+   "id": 173,
+   "name": "黄风铃草种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "黄风铃草种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "黄风铃草的种子，可以种出黄风铃草。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E9%BB%84%E9%A3%8E%E9%93%83%E8%8D%89%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    4
+   ]
+  },
+  {
+   "id": 174,
+   "name": "青紫罗兰种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "青紫罗兰种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "青紫罗兰的种子，可以种出青紫罗兰。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E9%9D%92%E7%B4%AB%E7%BD%97%E5%85%B0%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    39
+   ]
+  },
+  {
+   "id": 175,
+   "name": "紫罗兰种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "紫罗兰种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "紫罗兰的种子，可以种出紫罗兰。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E7%B4%AB%E7%BD%97%E5%85%B0%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    34
+   ]
+  },
+  {
+   "id": 176,
+   "name": "粉紫罗兰种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "粉紫罗兰种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "粉紫罗兰的种子，可以种出粉紫罗兰。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E7%B2%89%E7%B4%AB%E7%BD%97%E5%85%B0%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    5
+   ]
+  },
+  {
+   "id": 177,
+   "name": "青小丽花种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "青小丽花种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "青小丽花的种子，可以种出青小丽花。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E9%9D%92%E5%B0%8F%E4%B8%BD%E8%8A%B1%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    33
+   ]
+  },
+  {
+   "id": 178,
+   "name": "黄小丽花种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "黄小丽花种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "黄小丽花的种子，可以种出黄小丽花。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E9%BB%84%E5%B0%8F%E4%B8%BD%E8%8A%B1%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    38
+   ]
+  },
+  {
+   "id": 179,
+   "name": "橙小丽花种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "橙小丽花种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "橙小丽花的种子，可以种出橙小丽花。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E6%A9%99%E5%B0%8F%E4%B8%BD%E8%8A%B1%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    32
+   ]
+  },
+  {
+   "id": 180,
+   "name": "蓝百子莲种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "蓝百子莲种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "蓝百子莲的种子，可以种出蓝百子莲。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E8%93%9D%E7%99%BE%E5%AD%90%E8%8E%B2%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    41
+   ]
+  },
+  {
+   "id": 181,
+   "name": "紫百子莲种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "紫百子莲种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "紫百子莲的种子，可以种出紫百子莲。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E7%B4%AB%E7%99%BE%E5%AD%90%E8%8E%B2%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    3
+   ]
+  },
+  {
+   "id": 182,
+   "name": "白百子莲种子",
+   "kind": "种子",
+   "kind_note": "该类型仅在物产丰饶之屿的「珍惜旅行惊喜箱」出现。",
+   "display_name": "白百子莲种子",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "白百子莲的种子，可以种出白百子莲。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/seeds/%E7%99%BD%E7%99%BE%E5%AD%90%E8%8E%B2%E7%A7%8D%E5%AD%90.png",
+   "flower": null,
+   "points": [
+    13
+   ]
+  },
+  {
+   "id": 104,
+   "name": "大蒜",
+   "kind": "谷物",
+   "kind_note": null,
+   "display_name": "大蒜",
+   "grade": "B",
+   "islet_specialty": true,
+   "detail": "从地里拔起的大蒜，蒜瓣饱满，辛香浓郁。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/crops/%E5%A4%A7%E8%92%9C.png",
+   "flower": null,
+   "points": [
+    12
+   ]
+  },
+  {
+   "id": 105,
+   "name": "丰硕大蒜",
+   "kind": "谷物",
+   "kind_note": null,
+   "display_name": "丰硕大蒜",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "从地里拔起的大蒜，个头很大，看起来能做很多道菜。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/crops/%E4%B8%B0%E7%A1%95%E5%A4%A7%E8%92%9C.png",
+   "flower": null,
+   "points": [
+    12
+   ]
+  },
+  {
+   "id": 106,
+   "name": "丰硕蓝莓",
+   "kind": "谷物",
+   "kind_note": null,
+   "display_name": "丰硕蓝莓",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": null,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/crops/%E4%B8%B0%E7%A1%95%E8%93%9D%E8%8E%93.png",
+   "flower": null,
+   "points": [
+    22
+   ]
+  },
+  {
+   "id": 107,
+   "name": "火龙果",
+   "kind": "谷物",
+   "kind_note": null,
+   "display_name": "火龙果",
+   "grade": "B",
+   "islet_specialty": true,
+   "detail": null,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/crops/%E7%81%AB%E9%BE%99%E6%9E%9C.png",
+   "flower": null,
+   "points": [
+    30
+   ]
+  },
+  {
+   "id": 108,
+   "name": "蓝莓",
+   "kind": "谷物",
+   "kind_note": null,
+   "display_name": "蓝莓",
+   "grade": "B",
+   "islet_specialty": true,
+   "detail": null,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/crops/%E8%93%9D%E8%8E%93.png",
+   "flower": null,
+   "points": [
+    22
+   ]
+  },
+  {
+   "id": 109,
+   "name": "奇异大蒜",
+   "kind": "谷物",
+   "kind_note": null,
+   "display_name": "奇异大蒜",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": "从地里拔起的大蒜，形色奇异，紫色似乎更有风味。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/crops/%E5%A5%87%E5%BC%82%E5%A4%A7%E8%92%9C.png",
+   "flower": null,
+   "points": [
+    12
+   ]
+  },
+  {
+   "id": 110,
+   "name": "奇异蓝莓",
+   "kind": "谷物",
+   "kind_note": null,
+   "display_name": "奇异蓝莓",
+   "grade": "A",
+   "islet_specialty": true,
+   "detail": null,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/crops/%E5%A5%87%E5%BC%82%E8%93%9D%E8%8E%93.png",
+   "flower": null,
+   "points": [
+    22
+   ]
+  },
+  {
+   "id": 95,
+   "name": "黄美人蕉",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "黄美人蕉",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从黄美人蕉株上采摘下来的黄美人蕉，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E7%BE%8E%E4%BA%BA%E8%95%89/%E9%BB%84%E7%BE%8E%E4%BA%BA%E8%95%89.png",
+   "flower": {
+    "family": "美人蕉",
+    "color": "黄色",
+    "state": 1,
+    "state_name": "物产丰富之屿"
+   },
+   "points": [
+    34,
+    37,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 90,
+   "name": "橙美人蕉",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "橙美人蕉",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从橙美人蕉株上采摘下来的橙美人蕉，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E7%BE%8E%E4%BA%BA%E8%95%89/%E6%A9%99%E7%BE%8E%E4%BA%BA%E8%95%89.png",
+   "flower": {
+    "family": "美人蕉",
+    "color": "橙色",
+    "state": 0,
+    "state_name": "普通星屿"
+   },
+   "points": [
+    34,
+    37,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 92,
+   "name": "红美人蕉",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "红美人蕉",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从红美人蕉株上采摘下来的红美人蕉，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E7%BE%8E%E4%BA%BA%E8%95%89/%E7%BA%A2%E7%BE%8E%E4%BA%BA%E8%95%89.png",
+   "flower": {
+    "family": "美人蕉",
+    "color": "红色",
+    "state": 2,
+    "state_name": "物产丰饶之屿"
+   },
+   "points": [
+    34,
+    37,
+    40,
+    42
+   ]
+  },
+  {
+   "id": 11,
+   "name": "紫罗兰",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "紫罗兰",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从紫罗兰株上采摘下来的紫罗兰，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E7%B4%AB%E7%BD%97%E5%85%B0/%E7%B4%AB%E7%BD%97%E5%85%B0.png",
+   "flower": {
+    "family": "紫罗兰",
+    "color": "紫色",
+    "state": 0,
+    "state_name": "普通星屿"
+   },
+   "points": [
+    2,
+    3,
+    8,
+    17,
+    24
+   ]
+  },
+  {
+   "id": 93,
+   "name": "黄大花马齿苋",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "黄大花马齿苋",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从黄大花马齿苋株上采摘下来的黄大花马齿苋，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E5%A4%A7%E8%8A%B1%E9%A9%AC%E9%BD%BF%E8%8B%8B/%E9%BB%84%E5%A4%A7%E8%8A%B1%E9%A9%AC%E9%BD%BF%E8%8B%8B.png",
+   "flower": {
+    "family": "大花马齿苋",
+    "color": "黄色",
+    "state": 2,
+    "state_name": "物产丰饶之屿"
+   },
+   "points": [
+    31,
+    36,
+    38,
+    42
+   ]
+  },
+  {
+   "id": 12,
+   "name": "粉紫罗兰",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "粉紫罗兰",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从粉紫罗兰株上采摘下来的粉紫罗兰，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E7%B4%AB%E7%BD%97%E5%85%B0/%E7%B2%89%E7%B4%AB%E7%BD%97%E5%85%B0.png",
+   "flower": {
+    "family": "紫罗兰",
+    "color": "粉色",
+    "state": 1,
+    "state_name": "物产丰富之屿"
+   },
+   "points": [
+    2,
+    3,
+    8,
+    17,
+    24
+   ]
+  },
+  {
+   "id": 99,
+   "name": "紫大花马齿苋",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "紫大花马齿苋",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从紫大花马齿苋株上采摘下来的紫大花马齿苋，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E5%A4%A7%E8%8A%B1%E9%A9%AC%E9%BD%BF%E8%8B%8B/%E7%B4%AB%E5%A4%A7%E8%8A%B1%E9%A9%AC%E9%BD%BF%E8%8B%8B.png",
+   "flower": {
+    "family": "大花马齿苋",
+    "color": "紫色",
+    "state": 1,
+    "state_name": "物产丰富之屿"
+   },
+   "points": [
+    31,
+    36,
+    38,
+    42
+   ]
+  },
+  {
+   "id": 13,
+   "name": "青紫罗兰",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "青紫罗兰",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从青紫罗兰株上采摘下来的青紫罗兰，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E7%B4%AB%E7%BD%97%E5%85%B0/%E9%9D%92%E7%B4%AB%E7%BD%97%E5%85%B0.png",
+   "flower": {
+    "family": "紫罗兰",
+    "color": "青色",
+    "state": 2,
+    "state_name": "物产丰饶之屿"
+   },
+   "points": [
+    2,
+    3,
+    8,
+    17,
+    24
+   ]
+  },
+  {
+   "id": 87,
+   "name": "白大花马齿苋",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "白大花马齿苋",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从白大花马齿苋株上采摘下来的白大花马齿苋，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E5%A4%A7%E8%8A%B1%E9%A9%AC%E9%BD%BF%E8%8B%8B/%E7%99%BD%E5%A4%A7%E8%8A%B1%E9%A9%AC%E9%BD%BF%E8%8B%8B.png",
+   "flower": {
+    "family": "大花马齿苋",
+    "color": "白色",
+    "state": 0,
+    "state_name": "普通星屿"
+   },
+   "points": [
+    31,
+    36,
+    38,
+    42
+   ]
+  },
+  {
+   "id": 85,
+   "name": "白百子莲",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "白百子莲",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从白百子莲株上采摘下来的白百子莲，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E7%99%BE%E5%AD%90%E8%8E%B2/%E7%99%BD%E7%99%BE%E5%AD%90%E8%8E%B2.png",
+   "flower": {
+    "family": "百子莲",
+    "color": "白色",
+    "state": 2,
+    "state_name": "物产丰饶之屿"
+   },
+   "points": [
+    32,
+    33,
+    39,
+    42
+   ]
+  },
+  {
+   "id": 98,
+   "name": "紫百子莲",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "紫百子莲",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从紫百子莲株上采摘下来的紫百子莲，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E7%99%BE%E5%AD%90%E8%8E%B2/%E7%B4%AB%E7%99%BE%E5%AD%90%E8%8E%B2.png",
+   "flower": {
+    "family": "百子莲",
+    "color": "紫色",
+    "state": 1,
+    "state_name": "物产丰富之屿"
+   },
+   "points": [
+    32,
+    33,
+    39,
+    42
+   ]
+  },
+  {
+   "id": 23,
+   "name": "黄小丽花",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "黄小丽花",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从黄小丽花株上采摘下来的黄小丽花，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E5%B0%8F%E4%B8%BD%E8%8A%B1/%E9%BB%84%E5%B0%8F%E4%B8%BD%E8%8A%B1.png",
+   "flower": {
+    "family": "小丽花",
+    "color": "黄色",
+    "state": 0,
+    "state_name": "普通星屿"
+   },
+   "points": [
+    4,
+    11,
+    19,
+    25
+   ]
+  },
+  {
+   "id": 96,
+   "name": "蓝百子莲",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "蓝百子莲",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从蓝百子莲株上采摘下来的蓝百子莲，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E7%99%BE%E5%AD%90%E8%8E%B2/%E8%93%9D%E7%99%BE%E5%AD%90%E8%8E%B2.png",
+   "flower": {
+    "family": "百子莲",
+    "color": "蓝色",
+    "state": 0,
+    "state_name": "普通星屿"
+   },
+   "points": [
+    32,
+    33,
+    39,
+    42
+   ]
+  },
+  {
+   "id": 24,
+   "name": "橙小丽花",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "橙小丽花",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从橙小丽花株上采摘下来的橙小丽花，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E5%B0%8F%E4%B8%BD%E8%8A%B1/%E6%A9%99%E5%B0%8F%E4%B8%BD%E8%8A%B1.png",
+   "flower": {
+    "family": "小丽花",
+    "color": "橙色",
+    "state": 1,
+    "state_name": "物产丰富之屿"
+   },
+   "points": [
+    4,
+    11,
+    25
+   ]
+  },
+  {
+   "id": 25,
+   "name": "青小丽花",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "青小丽花",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从青小丽花株上采摘下来的青小丽花，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E5%B0%8F%E4%B8%BD%E8%8A%B1/%E9%9D%92%E5%B0%8F%E4%B8%BD%E8%8A%B1.png",
+   "flower": {
+    "family": "小丽花",
+    "color": "青色",
+    "state": 2,
+    "state_name": "物产丰饶之屿"
+   },
+   "points": [
+    4,
+    6,
+    11,
+    25
+   ]
+  },
+  {
+   "id": 86,
+   "name": "白冰凌花",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "白冰凌花",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从白冰凌花株上采摘下来的白冰凌花，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E5%86%B0%E5%87%8C%E8%8A%B1/%E7%99%BD%E5%86%B0%E5%87%8C%E8%8A%B1.png",
+   "flower": {
+    "family": "冰凌花",
+    "color": "白色",
+    "state": 0,
+    "state_name": "普通星屿"
+   },
+   "points": [
+    18,
+    20,
+    23,
+    27,
+    28
+   ]
+  },
+  {
+   "id": 88,
+   "name": "白风铃草",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "白风铃草",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从白风铃草株上采摘下来的白风铃草，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E9%A3%8E%E9%93%83%E8%8D%89/%E7%99%BD%E9%A3%8E%E9%93%83%E8%8D%89.png",
+   "flower": {
+    "family": "风铃草",
+    "color": "白色",
+    "state": 0,
+    "state_name": "普通星屿"
+   },
+   "points": [
+    5,
+    10,
+    12,
+    26,
+    29
+   ]
+  },
+  {
+   "id": 91,
+   "name": "红冰凌花",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "红冰凌花",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从红冰凌花株上采摘下来的红冰凌花，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E5%86%B0%E5%87%8C%E8%8A%B1/%E7%BA%A2%E5%86%B0%E5%87%8C%E8%8A%B1.png",
+   "flower": {
+    "family": "冰凌花",
+    "color": "红色",
+    "state": 1,
+    "state_name": "物产丰富之屿"
+   },
+   "points": [
+    18,
+    20,
+    23,
+    27,
+    28
+   ]
+  },
+  {
+   "id": 89,
+   "name": "橙冰凌花",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "橙冰凌花",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从橙冰凌花株上采摘下来的橙冰凌花，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E5%86%B0%E5%87%8C%E8%8A%B1/%E6%A9%99%E5%86%B0%E5%87%8C%E8%8A%B1.png",
+   "flower": {
+    "family": "冰凌花",
+    "color": "橙色",
+    "state": 2,
+    "state_name": "物产丰饶之屿"
+   },
+   "points": [
+    18,
+    20,
+    23,
+    27,
+    28
+   ]
+  },
+  {
+   "id": 94,
+   "name": "黄风铃草",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "黄风铃草",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从黄风铃草株上采摘下来的黄风铃草，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E9%A3%8E%E9%93%83%E8%8D%89/%E9%BB%84%E9%A3%8E%E9%93%83%E8%8D%89.png",
+   "flower": {
+    "family": "风铃草",
+    "color": "黄色",
+    "state": 2,
+    "state_name": "物产丰饶之屿"
+   },
+   "points": [
+    5,
+    10,
+    12,
+    26,
+    29
+   ]
+  },
+  {
+   "id": 97,
+   "name": "青风铃草",
+   "kind": "鲜花",
+   "kind_note": null,
+   "display_name": "青风铃草",
+   "grade": "C",
+   "islet_specialty": true,
+   "detail": "从青风铃草株上采摘下来的青风铃草，\n拿在手上能嗅到芬芳，或许可以赠送给他人。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/flowers/%E9%A3%8E%E9%93%83%E8%8D%89/%E9%9D%92%E9%A3%8E%E9%93%83%E8%8D%89.png",
+   "flower": {
+    "family": "风铃草",
+    "color": "青色",
+    "state": 1,
+    "state_name": "物产丰富之屿"
+   },
+   "points": [
+    5,
+    10,
+    12,
+    26,
+    29
+   ]
+  },
+  {
+   "id": 41002,
+   "name": "草鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "草鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "很常见的食用鱼，缺点是刺太多。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f0233728abbbf5da804afd30996552ceac11cfd746f0b93cbeb2ba501ce3369c.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41003,
+   "name": "虹鳟",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "虹鳟",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "有些水下彩虹奇观，有可能只是虹鳟经过。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0ff36c9dad0fd06c93dfc64e55fae988c3b8d0ebb2200aa8d8c0ec7f6eb49686.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41004,
+   "name": "斑腰单孔鲀",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "斑腰单孔鲀",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "非常凶的河鲀，<style=ItemHighlight>可能有毒</style>，不要把手指伸到它嘴边。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4b93ef470712ae93e81aef4d8b3895f31ff2c09439d2c5e53edda24146f0fa05.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41005,
+   "name": "金球鲀",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "金球鲀",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "不会膨胀的河鲀，<style=ItemHighlight>可能有毒</style>，请不要食用。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a812c079fd6d318653fe4e57e339fe4de70eef7b5e8fa05cf974ec790fed8933.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41006,
+   "name": "食蚊鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "食蚊鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "人类希望食蚊鱼多多食蚊，但它还是要吃一些不该吃的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/915b53695016c3ffc59d133b3edf7faf37004838a2b779eb6ed2f8b334cfb1f6.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41007,
+   "name": "一眉道人鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "一眉道人鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "请注意！它喜欢对比自己小的鱼类重拳出击。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f402290e5932859e4af5de7e5727b82118fb6ca7982eb7f132c0b4f384b7c485.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41008,
+   "name": "红月雷龙",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "红月雷龙",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "当原应是黑色的月鳢呈现出红色，就变身成“红月雷龙”。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/da690ec52c37340e24212ff533687266c615126b9aa1f3d0df0b25446cb0bebf.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41009,
+   "name": "红纹刺鳅",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "红纹刺鳅",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "虽然长得很像，但它不是鳗鱼的亲戚。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/dfd98b01b8772346f8cd73d48695cbaf0c92d161fbd185c024db7df142e7d7a0.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41010,
+   "name": "玫瑰鿕",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "玫瑰鿕",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "对住的环境非常挑剔，住得不舒服绝对不发光。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ac272a73bab2607a2b813807fc87f49c8fbb97da30279d9c5ccc9d71f59bc77f.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41012,
+   "name": "青鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "青鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "和草鱼很像，和草鱼一样美味。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f0f78db12e6c9a13db0ebb84d1ce07c76c82807dc3f9522796a02d62b3cc8635.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41015,
+   "name": "白云金丝鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "白云金丝鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "冬天来临之前，它会吃得比平时更多。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5cb75405204efc578ec2125016630d21210526a6dd0f9911bbe98b10c09a8893.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41016,
+   "name": "哲罗鲑",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "哲罗鲑",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "传言中的“大红鱼水怪”，会是哲罗鲑吗？",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/48e86a2506e6f24804dbb1125b4b57155ca0ac06ddf3f6656525a1a4282d60be.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41017,
+   "name": "金鳟",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "金鳟",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "金鳟比虹鳟更尊贵，但吃着没有明显区别。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f4e32c98dfc826fd18a453966ad5b1784bd74911ee536b2de7b656387b685424.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41019,
+   "name": "罗非鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "罗非鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "请不要随意放生罗非鱼，不然河里就会全是罗非鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/93bd8c29d920df5fde0a33cd02a4dfaf37974afdcc58811e51dd0bb70962cffe.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41020,
+   "name": "彩虹鲷",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "彩虹鲷",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "只有红色，也能叫彩虹。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/52263700aa3548cbb5daf5e801b8b6f28f650e2233e99a51595ffe37e646f11a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41024,
+   "name": "香鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "香鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "不只有黄瓜会有黄瓜香，香鱼也有。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6652f9a35c3a4b632e01ff7c1123307fbef4273c8e2eaa4844566ad62bae9e2a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41048,
+   "name": "水虎鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "水虎鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "很凶，但仅限在水里的时候。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b29553be2337fdc2081261c52c8af22d49335c55b714d53530ef46eb4c1c568e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41049,
+   "name": "红绿灯鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "红绿灯鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "在水里，不需要遵守它“制定”的交通规则。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2a5ca38a7266d96d65b37e9b3913306844e2ec30ecaee7bdc29a6d2fe719e215.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41050,
+   "name": "地图鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "地图鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "地图鱼的“地图”没有标注宝藏的位置。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5bbe41c3c21a7f236f439cc8dd0b1dbd9c8fe37056afb32fad2237e6e1c02e0e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41051,
+   "name": "暗雷龙",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "暗雷龙",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "比起黑鱼，暗雷龙的脾气似乎更温顺。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/34f4b1d7062168978791eeebe51488082288e741e10a185c2113fc73afb25e80.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41052,
+   "name": "黑珍珠鱂",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "黑珍珠鱂",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "让它孵化，要有水，也要有泥。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7d6b9c9b7bdc3b2af5b74e98fc04199954c1b27f91ce474fcbe062f73e94615a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41054,
+   "name": "草绳恐龙鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "草绳恐龙鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "鱼如其名，像条草绳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c5c0fa79c05537b074d4ae133026a5369e77d7fe4bbbf085e45f1440d21c56d6.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41058,
+   "name": "红钻吸鳅",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "红钻吸鳅",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "好消息，照顾它不需要花费太多财富。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/302d2fda5e028ec9671edb9263d2d69af34f62529c9a77286298f8dd6227f54d.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41059,
+   "name": "蛇仔鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "蛇仔鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "很多人还是更习惯喊它苦力泥鳅。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/fc8d7fe1fc0f7e96f425fc714b3da1dc441e2d6cb6cbece44d04cc2c20f0fde6.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41060,
+   "name": "鹿斑浅黄锦鲤",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "鹿斑浅黄锦鲤",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "在缸里，还是在锅里，很多时候取决于外表。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/705732729068de0b441f005d13a1ea590fa9eeb7a426bf4fa9bda099e8a5dc0c.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41061,
+   "name": "马口鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "马口鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "“马口”好胃口。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/928321b1d5244b18bd5e456afb0077daae055a54fcf7e1e8858b430abf93913d.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41062,
+   "name": "彩石鳑鲏",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "彩石鳑鲏",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "河蚌也会依赖它来生小河蚌。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f355fcfab29daadf927552b8737af5e9b22d4c9f19810cf69d65a1c750d26632.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41067,
+   "name": "蓝刀鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "蓝刀鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "以前是噩梦，现在是香饽饽。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b23d4a61d8a75f9b7bb9286bb2a7dd34ed22bfa42b39e1f32bcf72891781f541.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41068,
+   "name": "亚东鲑",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "亚东鲑",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "来去自如，是它的信条。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c6711faa249bccc53699672432211fb1599cb0d12610bc896e2d9d57b11470be.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41071,
+   "name": "淡黑镊丽鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "淡黑镊丽鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "对它的第一印象，一般是金色，而非淡黑色。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/44253c7ad99ca39f8acc0b761fa4709c0bc4e17636f36448183ccfc6c660eefb.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41074,
+   "name": "大马哈鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "大马哈鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它的溯河洄游之路，可以长得超乎想象。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d790a0cc44c53bda8e86b5d6c5a26099e9d8c9b8350d4ffd241a1ef94db31f4c.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41075,
+   "name": "池沼公鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "池沼公鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "小时候吞食鱼卵的它，长大后，主要以藻类和浮游动物为食。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ed2fa05c058f5d4501bb0e8b9e6ab1ad05d9ab9a02a9b180e034cfd2042e234e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41077,
+   "name": "鳇鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "鳇鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它的鱼卵可以制成鱼子酱，也为它带来了可怕的灾祸。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0fdfa7cb8b013e79bd0c1e0ce69e153fa7145c911bdd679e7680854827418bbd.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41079,
+   "name": "巨骨舌鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "巨骨舌鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它的鱼鳔，能像肺一样，让它直接呼吸空气。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bbcb487963899249b402b1260f29a619674587cee286c755a1b9bdfecd5441b8.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41080,
+   "name": "樱鳟",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "樱鳟",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它在淡水生活时，以昆虫为食。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c64ff947c73c366bea9ae2567950f6a93c8448782f90355299829ed6b3f3274b.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41081,
+   "name": "翡翠斑马鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "翡翠斑马鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "人工培育的翡翠斑马鱼，反而生存能力更强。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1f6ae17680120c0b84dd5cbb24f971ad58e57c89b89aae02acaba3743bd04aa4.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41082,
+   "name": "银鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "银鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "成年的它，还保持着幼年的特征。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0fd1af635a0ad356fb0e43489f6b80c5d462e58072a8e5ab34ad5e157b956848.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41083,
+   "name": "暗纹东方鲀",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "暗纹东方鲀",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "掌握饲养技巧，也可以让<style=ItemHighlight>有毒</style>的它，变得无毒。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0860005b36b156cd75cc19a6eb1c3a7487d8b2e124dee6a40702d2a3088be942.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41084,
+   "name": "鲫鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "鲫鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "细小的刺，其实是用来增强它的肌肉力量的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/26dd87ac34b046064fe11d6f250e0982be259d555af805b306c90444fd7dcd6a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41085,
+   "name": "鳄雀鳝",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "鳄雀鳝",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "鸟类，也在它的食谱之中。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8279d1f779ae7eb8b5f58897d995619417ee8c35f63cbc2944f6fcf9eec2a7f3.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41086,
+   "name": "彩虹鱥",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "彩虹鱥",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "水温较低时，身体的颜色才会变得鲜艳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/884c896250052c712d5fe58e94d613de8f92f2d777975f75e7791dd108b8e796.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41087,
+   "name": "闪光银板",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "闪光银板",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "长得和海里的银鲳很像，纯属巧合。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ef9bbbeb89fbce97ea6b9d23c940db4c7eec7bfa41c648e03ed1374ad0b1523b.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41088,
+   "name": "糖果斑点鳅",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "糖果斑点鳅",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "当泥鳅长出了与众不同的斑点，它的命运也随之改变。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a0ce8ac439fec886749d447eadafe4d7e3c306fcd858e9d9d8d36ada1936eb00.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41097,
+   "name": "淡红墨头鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "淡红墨头鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "对它来说，所谓的“医疗服务”是最普通不过的进食。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/01abc431d7e2c33d8e44417bf6bb74179c7e3a48816f464ad387abf216b87f8a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41106,
+   "name": "白斑狗鱼",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "白斑狗鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "实在太饿了，同类也是一道美食。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a86a732d846635abfb25e28b5204b971ebae69f61ee4b3bf70eb191507477567.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41119,
+   "name": "大头蚓鳗",
+   "kind": "河鱼",
+   "kind_note": null,
+   "display_name": "大头蚓鳗",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "能在菜市场找到它的身影。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7f86b8e761fce47162361d46f7c4b12a2ebae06b20487d3250cd710bea642867.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41251,
+   "name": "红衫鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "红衫鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "因为过于美味，让人忽略它其实也很美丽。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f75824e96f49b0012de97ae9300d435d80fb039ea032a9cbb37aa9902a5c160e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41252,
+   "name": "金翅雀鲷",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "金翅雀鲷",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "金翅指的是鱼翅，不是指能飞上天的那种翅。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b08d32a78b54380c66e5ed835a0eaef1388ca067cd2a732f0e4c4a1e64042807.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41253,
+   "name": "青衣鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "青衣鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "“青衣”听上去很柔弱，实际上它能一口咬碎海胆。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4121dce3c4c08b7186aedfa98c4393bc04c8cc005ebeda97b2329ce259d909e2.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41254,
+   "name": "银鲳",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "银鲳",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "钓上了银色的盘子不要扔，那可能是银鲳。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/fd893c7015807f7896566c63b6aab275d83df5fa733b8b28f6aa936e5f46b7f1.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41257,
+   "name": "宅泥鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "宅泥鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "在花枝招展的珊瑚鱼中，走黑白复古风的另类。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e649561876bf6c31db19b4f9b3421307a2fd56db9aa151f73dc3622dfc93241a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41259,
+   "name": "月亮鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "月亮鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它的存在，打破了鱼都是冷血动物的刻板印象。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/73c2dd584f08db8371d994f4361fd44760bb055ed1aa07ec705895a053781ad4.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41260,
+   "name": "松毬鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "松毬鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "“海中菠萝”和陆地菠萝一样硬。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e5aefab961873f8286acf82717e847c82b3aeeddaaf47e0b3aa4d5aea66959d6.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41261,
+   "name": "主刺盖鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "主刺盖鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "一种很好地诠释了什么叫“鱼大十八变”的鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e518613ab18d73ca6f77bc47884b9c7c3bdfdccf22d537a496ca35f1e3072e26.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41263,
+   "name": "沙丁鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "沙丁鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它们喜欢挤在一起，不代表它们想要成为罐头。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7ac1482a2ed353c3eaa3d66ce658f6063bc6aeaa987cb355d7e4c2a0115ace14.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41264,
+   "name": "花鮨",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "花鮨",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "美丽很少能和美味并重，但花鮨做到了。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/3a50b8a3b7d8ade0c705a2ea47f70b950a0d5f84112c0edcf0930944e906c978.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41265,
+   "name": "烛光鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "烛光鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "深海里会有人把烛光鱼当烛台用吗？",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0ffe9061ff1a4fea03de883976a11df23512a8ea840695e952a56687c1038ce8.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41266,
+   "name": "黄身海猪鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "黄身海猪鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "要掰开它的嘴巴，才能看到它像“猪”的部分。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/21acda5ed105330b179a5f6b0d1d4843a832a845d55514851a9e8c328b50c742.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41267,
+   "name": "美丽月蝶鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "美丽月蝶鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "顾名思义，它真的很美丽。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/980deb1f9012a8d2c01896691b7ede1073b953dde1bcfe7e1ef4bd27367d6702.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41268,
+   "name": "蓝带荷包鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "蓝带荷包鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "像个荷包，但装不了食物之外的东西。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8bec68c417eb8ec779520bddb8971b76b81ff1dcd2988ec6036f296e53726fa1.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41269,
+   "name": "红薄荷神仙鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "红薄荷神仙鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它并没有薄荷的味道，请不要因为好奇而舔一口。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/97be5009cf9036a9f0a7acdc70831786b7391ddb923f2b98f95264ec6d72d677.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41270,
+   "name": "鲑鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "鲑鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "生活在海水里的鲑鱼，都是成年的鲑鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2065ba6d9d51fc1c4e53bcd4ac240756b26069274d7ab14b847768f65cac3172.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41271,
+   "name": "小黄鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "小黄鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "学名就是小黄鱼，不是小时候的大黄鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/56f84c45b48d03d9a7102927d27e1f430269c4196349de66c62bd5845726b88d.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41277,
+   "name": "鳀鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "鳀鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "在被发掘出价值之前，它被叫做“烂船丁”。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c2bd260125a6b2de127d086ff2c09c0d19937c0e9e1110251975185bf281c14a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41278,
+   "name": "革鲹",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "革鲹",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "看上去很美味，实际上不太美味。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/88fa3058e19e3fea118e0c282a3322182262dba470118f3e02f0b5fec6c6dc68.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41279,
+   "name": "黄金蝶鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "黄金蝶鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "性情温和，但啃珊瑚。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b02516086adef307cef416e344820c6b4ccc89e56749d1c8b91a077bd182ff74.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41280,
+   "name": "红点石斑鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "红点石斑鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "比章鱼更会偷袭。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e437ddd4cdec197af5aa0a772d188aea177e0f2f17f89ba3e57937672cbf85af.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41283,
+   "name": "虹彩鹦嘴鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "虹彩鹦嘴鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "色彩缤纷到……连舌头都是绿色的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f330fb3c4981d3f63032c9a0449f448a35b486bc367722f8ca6c98e3515473d3.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41284,
+   "name": "鞭尾魟",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "鞭尾魟",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "被它<style=ItemHighlight>有毒</style>的尾巴鞭打一下，不只是“痛”这么简单。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e4e6a6f8e3624f3dc381e1e36f0d97f2b79a36a08a943b6372503a553346439e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41285,
+   "name": "箱鲀",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "箱鲀",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "不止硬，还<style=ItemHighlight>有毒</style>，不建议食用。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9ec4b161f1b26fe2be222d843dcd187a9a0cb97849266189f6618bf2930de71f.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41286,
+   "name": "遮目鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "遮目鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "吃得杂，所以长得快。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0e4b027c0e70eefc478bbd2ed06ef491a7609d6880d5225818184d06a00563db.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41289,
+   "name": "蓝鳍金枪鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "蓝鳍金枪鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "不停歇的运动，造就红色的肌肉。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5c71427310d1bea69d7f5d7b857f88f31418dfc31ea0460efe38ab7faf570444.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41292,
+   "name": "多宝鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "多宝鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "薄饼未必能有它的形状规整。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7120549916f930dcb9932a0e420b2d1136b9e83267944b38d8233472537d793e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41293,
+   "name": "皇帝星斑",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "皇帝星斑",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "会被冠以“皇帝”之名，也可能是为了卖得更贵。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b3838ffd41cdc6623ba16888bac7a513ddd7a9bd22eb189bd050dd2d38248173.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41295,
+   "name": "弓纹刺盖鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "弓纹刺盖鱼",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "“弓纹”随着它长大消失了。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2f47a28d2a382cb60b6b6b5bb8ed38a128c9a413e3bce0517b7b48e01f47b8df.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41296,
+   "name": "大牙斑鲆",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "大牙斑鲆",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "伪装成海床是为了偷袭猎物。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/60736edbc255d0ab0395077a33fe6d3595c58ad9ed59a85f8d4f91de93174bac.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41297,
+   "name": "角鳎",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "角鳎",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "代号：鞋底鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/079241fb773d103fb6af49a027220ad5180ce6cab09ea0dd4164b1d3b8502e49.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41298,
+   "name": "鳕鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "鳕鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "不是所有“鳕鱼”，都是“真的”鳕鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ceed816e40f27ab96473079b5942cb196c65a972f0067ed53d9064714d743a79.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41299,
+   "name": "虎河鲀",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "虎河鲀",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "把<style=ItemHighlight>有毒</style>的部分去掉，就可以吃。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/97793b4fc09775cea30b9fb978ad8163e46c71c1c2665e79c4e0079872fe9522.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41300,
+   "name": "彩虹仙女龙鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "彩虹仙女龙鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "变成雄性后，头部的颜色会变得更深，像戴了头罩。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/db1a7e6afc9e649382d4e8f4bad8c424d261a9a837f6e08fd1b7c7daee517754.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41301,
+   "name": "小鳞犬牙鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "小鳞犬牙鱼",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它经常用来冒充鳕鱼出售。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6018c12631bba4b6f55a1e05c7cef9ecf1735049bf7189f8b5d7bd8c6d174034.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41302,
+   "name": "海草龙鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "海草龙鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "长得像海草的它，是肉食性的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c36f777cd56274bfffd7679cedb255f6edf30abe32ab0305eb659e81d6e5dfc9.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41303,
+   "name": "黄脚立",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "黄脚立",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它的“黄脚”是鱼鳍，不能让它真的立在水里。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/13ea8e04eaa26d55059be53f4ce46142b34006920634f8d6ca446206b89e00f9.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41304,
+   "name": "赤魟",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "赤魟",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它的<style=ItemHighlight>毒刺</style>晒干了，可以做武器。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f27f9a062887070a812296ebbbafde65f6f3dd1ee9f01f8ab639c0e1c18452aa.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41305,
+   "name": "云纹蛇鳝",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "云纹蛇鳝",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "很像蛇，但其实是一条鱼。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1e8106d3846d4185ee47a823f2c51f4fc3b524c974419c9a8d0971388272a679.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41307,
+   "name": "翻车鲀",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "翻车鲀",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "其他鲀选择变成“球”，它选择变成“饼”。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5542ca6373e77afd18635dc63ab46651ed5e6591a9693bde0284ca611c539819.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41309,
+   "name": "东星斑",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "东星斑",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它会“一口闷”掉所有它能吞进去的生物。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8f1a5f236478bfd4a0073a5c0ba2378c5da267ac9edd0109345709158c68f468.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41318,
+   "name": "角扳机鲀",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "角扳机鲀",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "吃藻，但也会吃点带壳的东西磨磨牙。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/34b90c411f949c4035125c5cd73fcfbc39359df9e3b0528f0b77e714bed4c0e1.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41319,
+   "name": "老虎斑",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "老虎斑",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "在海鲜市场中常见，在野外反而不常见。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f3b9455e967ce91528a241e0c3b3faa7e5787db2116deece2a9be5911f1f4075.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41326,
+   "name": "黑斑条尾魟",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "黑斑条尾魟",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "如果感受到危险，它会主动挥舞它的<style=ItemHighlight>毒刺</style>。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f6ab8096c70591631cbd35747f40ed5df17172515cc35fc69c00bd44ac8b7a3b.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41328,
+   "name": "黑鲔",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "黑鲔",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "反应过来时，它已经极度濒危了。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4430b68a7e3592cf381cc778fcad547e3f2af71ac7e554b74afb660b8e831548.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 41329,
+   "name": "金黄突额隆头鱼",
+   "kind": "海鱼",
+   "kind_note": null,
+   "display_name": "金黄突额隆头鱼",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "只有雄性，才有那个隆起的额头。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9076d8cd428390fa948aa24649f156f83b8dc160b762cbe4b5a6c9be4115c973.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43001,
+   "name": "豆形拳蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "豆形拳蟹",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "“拳蟹”听上去很威武，可惜只有“豆子”大小。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ed26c330c78e3fc899f2812f732797f2cb2223615fbfefead812bdc90c5e3ce5.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43005,
+   "name": "锦绣龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "锦绣龙虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "龙虾壳也是美味，其他锦绣龙虾如是说。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/27237b1b8be03db035ad6a6a36b4a4a692b342c597f20cebca446ceecbe57ce8.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43007,
+   "name": "寄居蟹",
+   "kind": "海岸生物",
+   "kind_note": "寄居蟹",
+   "display_name": "寄居蟹",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "为了最完美的“房子”，它会不惜杀死海螺。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/007dd7a103e6ce94848a2397ef9bb03464867cdecfecbe8d9f27f43cc88fdcb2.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43011,
+   "name": "虎纹对虾",
+   "kind": "海岸生物",
+   "kind_note": "虾",
+   "display_name": "虎纹对虾",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "加热前和加热后，它都是红色的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bd93f079516f917ee835427e9535e534d713e859719e4bdacb746f89d755dc51.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43014,
+   "name": "海胆",
+   "kind": "海岸生物",
+   "kind_note": "海胆",
+   "display_name": "海胆",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它会吃卷心菜。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0064794a521bf23f9f8256546b7890a51399436837b23434bedbc461cf464032.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43016,
+   "name": "医生虾",
+   "kind": "海岸生物",
+   "kind_note": "虾",
+   "display_name": "医生虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它会给鱼“看病”，但不是所有鱼都乐意。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/da9e9b7d9b47c4511d51df9a769af41974ef5990cdde2c31c93e8bedfd382c7a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43017,
+   "name": "正直爱洁蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "正直爱洁蟹",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "光看名字，很难察觉到它<style=ItemHighlight>有毒</style>。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d250da459772478a2aac542cbae3fc2a5e91df34b4a8bd562560001d42dc9eff.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43024,
+   "name": "皮皮虾",
+   "kind": "海岸生物",
+   "kind_note": "虾蛄",
+   "display_name": "皮皮虾",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "矛一样的掠足，能刺穿猎物。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/14f9399f5784ce0e03363fcaecae7b3924b41aa1ea1d4460359d6c1f78d4b156.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43025,
+   "name": "绿海胆",
+   "kind": "海岸生物",
+   "kind_note": "海胆",
+   "display_name": "绿海胆",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "绿海胆不一定是绿色的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/46733c83036ddb53b587cca86819af82b93e124e9a73c47d49e4346e67c32de3.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43026,
+   "name": "红斑新岩瓷蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "红斑新岩瓷蟹",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "会打侵犯领地的其他生物，但基本打不过。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/de310b1bfcc0ee6e0740a5a5209ab175b19c0df9e45982ff10e57065dd20e39f.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43027,
+   "name": "杂色龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "杂色龙虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "身体的颜色很杂，但触角是素雅的白。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/74fad9fa54c4d6b5d0ffe034a5b124fc04f5aa536f01c8733d82f500cecf068e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43029,
+   "name": "珠贝",
+   "kind": "海岸生物",
+   "kind_note": "贝壳",
+   "display_name": "珠贝",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "撬开珠贝寻找珍珠，也可以看作是在开盲盒。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f1f582092cf4e74a0d53d648c67eb5db4b14c0b33b72fd65b52b22afb6633cb5.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43030,
+   "name": "海神后海螯虾",
+   "kind": "海岸生物",
+   "kind_note": "螯虾",
+   "display_name": "海神后海螯虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "这个拗口的名字能被熟知，全因它太过好吃了。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d0306daf798688f4f5955db45bfd837c4236ce57c1a589ffdd7f3c37dfa5193b.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43031,
+   "name": "蜜蜂虾",
+   "kind": "海岸生物",
+   "kind_note": "虾",
+   "display_name": "蜜蜂虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它喜欢骑在海参背上，原因至今不明。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bd62c0c296d38aae3241b6430b5bc1182ec30f623e5da496a9b186973fd0b6f8.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43033,
+   "name": "蓝巨海菊蛤",
+   "kind": "海岸生物",
+   "kind_note": "贝壳",
+   "display_name": "蓝巨海菊蛤",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "不用怕，它的“巨口”只用来滤食。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/991a8ae2563fd801445fad003c336372764ac12bb48966b3a6e851e73ae8af6a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43034,
+   "name": "密刺盲龙虾",
+   "kind": "海岸生物",
+   "kind_note": "螯虾",
+   "display_name": "密刺盲龙虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "深海没有光，于是它退化了视力。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/70291e80dce2e9f43a7e5b829980470f4aa2ab8db988c97b924b1ba3e6961063.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43035,
+   "name": "深海珊瑚蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "深海珊瑚蟹",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "暂时还没有人知道，它迁移到深海生活的原因。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5cac5a4679c0e57639d4c02e136cdd3250f18a33a41b4e5a4936d67cb83a0ad9.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43036,
+   "name": "胜利黎明蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "胜利黎明蟹",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "胜利黎明蟹的“胜率”，其实并不高。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d8883ab67c9f3c05d1f85ac8095c837a93a20fda8fd780506814d1d3d5319b73.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43041,
+   "name": "青蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "青蟹",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "这身颜色是为了更好地与泥洞融为一体。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6992c88856e76fe75cf0897711141dff4dcd693d547ae000a1967cbaac01b569.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43042,
+   "name": "海燕海星",
+   "kind": "海岸生物",
+   "kind_note": "海星",
+   "display_name": "海燕海星",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "其实，海燕海星也可以是四方形的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7860bc8510ba6d4ac7ad6afcb7b4e034d39dd731b87a1cd0c5f93589f5211720.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43044,
+   "name": "汉堡贝",
+   "kind": "海岸生物",
+   "kind_note": "贝壳",
+   "display_name": "汉堡贝",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "像汉堡，比汉堡还要美味。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/40b050e0c524aaedc8c0b38275f8863653324045c4fdeeebfe0c6b9c82d716ce.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43052,
+   "name": "红石蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "红石蟹",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "和潮水赛跑，是为了吃到喜欢的海藻。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/03385a811f2ce2ec2ffd5cabfb0619509ed6065d54750a360b0dbb4e054bcb1b.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43053,
+   "name": "玫瑰龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "玫瑰龙虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "美丽，也美味。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4b9a7b5479ce9e4b4d8219676aa2aac6964640af5198e34081f7f866bd9b0cad.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43056,
+   "name": "海葵岩虾",
+   "kind": "海岸生物",
+   "kind_note": "虾",
+   "display_name": "海葵岩虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "不怕海葵有毒的刺细胞，只要不在蜕壳期。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/42b5b9149bc311f8d469c99f78d23c59736efbc3b3b9b0197d447ac965e59bfe.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43058,
+   "name": "女神鸟尾蛤",
+   "kind": "海岸生物",
+   "kind_note": "贝壳",
+   "display_name": "女神鸟尾蛤",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "是蛤，也是艺术的灵感女神。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/164bc2e4873bd443aecde34c61ea2f75147b3fe56dc93868c947969b2f1a8c75.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43062,
+   "name": "波纹龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "波纹龙虾",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "没有大钳子的龙虾，才是真正的龙虾。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8d267e830ad10ff6dcef15356b300ff40b53395a4d47be8b2b20b6194d708101.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43063,
+   "name": "密毛龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "密毛龙虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它应该不认为自己的花纹是纹身。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/74920f501193b286dfcb3adc9b3f860d11cedd2ea1db1a1f4ef5cf11787f42ea.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43064,
+   "name": "招潮蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "招潮蟹",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "对它来说，这是个“看钳”的世界。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9ed53dab2dd55c84849f0aae66e08028c206b60b07b9a74ce365112801fb2cd7.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43065,
+   "name": "梭子蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "梭子蟹",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "奇妙的身体构造，造就在水里飞的奇迹。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0ede36a3ae26eb5186bde399ab84c58359d1e1a181664a33485d949abe74ca1d.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43066,
+   "name": "雀尾螳螂虾",
+   "kind": "海岸生物",
+   "kind_note": "虾蛄",
+   "display_name": "雀尾螳螂虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它的眼睛能看到更多种颜色。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/94d204f68f073cd840aa196cd8b5cd850f5722e3bbc0c6c2d930e9f2479d6075.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43067,
+   "name": "盘鲍",
+   "kind": "海岸生物",
+   "kind_note": "螺",
+   "display_name": "盘鲍",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "盘鲍认为，嫩海带更好吃。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bdc73af756ada3fa79ab3d0513123fe5aed3c937cbe951bde4ca79d0ffc7e064.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43068,
+   "name": "海仙人掌",
+   "kind": "海岸生物",
+   "kind_note": "珊瑚",
+   "display_name": "海仙人掌",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "软软的它，是一种珊瑚。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7f810a67bdbeca174e05f612474210a67809d259702969813e8a898cf279ab52.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43070,
+   "name": "掌头海葵",
+   "kind": "海岸生物",
+   "kind_note": "珊瑚",
+   "display_name": "掌头海葵",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "需要更多的光照，触手才会长成健康的奶嘴状。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/56eee7727a12ca435f9b1750dbbe19da530c9d8cf4fb18ca003307821a86c5de.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43073,
+   "name": "油画海扇蛤",
+   "kind": "海岸生物",
+   "kind_note": "贝壳",
+   "display_name": "油画海扇蛤",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "没有两片一样的叶子，也没有两个一样的油画海扇蛤。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b427cdb19af2e930a449f87426b3e57760d94f524e27ca10dc9ae26610e43216.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43075,
+   "name": "椰子螺",
+   "kind": "海岸生物",
+   "kind_note": "螺",
+   "display_name": "椰子螺",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它产出的美乐珠，有陶瓷的光泽。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/defae45ee87a08d00cf5cce40578cdeab8245958474ebddbd1cc46188ff3afbc.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43076,
+   "name": "紫礁螯虾",
+   "kind": "海岸生物",
+   "kind_note": "螯虾",
+   "display_name": "紫礁螯虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "原则上，夜晚才摄食。但原则也可以被打破。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/101199c5d7854990815649079d85ca4a1b340bf3a6ad5b1fb3945204984f7a4b.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43077,
+   "name": "草莓蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "草莓蟹",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "草莓蟹没有毒，也没有草莓的味道。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/3acd227f3fbbb35967b5b76e984f48c6783b40c78db66a014f48a5a4c0d31ed8.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43079,
+   "name": "美味优游蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "美味优游蟹",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "这是一种，一不小心就会泛滥的美味。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/aaf8110dd7d142ca7f8800b15f865c95a95d913309257fb22ebc2ef4d0bcdf2c.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43080,
+   "name": "海螯虾",
+   "kind": "海岸生物",
+   "kind_note": "螯虾",
+   "display_name": "海螯虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它会受光线影响，在海中垂直升降。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f84c19e432f7a34a0cc0c4f3e91218cc546e796d2f43836ff61786d05ad305e7.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43083,
+   "name": "海菠萝",
+   "kind": "海岸生物",
+   "kind_note": "海鞘",
+   "display_name": "海菠萝",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "像一个菠萝，其实是一种动物。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b51c69088749e0a3966d66becf5a64fae0998fc437babe385d31b80fe73fbbd2.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43085,
+   "name": "蓝龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "蓝龙虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它曾被生物学家认为是一种蟹。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9631e53e3ebc91a7d5c74dc8e2dc7874e184779a33da5a1cbb6ccef28d309f76.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43086,
+   "name": "竹蛏",
+   "kind": "海岸生物",
+   "kind_note": "贝壳",
+   "display_name": "竹蛏",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "竹子一样的身体，能埋进更深的沙层中。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e5c5148f84735c541eaea7f6be6984710eed5f66295dfabe73c319cd45b75027.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43087,
+   "name": "博比特虫",
+   "kind": "海岸生物",
+   "kind_note": "沙蚕",
+   "display_name": "博比特虫",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "和蚯蚓一样，被切成多段，也能再生。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/31dce0dad8edb5f66b19ec01c6c118bd63066dd297209d9f9104e00a38f45ab8.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43088,
+   "name": "十三齿琴虾蛄",
+   "kind": "海岸生物",
+   "kind_note": "虾蛄",
+   "display_name": "十三齿琴虾蛄",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "路过它洞口的生物，只要是它抓得住的，都是它的食物。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/33453c822cfb7d3992aed568035518eecf6d1f44907625b9088afa9e9586c599.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43089,
+   "name": "骷髅熊猫海鞘",
+   "kind": "海岸生物",
+   "kind_note": "海鞘",
+   "display_name": "骷髅熊猫海鞘",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "作为一个海鞘，它没有骨头。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8dd4d5fd9590c023f4f0c66e376a6640fab1a5ac6aab6706d144428e68ce4cf3.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43090,
+   "name": "红星梭子蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "红星梭子蟹",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "因为背上的三只“眼睛”，所以又叫三眼蟹。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/153257e096a8ba1cde342d2b893cab6ee2b9fdbbdcf1ebfc2f3b23c52e8a164e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43091,
+   "name": "普通黄道蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "普通黄道蟹",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "和正直爱洁蟹很像，但它没有毒，还很好吃。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b8060a79c095f0f6a84c28d25ad6c71fc665fba4d082f2839e0f419ba6ce3678.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43092,
+   "name": "断沟龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "断沟龙虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它腹部的“断沟”，延伸到尾巴。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a9972384d1cc8fc0177009b8220ed6ed64b1c3f0dba56eedafb739732604823a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43093,
+   "name": "绿岩龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "绿岩龙虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "红配绿的它，曾有过不受欢迎的过往。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/deed465218888d7da66cc3353efb06b3a2a10a3a379e6185de360eaef5505db0.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43094,
+   "name": "眼斑龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "眼斑龙虾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它们有时候会排着队，向海床走去。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4864f8087b32607b0a883cee0742fc055854062fbd1cb36c3b2230df14cbcf9f.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43095,
+   "name": "清白招潮蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "清白招潮蟹",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它的白，在红树林中，十分招摇。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/93c71453fbc1c3469d5c75bb110b10edcfc6992271e388b5bc4ed7a6edbf4933.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43096,
+   "name": "长矛龙虾",
+   "kind": "海岸生物",
+   "kind_note": "龙虾",
+   "display_name": "长矛龙虾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "长矛其实是触须，没有想象中“坚硬”。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9ad34cb28a9447bc1627dc06494f5379a0e7a6f4e14611a7d5b4a816e77c2dd2.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43097,
+   "name": "脊尾齿指虾蛄",
+   "kind": "海岸生物",
+   "kind_note": "虾蛄",
+   "display_name": "脊尾齿指虾蛄",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它的掠足，是个锤子。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c66edb7f9d08943aa1ca9ebadaa116be47a8d990695516a78543dd4d27cf8110.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43112,
+   "name": "白对虾",
+   "kind": "海岸生物",
+   "kind_note": "虾",
+   "display_name": "白对虾",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "白对虾用基围养起来，就是基围虾。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/48cc7ee7a66469b1bb6bed752b98f91224e0de6dbea9650e5466966cfa949baf.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43113,
+   "name": "丑招潮蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "丑招潮蟹",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "丑招潮蟹，其实也没有很丑？",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/647bc2a06f0165460b4b17ba775272369f026c5e08870bf05ec5abb5fee9d901.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43114,
+   "name": "斑蘑海胆",
+   "kind": "海岸生物",
+   "kind_note": "海胆",
+   "display_name": "斑蘑海胆",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "不只有白色，但俗名叫白海胆。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0b31629d65ee4662c9dd71060f9b5e58b7d259cedadc047b797baf490c84d095.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43120,
+   "name": "大王具足虫",
+   "kind": "海岸生物",
+   "kind_note": "深水虱",
+   "display_name": "大王具足虫",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "长得吓人，但和皮皮虾一样好吃。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ea9c4310adae1e754cb2030e50e32929e64f21554f4496b2e7766d3fb20825df.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 43133,
+   "name": "疙瘩拳蟹",
+   "kind": "海岸生物",
+   "kind_note": "螃蟹",
+   "display_name": "疙瘩拳蟹",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "背上的疙瘩，让它与环境中的粗沙融为一体。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a30838bd32c0f312a9b119686c0834a33c61c06a2006d31a588a30ada6b4a808.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44053,
+   "name": "步甲虫",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "步甲虫",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它拥有能够反杀青蛙的力量。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4484f1ce65b5d1d7f94c3530e8564e493de932f498cc0bb1b8dd478bd6989cd4.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44054,
+   "name": "虎斑蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "虎斑蝶",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "<style=ItemHighlight>有毒</style>，毒性来自吃的食物。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6245af5e70462c66acd558f91615fdbada4419efe3561e7cf9ab8bfe7e67be33.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44055,
+   "name": "螳螂",
+   "kind": "昆虫",
+   "kind_note": "螳螂",
+   "display_name": "螳螂",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "不管对手有多巨型，螳螂都会挑衅。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6bc1e1ec74cedd84a9a0c90e5302767fda0bc9501d79fcc2dc455b5e2e692542.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44056,
+   "name": "兰花螳螂",
+   "kind": "昆虫",
+   "kind_note": "螳螂",
+   "display_name": "兰花螳螂",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它喜欢待在花上，这朵花可以不是兰花。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/42c4122db4bc78ea223e865612ea59a3c5804accc7c79575ec4aa0ee5b92e1fa.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44058,
+   "name": "蜜蜂",
+   "kind": "昆虫",
+   "kind_note": "蜜蜂",
+   "display_name": "蜜蜂",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "所产的蜂蜜会是什么口味，取决于它采了什么花。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bd526d6d27e3d32a71a62a7d2171d96c0f549f8888a8d8656645111f90233420.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44059,
+   "name": "虎纹剑尾凤蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "虎纹剑尾凤蝶",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "有“虎”有“剑”，但其实脾气温和。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/43ab0d6e9205415cbff03faca69e2242b4f3494399ea94bf466bf461e3f348d2.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44060,
+   "name": "夹竹桃天蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "夹竹桃天蛾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "迷彩造型是为了和环境融为一体。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/49311efd400ded143394b5471be2bbc968c1a6993d6f7761518cf69439cde356.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44061,
+   "name": "蚕蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "蚕蛾",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "破茧而出的它，失去了进食的能力。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/eed6109fe13ac234f7f92bd6e03dba007c66dd53dc989431c60ca8663b432cc5.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44062,
+   "name": "萤火虫",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "萤火虫",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "发不发光，全看它的心情。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ce68e96da2b3ef5e0b1ea235bd6068475ec79dcb3f7c13c9424a08c4af5b1da1.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44063,
+   "name": "绿罗花金龟",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "绿罗花金龟",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "看上去像绿宝石，但前提是没将它翻过来。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/92834dcb0da3efc75f5515cf2dc149198e32d23a2751e6de9baf44d298bf422e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44064,
+   "name": "弧丽金龟",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "弧丽金龟",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "打不过，那就“装死”。这是弧丽金龟的策略。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/88b4d8981d78f9f5667974909d07bbf6591e198d3fe7a253e80d39a651e10e2f.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44065,
+   "name": "鹤顶粉蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "鹤顶粉蝶",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "鹤顶粉蝶没有毒性，但不代表可以吃进肚子里。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2516d2b94982a2ae7d58430aaef2d21e88dc2d9fdde817ac4e8074459e020b8e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44067,
+   "name": "红天蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "红天蛾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它鲜艳的红色，专为黑夜而设。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/aa713d15b51455a7efd35d2b31444e0678939aa2f810315ffee3ead58e51fa79.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44068,
+   "name": "黑丽翅蜻",
+   "kind": "昆虫",
+   "kind_note": "蜻蜓",
+   "display_name": "黑丽翅蜻",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "完美地诠释了什么叫五彩斑斓的黑。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/872f8b9d6f67ac8fc6669ac20f94bfb6ad8b235385365bd00897c5a88d3884f0.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44070,
+   "name": "咖啡透翅天蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "咖啡透翅天蛾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它喜欢吃的是咖啡花，不是咖啡豆。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/abdd420abb023f8c8bbf0464c351bf9fd9d8c960617547edbbcdbf0965f35760.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44071,
+   "name": "麋鹿鬼艳锹",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "麋鹿鬼艳锹",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "长麋鹿角的不一定是麋鹿，也可以是麋鹿鬼艳锹。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/927c30bfefe90a70b15ba8b285feef7608c6ac9f997e73b71be8bbd04c58bedb.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44072,
+   "name": "彩艳吉丁虫",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "彩艳吉丁虫",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "以食为天的彩艳吉丁虫，大难临头也不一定会逃。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/fb4302f40ae7bd14e56f10b34f556190d10cec102d24974b81928fa8c93772cb.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44074,
+   "name": "曙凤蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "曙凤蝶",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "可以抵御低温的曙凤蝶，比一般蝴蝶更为粗壮。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/530b8fc63d2862c748d5d9be5fcb7ac7dc6f71a15701ede495df9e14e541a58e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44075,
+   "name": "电蛱蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "电蛱蝶",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "请放心触摸，蝶翅上没有电流经过。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d1a060deff5ee9cd6cf28ff3d270052f764afc7ba11e89c64d83ab1d90a9aa1c.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44076,
+   "name": "嘉翠蛱蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "嘉翠蛱蝶",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "大自然在它的翅膀上画了一幅水墨画。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/19a7f7b56deaf982cf2073fb6ba6f8ae4c29f95750466645d4d7419d0d510424.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44077,
+   "name": "长尾大蚕蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "长尾大蚕蛾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "遭遇危机的时候，它会牺牲那好看的长尾。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8b933767c19313b10f319ca06eee67ff4d38338b664855dc0ee1be37c394fa21.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44078,
+   "name": "纱钩蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "纱钩蛾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "透明的翅膀是为了能更好地隐身。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/06ff900cbde4b9534c8cd9ed50195fbda3d98f49cb470598030d78dfc8b19079.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44079,
+   "name": "报喜斑粉蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "报喜斑粉蝶",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "遇上它，不一定代表有喜事，但至少心情会不错。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bc26dc20f1feb97b529d43671c492416a9595ee69d2f28d1e7e4671b5988478e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44080,
+   "name": "升天剑凤蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "升天剑凤蝶",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它喜欢螺旋上升，原因不明。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ab71473fa04f88a025efd22071c9259fbfd9a150d646d183a297b8e4f913e1c9.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44083,
+   "name": "大黑鳃金龟",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "大黑鳃金龟",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "哪里有好吃的作物，它都知道。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/92389f398b7a911b0f77a4558c13f5c46ed80edd57524b2eb6079936b4d1def6.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44084,
+   "name": "六星步甲",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "六星步甲",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "超强斗志，造就超强战绩。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1b8c9d0c0c9094480395a178ce9cac559cbd0371f8cf3209e4d4aeed325a6a4c.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44085,
+   "name": "光明女神闪蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "光明女神闪蝶",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "一面华丽，一面低调。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5660416b7c7e497a854219032588018a7060e4efe4fc83367eaef9531480d42f.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44086,
+   "name": "月亮蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "月亮蛾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "名字里有“月亮”，但比较喜欢在太阳下活动。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a4f8774d4fb1c13f68b025b844299b73162831bad382191e6f5002b4c8d19239.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44087,
+   "name": "太阳蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "太阳蛾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "名字里有“太阳”，也的确喜欢在太阳下活动。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8ec200bb70c424642966edcce506eee9d650e190ed7e4de4e9f6876d7f460464.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44089,
+   "name": "海角蜜蜂",
+   "kind": "昆虫",
+   "kind_note": "蜜蜂",
+   "display_name": "海角蜜蜂",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "<style=ItemHighlight>毒性</style>超强，小心被蛰。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/188541e39596b8620314715e266ca70e9e5e1a44b41cf63dbab9d3d22479fd7e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44093,
+   "name": "熊蜂",
+   "kind": "昆虫",
+   "kind_note": "蜜蜂",
+   "display_name": "熊蜂",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "像熊，比熊温柔。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/09528196c52e1a55fccac8e837d510012bb2fbbfc7f79b12f7ac8343bcc9072a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44094,
+   "name": "黄蜻",
+   "kind": "昆虫",
+   "kind_note": "蜻蜓",
+   "display_name": "黄蜻",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "黄蜻，不一定都是黄色的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a6ff04d3a5c961395a51188df23da8536af849bec8c3b3641f101cb01c347b04.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44095,
+   "name": "玉带蜻",
+   "kind": "昆虫",
+   "kind_note": "蜻蜓",
+   "display_name": "玉带蜻",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "一般来说，很难察觉它们的“腰带”长得不一样。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ad7d4eecae6ceab2239b3217d45b306c4d8f93c3cf75f6c38f475f6c863a9c5d.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44097,
+   "name": "宽缘窗萤",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "宽缘窗萤",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "对它来说，蜗牛是自带碗的美味浓汤。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/22cfd4e23c11d712d97b28ded0d4343c7aa7c7128d85351da8c7ef3d813a502a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44098,
+   "name": "银目天蚕蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "银目天蚕蛾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "翅膀上的眼斑不是眼睛。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4b4745fd03f22fbcaa63a73131a596b0bea5462d41abbc2ad624a6480a4263a8.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44099,
+   "name": "蜂鸟鹰蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "蜂鸟鹰蛾",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它并没有“抄袭”蜂鸟的长相。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/792ed980b6c8ea912ab78cfbd0152a0e0b23d891cc863538b8d88d03000573f1.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44100,
+   "name": "桃红颈天牛",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "桃红颈天牛",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它会把树啃到体无完肤。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/99fea35ed9ea5ace74d288a264dc8d66b58702583bd3395a81ee70646c71ea19.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44101,
+   "name": "天蓝豆娘",
+   "kind": "昆虫",
+   "kind_note": "蜻蜓",
+   "display_name": "天蓝豆娘",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它也可以不是天蓝色的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e4e103069c3192bd9acd2117598d5c7c42cb252948bfc6e639cbb8e647b97649.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44102,
+   "name": "蜜罐蚁",
+   "kind": "昆虫",
+   "kind_note": "蚂蚁",
+   "display_name": "蜜罐蚁",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它能证明蜜蜂和蚂蚁之间存在亲缘关系。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4fd2630259941b2a7ef076c2b621f46707e1df7b267bb46a8a6a88766a0c2b5a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44103,
+   "name": "收获蚁",
+   "kind": "昆虫",
+   "kind_note": "蚂蚁",
+   "display_name": "收获蚁",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它们会建粮仓来储存收获回来的粮食。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f711b667ad4219f244c240e2b06a2949ccdc3bd8e40dd92ed721ad476fe4ad4e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44106,
+   "name": "花园葱蜗牛",
+   "kind": "昆虫",
+   "kind_note": "蜗牛",
+   "display_name": "花园葱蜗牛",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "不在花园，也会遇见花园葱蜗牛。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f65b3b90a5c4068addfe464ab194c61678a08859205c7c32935be11b7a8e1d0a.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44107,
+   "name": "豹纹守宫",
+   "kind": "昆虫",
+   "kind_note": "蜥蜴",
+   "display_name": "豹纹守宫",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它的“豹纹”，存在多种颜色的可能性。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1a28bd27c9b11320e17ab01bcedaceab99df0c2b24843d629a5253a2542d90bb.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44112,
+   "name": "茴香凤蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "茴香凤蝶",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "喜欢吃茴香，所以叫茴香凤蝶。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/efb25959cb8e2c548e056e1f63bd527e7abac18155734c256f3bd5e563b95dbf.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44113,
+   "name": "荨麻蛱蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "荨麻蛱蝶",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "喜欢吃荨麻，所以叫荨麻蛱蝶。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6c5be6bd1961704cf20fe069d898253ce29670350ff6dc5d3d26971514891737.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44114,
+   "name": "肥角锹甲",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "肥角锹甲",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "客观地说，它其实并不“肥”。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/28a2c13c44a3b1eb9bcc60bfbe2524183afee783ead88b90179b2f1e975e7d85.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44115,
+   "name": "直升机豆娘",
+   "kind": "昆虫",
+   "kind_note": "蜻蜓",
+   "display_name": "直升机豆娘",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它能直接把蜘蛛从蛛网上薅下来吃。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2b7ca2ad95ff6f675ae1dd8d43cbe70fa30002fffbba79d1395ca3b3a687d1e1.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44118,
+   "name": "红星蓝弄蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "红星蓝弄蝶",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "刚羽化时有点丑，也是没办法的事。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5f9c792cde1c21b7c71ebd2ca8eb53944cbab938b5a716d08b4532f717196f30.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44119,
+   "name": "萨维奇锯锹",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "萨维奇锯锹",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它的锯子，锯不动树。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4ddb96da56a18d7f4df6399f1aa073c9dd523c9b5ed5b9974b74b7ac041a1e68.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44120,
+   "name": "蜣螂",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "蜣螂",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它能把很多东西搓成球。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a90b0a66618fb27d13ad7db14645c1b4109eeb90f26225340c87d548cd8acd56.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44121,
+   "name": "长喙天蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "长喙天蛾",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "长喙是为了吸蜜而演化出来的。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7e2a9e42a7ae41bacf5b68de7f59b52da3634ddd75130e9d11461a7a09fceada.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44122,
+   "name": "木星鼠妇",
+   "kind": "昆虫",
+   "kind_note": "鼠妇",
+   "display_name": "木星鼠妇",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "虽然说是宠物，但和普通鼠妇也就只有颜色的差异。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/cdd1958af096c50e7d1e0e48cb4c1e14949b641396ca4a9513d12234d9c4d6cf.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44123,
+   "name": "小丑鼠妇",
+   "kind": "昆虫",
+   "kind_note": "鼠妇",
+   "display_name": "小丑鼠妇",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "红黑配色，不是为了模仿小丑。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1dd5436a8475f4164486f706277b08e6347cad796b9804b26dcc2a2a35a28c31.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44125,
+   "name": "猩红蜻蜓",
+   "kind": "昆虫",
+   "kind_note": "蜻蜓",
+   "display_name": "猩红蜻蜓",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "猩红，说明它正处于年轻力壮的时期。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7c7024cebaa8750026727276feab0d537dad379c8eb7cc1a1f5f3aa641ee9e5e.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44126,
+   "name": "黑蜂",
+   "kind": "昆虫",
+   "kind_note": "蜜蜂",
+   "display_name": "黑蜂",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "就算在高寒气候下，也能产蜜。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4ff66ad4ce71341421b070aaf450d28013ff1310e4aa17a531ad9d631b6d8b15.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44127,
+   "name": "蛛蜂",
+   "kind": "昆虫",
+   "kind_note": "蜜蜂",
+   "display_name": "蛛蜂",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "蜘蛛的身体，是它的产房。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/eaa4a521009307f64f12e728dab81402664b9ec05a9d3cf201a6b1472f0ed6f1.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44128,
+   "name": "雪人鼠妇",
+   "kind": "昆虫",
+   "kind_note": "鼠妇",
+   "display_name": "雪人鼠妇",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它的雪白，让它在宠物市场大受欢迎。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9dfeae208dca317cf8385d8a8bd7f97887ce3068ede6fe95e1a2da3601fd74c5.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44129,
+   "name": "矮酸臭蚁",
+   "kind": "昆虫",
+   "kind_note": "蚂蚁",
+   "display_name": "矮酸臭蚁",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它的气味，有人觉得是腐烂的椰子，有人觉得是香茅。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4604ddacff11c7d89d6297ff83c2923157f61395ae58c3f8af7221ae19bebc06.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44130,
+   "name": "红翡翠球马陆",
+   "kind": "昆虫",
+   "kind_note": "马陆",
+   "display_name": "红翡翠球马陆",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "和鼠妇长得像，是一种趋同演化。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d5afed8f593aec54ab64dc824f6c56edb6a1d3dbccf528814080acc61287a3c7.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44132,
+   "name": "亮朽木甲",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "亮朽木甲",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它的幼虫，正是木头变朽木的根源。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e0105b6821e471d43ee4117f0a537643391e86ec480926b7e0f482c274e9cfe3.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44133,
+   "name": "染雪毒蛾",
+   "kind": "昆虫",
+   "kind_note": "飞蛾",
+   "display_name": "染雪毒蛾",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "是染，雪毒蛾。不是染雪，毒蛾。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/76f6606d33bf7a791542df8c47cd2efbc8ba0b3459199402ac114147f55e358b.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44135,
+   "name": "雪虫",
+   "kind": "昆虫",
+   "kind_note": "蚜虫",
+   "display_name": "雪虫",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "可以伪装是雪的虫。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b4d076e4b6b4c89c78ddef42a5f6e2f6657d9e908bcb3eda1335fab8931e5693.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44136,
+   "name": "锯角雪萤",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "锯角雪萤",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "为了节约能量，它不会发出太久的光。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bf7eacfcee15e501021a9f159625efbd8b33868e5df5bba0793513e083b5868d.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44137,
+   "name": "姬蓝星天牛",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "姬蓝星天牛",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "幼虫时期，能蛀穿木头。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/34e2bc91cda1d5ca2bff93dcaf74640c34a01ed486d867939acfbb236f20a123.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44138,
+   "name": "细黄胡蜂",
+   "kind": "昆虫",
+   "kind_note": "蜜蜂",
+   "display_name": "细黄胡蜂",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "黄胡蜂，比胡蜂的脾气好一点。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1861050847aca92f7aac466a8cd7c03a916b42cc2c9bcccbcd21e603ece95509.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44139,
+   "name": "波纹扁角叶甲",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "波纹扁角叶甲",
+   "grade": "A",
+   "islet_specialty": false,
+   "detail": "它身上的波纹，应该没有什么特别含义。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4d9a72691d181bb13c1af52cb772f93a2355c7a4fd03348cdbf70516e570b2d3.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44140,
+   "name": "臭巨山蚁",
+   "kind": "昆虫",
+   "kind_note": "蚂蚁",
+   "display_name": "臭巨山蚁",
+   "grade": "S",
+   "islet_specialty": false,
+   "detail": "它也有可能被自己喷出来的臭液伤到。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9db70962cdcc7d06d0103732427ac3a1dcbaaccd65fa309f73693b4911e63245.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44155,
+   "name": "白金龟",
+   "kind": "昆虫",
+   "kind_note": "甲虫",
+   "display_name": "白金龟",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它的白色，是自然界中最极致的白。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7358708495e6193819105637a95ca1e2e6b44db5c908e58b1de698d3cda4f415.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44156,
+   "name": "虎头蜂",
+   "kind": "昆虫",
+   "kind_note": "蜜蜂",
+   "display_name": "虎头蜂",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "虎头蜂会抢劫蜜蜂。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b780bb668cc3190f9f4fce473b74e194ae6d32c04dd110e000733d4b0c0f2db7.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44157,
+   "name": "酢漿灰蝶",
+   "kind": "昆虫",
+   "kind_note": "蝴蝶",
+   "display_name": "酢漿灰蝶",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "爱吃酢浆草，所以叫酢浆灰蝶。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9a8abf00c3b2a054dd312a2bef166689f5fa750cb2c90feb7fda8dbf80aebed5.png",
+   "flower": null,
+   "points": []
+  },
+  {
+   "id": 44158,
+   "name": "白玉蜗牛",
+   "kind": "昆虫",
+   "kind_note": "蜗牛",
+   "display_name": "白玉蜗牛",
+   "grade": "C",
+   "islet_specialty": false,
+   "detail": "它与危害性很高的褐云玛瑙螺是同一物种。",
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4656d7fa1ade67c96bd24c699d3967d1989a4c176c9f9f574b005cdbe5ed300a.png",
+   "flower": null,
+   "points": []
+  }
+ ],
+ "notes": {
+  "flower_state": "特定的星屿状态只会出现对应颜色的鲜花。\n① 普通星屿 ② 物产丰富之屿 ③ 物产丰饶之屿"
+ },
+ "point_types": [
+  {
+   "code": "Station",
+   "name": "传送点",
+   "special": true,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/Station.png"
+  },
+  {
+   "code": "StarDoor",
+   "name": "星门",
+   "special": true,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/StarDoor.png"
+  },
+  {
+   "code": "Crops",
+   "name": "本地农作物",
+   "special": false,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/Crops.png"
+  },
+  {
+   "code": "Fish",
+   "name": "河鱼",
+   "special": false,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/Fish.png"
+  },
+  {
+   "code": "SeaFish",
+   "name": "海鱼",
+   "special": false,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/SeaFish.png"
+  },
+  {
+   "code": "SPFish",
+   "name": "鱼类",
+   "special": false,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/SPFish.png"
+  },
+  {
+   "code": "Seafood",
+   "name": "海鲜",
+   "special": false,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/Seafood.png"
+  },
+  {
+   "code": "Insect",
+   "name": "昆虫",
+   "special": false,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/Insect.png"
+  },
+  {
+   "code": "Ore",
+   "name": "矿石",
+   "special": false,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/Ore.png"
+  },
+  {
+   "code": "LocalSpecialties",
+   "name": "本地特产",
+   "special": false,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/LocalSpecialties.png"
+  },
+  {
+   "code": "TidesStar",
+   "name": "漂流星",
+   "special": false,
+   "icon": "https://xinggu.i7f.cn/media/catalog-png/starsea/islet_types/TidesStar.png"
+  }
+ ]
+}
