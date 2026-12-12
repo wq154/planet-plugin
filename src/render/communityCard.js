@@ -283,7 +283,35 @@ const RANK_CSS = `
 .main{padding:28px 34px 0}
 `
 
-/** 菜价榜纯文本，星空码独占一行，价格另起一行 */
+/** 商店 markdown，给官方 QQBot 用：星空码单独一格，商品列在下面 */
+export function shopMarkdown(groups = [], maxCode = 8, maxItem = 8) {
+  const BT = "```"
+  let md = "格连商店\n"
+  md += `# 在售商品 · ${groups.reduce((n, g) => n + g.items.length, 0)} 件\n\n`
+  for (const g of groups.slice(0, maxCode)) {
+    const who = g.author ? `　${g.author}` : ""
+    md += `**${g.code}**${who}　${g.items.length} 件\n\n`
+    md += `${BT}${g.code}\n${BT}\n\n`
+    const shown = g.items.slice(0, maxItem).map((i) => `${i.name}${i.count > 1 ? ` ×${i.count}` : ""}`)
+    if (g.items.length > maxItem) shown.push(`…还有 ${g.items.length - maxItem} 件`)
+    md += `${shown.join("\n")}\n\n`
+  }
+  if (groups.length > maxCode) md += `…还有 ${groups.length - maxCode} 个星空码\n\n`
+  md += "数据来自星谷社区玩家提交，交易请在游戏内完成"
+  return md
+}
+
+/** 商店纯文本，星空码独占一行 */
+export function shopText(groups = []) {
+  const lines = ["【格连商店】"]
+  for (const g of groups) {
+    lines.push("", `${g.code}${g.author ? `　${g.author}` : ""}　${g.items.length} 件`)
+    for (const i of g.items) lines.push(`  ${i.name}${i.count > 1 ? ` ×${i.count}` : ""}`)
+  }
+  lines.push("", "数据来自星谷社区玩家提交，交易请在游戏内完成")
+  return lines.join("\n")
+}
+/** 菜价榜纯文本，星空码独占一行 */
 export function priceRankText(groups = [], topN = 5) {
   const lines = ["【菜价榜】各作物报价最高的星空码", ""]
   for (const g of groups) {

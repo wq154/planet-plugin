@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot } from "../src/config/config.js"
-import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown } from "../src/render/communityCard.js"
+import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown, shopMarkdown, shopText } from "../src/render/communityCard.js"
 import { marketPriceCard, marketShopCard, marketText } from "../src/render/marketCard.js"
 import { vegetablePrices, shopItems, rankings, activities } from "../src/site/api.js"
 import {
@@ -230,9 +230,9 @@ export class Community extends PlanetApp {
     const m = this.match(e, rule("(?:今日)?菜价(?:\\s+(.+))?$"))
     const kw = (m?.[1] || "").trim()
 
-    // 优先读官方市集
+    // 优先读官方市集；官方为空时回退社区数据
     const home = await this.marketHome(e)
-    if (home) {
+    if (home && home.crops.length) {
       const crops = kw ? home.crops.filter((c) => c.name.includes(kw)) : home.crops
       if (kw && !crops.length) {
         return e.reply(`你的市集里没有「${kw}」。发 p菜价 看全部。`, false, { at: false })
@@ -260,9 +260,9 @@ export class Community extends PlanetApp {
     const m = this.match(e, rule("商店(?:\\s+(.+))?$"))
     const kw = (m?.[1] || "").trim()
 
-    // 优先读官方市集
+    // 优先读官方市集；官方为空时回退社区数据
     const home = await this.marketHome(e)
-    if (home) {
+    if (home && home.goods.length) {
       const goods = kw ? home.goods.filter((g) => g.name.includes(kw)) : home.goods
       if (kw && !goods.length) {
         return e.reply(`你的商店里没有「${kw}」。发 p商店 看全部。`, false, { at: false })
@@ -284,7 +284,30 @@ export class Community extends PlanetApp {
       : items
     if (!data.length) return e.reply(`没有找到「${kw}」相关的商品。发 p商店 看全部。`, false, { at: false })
 
-    return this.sendCard(e, shopCard(data), { tag: "shop", text: communityText("shop", data) })
+    // 按星空码分组：官方 QQBot 发 markdown，其余发合并转发
+    const groups = groupShopByCode(data)
+    if (isQBot(e)) {
+      return e.reply(shopMarkdown(groups), false)
+    }
+
+    const MAX_CODE = 8
+    const MAX_ITEM = 8
+    const nodes = []
+    for (const g of groups.slice(0, MAX_CODE)) {
+      nodes.push(`${g.code}${g.author ? `　${g.author}` : ""}　${g.items.length} 件`)
+      for (const i of g.items.slice(0, MAX_ITEM)) nodes.push(`${i.name}${i.count > 1 ? ` ×${i.count}` : ""}`)
+      if (g.items.length > MAX_ITEM) nodes.push(`…还有 ${g.items.length - MAX_ITEM} 件`)
+    }
+    if (groups.length > MAX_CODE) nodes.push(`…还有 ${groups.length - MAX_CODE} 个星空码`)
+    nodes.push("数据来自星谷社区玩家提交，交易请在游戏内完成")
+
+    try {
+      const { default: common } = await import("../../../lib/common/common.js")
+      return await e.reply(await common.makeForwardMsg(e, nodes, "格连商店"), false)
+    } catch (err) {
+      globalThis.logger?.error?.(`[星布谷地] 商店转发失败，改发文本：${err?.message || err}`)
+      return e.reply(shopText(groups), false, { at: false })
+    }
   }
 
   async ranking(e) {
@@ -541,4 +564,18 @@ function groupPricesByCrop(items) {
       return { crop, rows, maxPrice, maxCount, total: rows.length }
     })
     .sort((a, b) => b.maxPrice - a.maxPrice || b.maxCount - a.maxCount)
+}
+
+/** 商店按星空码分组 */
+function groupShopByCode(items) {
+  const map = new Map()
+  for (const it of items) {
+    const code = String(it.star_code || "").trim().toUpperCase()
+    if (!code) continue
+    if (!map.has(code)) map.set(code, { code, author: it.author_name || "", items: [] })
+    const g = map.get(code)
+    if (!g.author && it.author_name) g.author = it.author_name
+    g.items.push({ name: it.item_name || "?", count: Number(it.item_count) || 1 })
+  }
+  return [...map.values()].sort((a, b) => b.items.length - a.items.length)
 }
