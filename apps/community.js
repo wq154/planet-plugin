@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot } from "../src/config/config.js"
-import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText } from "../src/render/communityCard.js"
+import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown } from "../src/render/communityCard.js"
 import { marketPriceCard, marketShopCard, marketText } from "../src/render/marketCard.js"
 import { vegetablePrices, shopItems, rankings, activities } from "../src/site/api.js"
 import {
@@ -201,23 +201,22 @@ export class Community extends PlanetApp {
     const groups = groupPricesByCrop(items)
     if (!groups.length) return e.reply("暂时没有菜价数据。", false, { at: false })
 
-    // 只出图，不再额外发文本
-    const card = priceRankCard(groups, topN)
+    // 官方 QQBot 走 markdown 表格，其余适配器走合并转发（文本可复制）
     const text = priceRankText(groups, topN)
-    const cfg = this.conf?.render || {}
+    const isQQBot = String(e.bot?.adapter?.name || "") === "QQBot"
 
-    if (cfg.enabled !== false) {
-      try {
-        const { shoot } = await import("../src/render/shoot.js")
-        const r = await shoot(card, { tag: "price-rank", timeout: cfg.timeout, scale: cfg.scale })
-        if (r.ok && globalThis.segment?.image) {
-          return await e.reply(globalThis.segment.image(r.buffer), false)
-        }
-      } catch (err) {
-        globalThis.logger?.error?.(`[星布谷地] 菜价榜出图失败：${err?.message || err}`)
-      }
+    if (isQQBot) {
+      return e.reply(priceRankMarkdown(groups, topN), false)
     }
-    return e.reply(text, false, { at: false })
+
+    try {
+      const { default: common } = await import("../../../lib/common/common.js")
+      const forward = await common.makeForwardMsg(e, [text], "菜价榜")
+      return await e.reply(forward, false)
+    } catch (err) {
+      globalThis.logger?.error?.(`[星布谷地] 菜价榜转发失败，改发文本：${err?.message || err}`)
+      return e.reply(text, false, { at: false })
+    }
   }
 
   async price(e) {

@@ -283,15 +283,35 @@ const RANK_CSS = `
 .main{padding:28px 34px 0}
 `
 
-/** 菜价榜纯文本，方便直接复制星空码 */
+/** 菜价榜纯文本，星空码独占一行，价格另起一行 */
 export function priceRankText(groups = [], topN = 5) {
-  const lines = ["【菜价榜】各作物最高价星空码"]
+  const lines = ["【菜价榜】各作物报价最高的星空码", ""]
   for (const g of groups) {
-    lines.push("", `— ${g.crop} —`)
-    if (g.maxCount > 1) lines.push(`（最高 ${g.maxPrice} 星币，${g.maxCount} 人并列，以下为最新 ${Math.min(topN, g.rows.length)} 个）`)
-    for (const r of g.rows.slice(0, topN)) {
-      lines.push(`${r.starCode}  ${r.price} 星币${r.author ? `  ${r.author}` : ""}`)
-    }
+    const tie = g.maxCount > 1 ? `（${g.maxCount} 人并列，取最新）` : ""
+    lines.push(`${g.crop}　最高 ${g.maxPrice} 星币${tie}`)
+    g.rows.slice(0, topN).forEach((r, i) => {
+      lines.push(`${i + 1}. ${r.starCode}`)
+      lines.push(`   ${r.price} 星币`)
+    })
+    lines.push("")
   }
+  lines.push("数据来自星谷社区玩家提交，价格以游戏内为准")
   return lines.join("\n")
+}
+
+/** 菜价榜 markdown 表格，给官方 QQBot 用 */
+export function priceRankMarkdown(groups = [], topN = 5) {
+  const out = ["## 菜价榜", ""]
+  for (const g of groups) {
+    const tie = g.maxCount > 1 ? `　${g.maxCount} 人并列，取最新` : ""
+    out.push(`**${g.crop}**　最高 ${g.maxPrice} 星币${tie}`, "")
+    out.push("| 排名 | 星空码 | 价格 |")
+    out.push("| :--- | :--- | ---: |")
+    g.rows.slice(0, topN).forEach((r, i) => {
+      out.push(`| ${i + 1} | ${r.starCode} | ${r.price} 星币 |`)
+    })
+    out.push("")
+  }
+  out.push("> 数据来自星谷社区玩家提交，价格以游戏内为准")
+  return out.join("\n")
 }
