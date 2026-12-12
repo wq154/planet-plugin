@@ -1,20 +1,44 @@
+import fs from "node:fs"
+import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
+import { pluginRoot } from "../src/config/config.js"
 import { priceCard, shopCard, rankCard, activityCard, communityText } from "../src/render/communityCard.js"
 import { vegetablePrices, shopItems, rankings, activities } from "../src/site/api.js"
+import {
+  publishPrice,
+  publishShopItem,
+  publishConsignment,
+  publishWanted,
+  publishTeam,
+  publishInvite
+} from "../src/site/publish.js"
+import { getStarCode, setStarCode, removeStarCode, isValidStarCode } from "../src/site/starcode.js"
+
+const BIND_FILE = path.join(pluginRoot, "data", "bind.json")
 
 /**
- * 星谷社区指令（只读）
- *   p菜价 [作物]      今日菜价
- *   p商店 [关键词]    格连商店
- *   p排行 [物种]      巨物排行
- *   p社区活动         活动列表
+ * 星谷社区指令
+ * 查询：p菜价 / p商店 / p排行 / p社区活动
+ * 绑定：p绑定星空码 <码> / p我的星空码 / p解绑星空码
+ * 发布：p菜价 发布 / p商店 发布 / p寄售 发布 / p求购 发布 / p组队 发布 / p邀请码 <码>
  */
 export class Community extends PlanetApp {
   constructor() {
     super({
       name: "星布谷地社区",
-      dsc: "菜价、商店、巨物排行与社区活动",
+      dsc: "菜价、商店、排行、活动查询与发布",
       rule: [
+        { reg: rule("(?:绑定|设置)星空码\\s*([A-Za-z0-9]{6,12})$"), fnc: "bindStarCode" },
+        { reg: rule("我的星空码$"), fnc: "myStarCode" },
+        { reg: rule("解绑星空码$"), fnc: "unbindStarCode" },
+
+        { reg: rule("(?:今日)?菜价\\s*发布\\s+(.+)$"), fnc: "publishPrice" },
+        { reg: rule("商店\\s*发布\\s+(.+)$"), fnc: "publishShop" },
+        { reg: rule("寄售\\s*发布\\s+(.+)$"), fnc: "publishConsign" },
+        { reg: rule("求购\\s*发布\\s+(.+)$"), fnc: "publishWant" },
+        { reg: rule("组队\\s*发布\\s+(.+)$"), fnc: "publishTeam" },
+        { reg: rule("邀请码\\s+([A-Za-z0-9]{4,20})$"), fnc: "publishInvite" },
+
         { reg: rule("(?:今日)?菜价(?:\\s+(.+))?$"), fnc: "price" },
         { reg: rule("商店(?:\\s+(.+))?$"), fnc: "shop" },
         { reg: rule("排行(?:\\s+(\\S+))?$"), fnc: "ranking" },
@@ -23,7 +47,104 @@ export class Community extends PlanetApp {
     })
   }
 
-  /** p菜价 [作物] */
+  qq(e) {
+    return String(e.user_id || e.sender?.user_id || "")
+  }
+
+  /** 本机 p绑定ck 记录里的角色信息 */
+  boundAccount(e) {
+    try {
+      const db = JSON.parse(fs.readFileSync(BIND_FILE, "utf8"))
+      return db[this.qq(e)] || null
+    } catch {
+      return null
+    }
+  }
+
+  /** 发布所需的身份：星空码 + UID + 昵称 */
+  identity(e) {
+    const star = getStarCode(this.qq(e))
+    if (!star) return null
+    const acc = this.boundAccount(e)
+    return {
+      starCode: star.starCode,
+      uid: acc?.uid || star.uid || "",
+      gameName: acc?.nickname || star.gameName || ""
+    }
+  }
+
+  /** 没有星空码时的统一提示 */
+  async needStarCode(e) {
+    return e.reply(
+      [
+        "发布需要先绑定星空码。",
+        "",
+        "星空码在游戏内「星球 → 分享」里，是一串 8 位字母数字。",
+        "米游社接口不返回星空码，只能手动填。",
+        "",
+        "绑定：p绑定星空码 <你的星空码>"
+      ].join("\n"),
+      false,
+      { at: false }
+    )
+  }
+
+  // ── 星空码 ───────────────────────────────────────
+
+  async bindStarCode(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("(?:绑定|设置)星空码\\s*([A-Za-z0-9]{6,12})$"))
+    const code = (m?.[1] || "").trim().toUpperCase()
+    if (!isValidStarCode(code)) {
+      return e.reply("星空码格式不对，应该是 8 位字母数字，例如 p绑定星空码 VVD7MADJ", false, { at: false })
+    }
+    const acc = this.boundAccount(e)
+    const rec = setStarCode(this.qq(e), code, acc?.nickname || "", acc?.uid || "")
+    return e.reply(
+      [
+        "星空码绑定成功",
+        `星空码：${rec.starCode}`,
+        acc?.nickname ? `角色：${acc.nickname}` : "",
+        acc?.uid ? `UID：${acc.uid}` : "",
+        "",
+        "现在可以发布：p菜价 发布 辣椒 18",
+        "撤销绑定：p解绑星空码"
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      false,
+      { at: false }
+    )
+  }
+
+  async myStarCode(e) {
+    if (!this.enabled) return false
+    const star = getStarCode(this.qq(e))
+    if (!star) {
+      return e.reply("还没绑定星空码。发 p绑定星空码 <码> 绑定。", false, { at: false })
+    }
+    const acc = this.boundAccount(e)
+    return e.reply(
+      [
+        `星空码：${star.starCode}`,
+        acc?.nickname ? `角色：${acc.nickname}` : "",
+        acc?.uid ? `UID：${acc.uid}` : "",
+        `绑定时间：${String(star.boundAt || "").slice(0, 16).replace("T", " ")}`
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      false,
+      { at: false }
+    )
+  }
+
+  async unbindStarCode(e) {
+    if (!this.enabled) return false
+    return e.reply(removeStarCode(this.qq(e)) ? "已解绑星空码。" : "你还没绑定星空码。", false, { at: false })
+  }
+
+  // ── 查询 ─────────────────────────────────────────
+
   async price(e) {
     if (!this.enabled) return false
     const m = this.match(e, rule("(?:今日)?菜价(?:\\s+(.+))?$"))
@@ -38,18 +159,11 @@ export class Community extends PlanetApp {
     if (!items.length) return e.reply("暂时没有菜价数据。", false, { at: false })
 
     const data = kw ? items.filter((i) => `${i.crops_data || ""}${i.related_name || ""}${i.title || ""}`.includes(kw)) : items
-    if (!data.length) {
-      return e.reply(`没有找到「${kw}」的菜价记录。发 p菜价 看全部。`, false, { at: false })
-    }
+    if (!data.length) return e.reply(`没有找到「${kw}」的菜价记录。发 p菜价 看全部。`, false, { at: false })
 
-    const card = priceCard(data)
-    return this.sendCard(e, card, {
-      tag: "price",
-      text: communityText("price", collectPrices(data))
-    })
+    return this.sendCard(e, priceCard(data), { tag: "price", text: communityText("price", collectPrices(data)) })
   }
 
-  /** p商店 [关键词] */
   async shop(e) {
     if (!this.enabled) return false
     const m = this.match(e, rule("商店(?:\\s+(.+))?$"))
@@ -71,7 +185,6 @@ export class Community extends PlanetApp {
     return this.sendCard(e, shopCard(data), { tag: "shop", text: communityText("shop", data) })
   }
 
-  /** p排行 [物种] */
   async ranking(e) {
     if (!this.enabled) return false
     const m = this.match(e, rule("排行(?:\\s+(\\S+))?$"))
@@ -85,15 +198,12 @@ export class Community extends PlanetApp {
     }
     if (!groups.length) return e.reply("暂时没有排行数据。", false, { at: false })
 
-    const data = kw
-      ? groups.filter((g) => JSON.stringify(g).includes(kw))
-      : groups
+    const data = kw ? groups.filter((g) => JSON.stringify(g).includes(kw)) : groups
     if (!data.length) return e.reply(`没有找到「${kw}」的排行。发 p排行 看全部。`, false, { at: false })
 
     return this.sendCard(e, rankCard(data), { tag: "rank", text: communityText("rank", data) })
   }
 
-  /** p社区活动 */
   async activity(e) {
     if (!this.enabled) return false
     let items
@@ -103,8 +213,156 @@ export class Community extends PlanetApp {
       return e.reply(`取活动失败：${err.message}`, false, { at: false })
     }
     if (!items.length) return e.reply("暂时没有社区活动。", false, { at: false })
-
     return this.sendCard(e, activityCard(items), { tag: "activity", text: communityText("activity", items) })
+  }
+
+  // ── 发布 ─────────────────────────────────────────
+
+  /** p菜价 发布 辣椒 18 水稻 11 */
+  async publishPrice(e) {
+    if (!this.enabled) return false
+    const idt = this.identity(e)
+    if (!idt) return this.needStarCode(e)
+
+    const m = this.match(e, rule("(?:今日)?菜价\\s*发布\\s+(.+)$"))
+    const raw = (m?.[1] || "").trim()
+    const tokens = raw.split(/[\s,，、]+/).filter(Boolean)
+
+    const pairs = []
+    for (let i = 0; i < tokens.length; i += 2) {
+      const crop = tokens[i]
+      const price = Number(tokens[i + 1])
+      if (!crop || !Number.isFinite(price) || price < 0) continue
+      pairs.push({ crop, price })
+    }
+    if (!pairs.length) {
+      return e.reply("用法：p菜价 发布 <作物> <价格> [作物 价格 …]\n例如：p菜价 发布 辣椒 18 水稻 11", false, { at: false })
+    }
+
+    const results = await publishPrice(idt, pairs)
+    const ok = results.filter((r) => r.ok)
+    return e.reply(
+      [
+        `菜价提交完成：成功 ${ok.length} / ${results.length}`,
+        ...results.map((r) => `${r.ok ? "✓" : "✗"} ${r.crop} ${r.price}${r.ok ? "" : `　${r.err}`}`),
+        "",
+        "提交后需要站点审核才会公开。"
+      ].join("\n"),
+      false,
+      { at: false }
+    )
+  }
+
+  /** p商店 发布 学院白皮鞋 */
+  async publishShop(e) {
+    if (!this.enabled) return false
+    const idt = this.identity(e)
+    if (!idt) return this.needStarCode(e)
+
+    const m = this.match(e, rule("商店\\s*发布\\s+(.+)$"))
+    const itemName = (m?.[1] || "").trim()
+    if (!itemName) return e.reply("用法：p商店 发布 <商品名>", false, { at: false })
+
+    try {
+      await publishShopItem(idt, itemName)
+      return e.reply(`已提交商店商品：${itemName}\n星空码 ${idt.starCode}　审核后公开。`, false, { at: false })
+    } catch (err) {
+      return e.reply(`提交失败：${err.message}`, false, { at: false })
+    }
+  }
+
+  /** p寄售 发布 陨星 120 2 */
+  async publishConsign(e) {
+    if (!this.enabled) return false
+    const idt = this.identity(e)
+    if (!idt) return this.needStarCode(e)
+
+    const m = this.match(e, rule("寄售\\s*发布\\s+(.+)$"))
+    const parts = (m?.[1] || "").trim().split(/\s+/).filter(Boolean)
+    const itemName = parts[0]
+    if (!itemName) return e.reply("用法：p寄售 发布 <物品> [价格] [数量]", false, { at: false })
+
+    const price = parts[1] !== undefined ? Number(parts[1]) : undefined
+    const count = parts[2] !== undefined ? Number(parts[2]) : undefined
+
+    try {
+      await publishConsignment(idt, itemName, price, count)
+      return e.reply(
+        `已提交寄售：${itemName}${Number.isFinite(price) ? `　${price} 星币` : ""}${Number.isFinite(count) ? ` ×${count}` : ""}\n星空码 ${idt.starCode}　审核后公开。`,
+        false,
+        { at: false }
+      )
+    } catch (err) {
+      return e.reply(`提交失败：${err.message}`, false, { at: false })
+    }
+  }
+
+  /** p求购 发布 陨星 2 */
+  async publishWant(e) {
+    if (!this.enabled) return false
+    const idt = this.identity(e)
+    if (!idt) return this.needStarCode(e)
+
+    const m = this.match(e, rule("求购\\s*发布\\s+(.+)$"))
+    const parts = (m?.[1] || "").trim().split(/\s+/).filter(Boolean)
+    const itemName = parts[0]
+    if (!itemName) return e.reply("用法：p求购 发布 <物品> [数量]", false, { at: false })
+    const count = parts[1] !== undefined ? Number(parts[1]) : undefined
+
+    try {
+      await publishWanted(idt, itemName, count)
+      return e.reply(
+        `已提交求购：${itemName}${Number.isFinite(count) ? ` ×${count}` : ""}\n星空码 ${idt.starCode}　审核后公开。`,
+        false,
+        { at: false }
+      )
+    } catch (err) {
+      return e.reply(`提交失败：${err.message}`, false, { at: false })
+    }
+  }
+
+  /** p组队 发布 <标题> <玩法> <人数> <时间> */
+  async publishTeam(e) {
+    if (!this.enabled) return false
+    const idt = this.identity(e)
+    if (!idt) return this.needStarCode(e)
+
+    const m = this.match(e, rule("组队\\s*发布\\s+(.+)$"))
+    const raw = (m?.[1] || "").trim()
+    const parts = raw.split(/\s+/).filter(Boolean)
+    if (parts.length < 4) {
+      return e.reply("用法：p组队 发布 <标题> <玩法> <人数> <开始时间>\n例如：p组队 发布 浇水互助 浇水互助 4 12-20 20:00", false, { at: false })
+    }
+    const startAt = parts.pop()
+    const maxPlayers = Number(parts.pop())
+    const game = parts.pop()
+    const title = parts.join(" ")
+    if (!title || !game || !Number.isFinite(maxPlayers)) {
+      return e.reply("参数不完整。用法：p组队 发布 <标题> <玩法> <人数> <开始时间>", false, { at: false })
+    }
+
+    try {
+      await publishTeam(idt, { title, game, maxPlayers, startAt })
+      return e.reply(`已提交组队：${title}\n玩法 ${game}　${maxPlayers} 人　${startAt}\n星空码 ${idt.starCode}`, false, { at: false })
+    } catch (err) {
+      return e.reply(`提交失败：${err.message}`, false, { at: false })
+    }
+  }
+
+  /** p邀请码 <码> */
+  async publishInvite(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("邀请码\\s+([A-Za-z0-9]{4,20})$"))
+    const code = (m?.[1] || "").trim()
+    if (!code) return e.reply("用法：p邀请码 <邀请码>", false, { at: false })
+
+    const idt = this.identity(e)
+    try {
+      await publishInvite(code, idt)
+      return e.reply(`已分享邀请码：${code}`, false, { at: false })
+    } catch (err) {
+      return e.reply(`提交失败：${err.message}`, false, { at: false })
+    }
   }
 }
 
