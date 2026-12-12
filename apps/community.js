@@ -331,7 +331,7 @@ export class Community extends PlanetApp {
     if (!groups.length) return e.reply("商品去重后为空。", false, { at: false })
 
     // 分页：按件数切，不拆散同一个星空码
-    const PAGE_SIZE = 32
+    const PAGE_SIZE = 60
     const pages = paginateGroups(groups, PAGE_SIZE)
     const page = Math.min(Math.max(1, pageNo), pages.length)
     const pageGroups = pages[page - 1]

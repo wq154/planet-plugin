@@ -338,18 +338,18 @@ export function shopGalleryCard(groups = [], { total = 0, pageTotal = 0, pageHin
 const GALLERY_CSS = `
 .srow{display:flex;gap:20px;align-items:flex-start;background:var(--cream);border-radius:var(--r-md);
   padding:16px 20px;margin-bottom:14px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
-.srow .left{flex:0 0 232px;min-width:0;padding-top:4px}
-.srow .code{font-size:28px;font-weight:900;color:#3f5a2c;background:#eef2da;border-radius:14px;
+.srow .left{flex:0 0 210px;min-width:0;padding-top:4px}
+.srow .code{font-size:25px;font-weight:900;color:#3f5a2c;background:#eef2da;border-radius:14px;
   padding:7px 12px;letter-spacing:2px;text-align:center;white-space:nowrap}
 .srow .who{font-size:22px;font-weight:800;color:#6b5d4b;margin-top:9px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow .cnt{font-size:20px;font-weight:700;color:#9a9077;margin-top:3px}
-.prods{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.prods{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
 .item{text-align:center}
 .item .ic{width:100%;aspect-ratio:1;border-radius:16px;background:#f1edda;display:grid;
   place-items:center;overflow:hidden;font-size:34px;box-shadow:inset 0 0 0 2px rgba(185,174,134,.25)}
 .item .ic img{width:100%;height:100%;object-fit:contain}
-.item .nm{font-size:17px;font-weight:800;color:#4f4438;line-height:1.28;margin-top:6px;
+.item .nm{font-size:15px;font-weight:800;color:#4f4438;line-height:1.24;margin-top:4px;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .item .ct{display:inline-block;margin-left:3px;font-size:17px;color:#9a9077}
 .more{margin-top:8px;font-size:18px;font-weight:700;color:#b9ae86}
