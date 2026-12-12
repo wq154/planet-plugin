@@ -299,19 +299,18 @@ export function priceRankText(groups = [], topN = 5) {
   return lines.join("\n")
 }
 
-/** 菜价榜 markdown 表格，给官方 QQBot 用 */
+/** 菜价榜 markdown，给官方 QQBot 用：每个码一个代码块，码与价格分行 */
 export function priceRankMarkdown(groups = [], topN = 5) {
-  const out = ["## 菜价榜", ""]
+  const BT = "```"
+  let md = "菜价榜\n"
+  md += "# 各作物报价最高的星空码\n\n"
   for (const g of groups) {
-    const tie = g.maxCount > 1 ? `　${g.maxCount} 人并列，取最新` : ""
-    out.push(`**${g.crop}**　最高 ${g.maxPrice} 星币${tie}`, "")
-    out.push("| 排名 | 星空码 | 价格 |")
-    out.push("| :--- | :--- | ---: |")
+    const tie = g.maxCount > 1 ? `（${g.maxCount} 人并列，取最新）` : ""
+    md += `**${g.crop}**　最高 ${g.maxPrice} 星币${tie}\n\n`
     g.rows.slice(0, topN).forEach((r, i) => {
-      out.push(`| ${i + 1} | ${r.starCode} | ${r.price} 星币 |`)
+      md += `${BT}${g.crop}${i + 1}\n${r.starCode}\n${r.price} 星币\n${BT}\n\n`
     })
-    out.push("")
   }
-  out.push("> 数据来自星谷社区玩家提交，价格以游戏内为准")
-  return out.join("\n")
+  md += "数据来自星谷社区玩家提交，价格以游戏内为准"
+  return md
 }

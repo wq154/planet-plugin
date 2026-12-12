@@ -201,21 +201,28 @@ export class Community extends PlanetApp {
     const groups = groupPricesByCrop(items)
     if (!groups.length) return e.reply("暂时没有菜价数据。", false, { at: false })
 
-    // 官方 QQBot 走 markdown 表格，其余适配器走合并转发（文本可复制）
-    const text = priceRankText(groups, topN)
-    const isQQBot = String(e.bot?.adapter?.name || "") === "QQBot"
-
-    if (isQQBot) {
+    // 官方 QQBot 走 markdown（每码一个代码块），其余适配器走合并转发（每码一个节点）
+    if (isQBot(e)) {
       return e.reply(priceRankMarkdown(groups, topN), false)
     }
 
+    const nodes = []
+    for (const g of groups) {
+      const tie = g.maxCount > 1 ? `（${g.maxCount} 人并列，取最新）` : ""
+      nodes.push(`${g.crop}　最高 ${g.maxPrice} 星币${tie}`)
+      g.rows.slice(0, topN).forEach((r) => {
+        nodes.push(`${r.starCode}\n${r.price} 星币`)
+      })
+    }
+    nodes.push("数据来自星谷社区玩家提交，价格以游戏内为准")
+
     try {
       const { default: common } = await import("../../../lib/common/common.js")
-      const forward = await common.makeForwardMsg(e, [text], "菜价榜")
+      const forward = await common.makeForwardMsg(e, nodes, "菜价榜")
       return await e.reply(forward, false)
     } catch (err) {
       globalThis.logger?.error?.(`[星布谷地] 菜价榜转发失败，改发文本：${err?.message || err}`)
-      return e.reply(text, false, { at: false })
+      return e.reply(priceRankText(groups, topN), false, { at: false })
     }
   }
 
@@ -486,6 +493,14 @@ function collectPrices(items) {
   return [...map.values()].sort((a, b) => b.val - a.val)
 }
 
+
+/** 判断是否官方 QQBot 适配器 */
+function isQBot(e) {
+  const adapter = e?.bot?.adapter || e?.adapter || e?.group?.bot?.adapter
+  const name = String(adapter?.name || "")
+  const id = String(adapter?.id || "")
+  return name === "QQBot" || id === "QQBot"
+}
 
 /** 按作物分组，组内按价格降序、星空码去重取最高 */
 function groupPricesByCrop(items) {
