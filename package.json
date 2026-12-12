@@ -1,6 +1,6 @@
 {
   "name": "planet-plugin",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "星布谷地图鉴与米游社查询插件，适用于 TRSS-Yunzai / Yunzai-Bot",
   "type": "module",
   "main": "index.js",

@@ -68,14 +68,27 @@ export class Community extends PlanetApp {
   }
 
   /** 发布所需的身份：星空码 + UID + 昵称 */
-  identity(e) {
-    const star = getStarCode(this.qq(e))
-    if (!star) return null
-    const acc = this.boundAccount(e)
+  /**
+   * 发布所需的身份：星空码 + UID + 昵称
+   * 星空码优先用官方市集的访问码（就是账号自己的码），取不到才用手动绑定的。
+   */
+  async identity(e) {
+    const acc = await resolveHygAccount(this.qq(e))
+    let starCode = getStarCode(this.qq(e))?.starCode || ""
+
+    if (!starCode && acc) {
+      const home = await this.marketHome(e)
+      if (home?.visitCode) {
+        starCode = home.visitCode
+        setStarCode(this.qq(e), starCode, acc.nickname || home.player?.nickname || "", acc.uid || home.player?.uid || "")
+      }
+    }
+
+    if (!starCode) return null
     return {
-      starCode: star.starCode,
-      uid: acc?.uid || star.uid || "",
-      gameName: acc?.nickname || star.gameName || ""
+      starCode,
+      uid: acc?.uid || getStarCode(this.qq(e))?.uid || "",
+      gameName: acc?.nickname || getStarCode(this.qq(e))?.gameName || ""
     }
   }
 
@@ -414,7 +427,7 @@ export class Community extends PlanetApp {
   /** p菜价 发布 辣椒 18 水稻 11 */
   async publishPrice(e) {
     if (!this.enabled) return false
-    const idt = this.identity(e)
+    const idt = await this.identity(e)
     if (!idt) return this.needStarCode(e)
 
     const m = this.match(e, rule("(?:今日)?菜价\\s*发布\\s+(.+)$"))
@@ -449,7 +462,7 @@ export class Community extends PlanetApp {
   /** p商店 发布 学院白皮鞋 */
   async publishShop(e) {
     if (!this.enabled) return false
-    const idt = this.identity(e)
+    const idt = await this.identity(e)
     if (!idt) return this.needStarCode(e)
 
     const m = this.match(e, rule("商店\\s*发布\\s+(.+)$"))
@@ -467,7 +480,7 @@ export class Community extends PlanetApp {
   /** p寄售 发布 陨星 120 2 */
   async publishConsign(e) {
     if (!this.enabled) return false
-    const idt = this.identity(e)
+    const idt = await this.identity(e)
     if (!idt) return this.needStarCode(e)
 
     const m = this.match(e, rule("寄售\\s*发布\\s+(.+)$"))
@@ -493,7 +506,7 @@ export class Community extends PlanetApp {
   /** p求购 发布 陨星 2 */
   async publishWant(e) {
     if (!this.enabled) return false
-    const idt = this.identity(e)
+    const idt = await this.identity(e)
     if (!idt) return this.needStarCode(e)
 
     const m = this.match(e, rule("求购\\s*发布\\s+(.+)$"))
@@ -517,7 +530,7 @@ export class Community extends PlanetApp {
   /** p组队 发布 <标题> <玩法> <人数> <时间> */
   async publishTeam(e) {
     if (!this.enabled) return false
-    const idt = this.identity(e)
+    const idt = await this.identity(e)
     if (!idt) return this.needStarCode(e)
 
     const m = this.match(e, rule("组队\\s*发布\\s+(.+)$"))
@@ -549,7 +562,7 @@ export class Community extends PlanetApp {
     const code = (m?.[1] || "").trim()
     if (!code) return e.reply("用法：p邀请码 <邀请码>", false, { at: false })
 
-    const idt = this.identity(e)
+    const idt = await this.identity(e)
     try {
       await publishInvite(code, idt)
       return e.reply(`已分享邀请码：${code}`, false, { at: false })
