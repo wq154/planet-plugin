@@ -14,7 +14,7 @@ import {
   publishInvite
 } from "../src/site/publish.js"
 import { getStarCode, setStarCode, removeStarCode, isValidStarCode } from "../src/site/starcode.js"
-import { getHygToken, fetchMarketHome } from "../src/mys/marketApi.js"
+import { getHygToken, fetchMarketHome, fetchGoodsList } from "../src/mys/marketApi.js"
 import { resolveHygAccount } from "../src/mys/context.js"
 import { catalogItems, crops } from "../src/codex/store.js"
 
@@ -89,6 +89,28 @@ export class Community extends PlanetApp {
       starCode,
       uid: acc?.uid || getStarCode(this.qq(e))?.uid || "",
       gameName: acc?.nickname || getStarCode(this.qq(e))?.gameName || ""
+    }
+  }
+
+  /** 官方商品柜全服挂单，转成社区数据结构；取不到返回空数组 */
+  async officialGoods(e) {
+    try {
+      const acc = await resolveHygAccount(this.qq(e))
+      if (!acc) return []
+      const token = await getHygToken(acc.ck, acc.uid, acc.region)
+      if (!token) return []
+      const list = await fetchGoodsList(token)
+      return list.map((g) => ({
+        item_name: g.name,
+        item_count: g.count ?? 1,
+        star_code: g.visitCode,
+        author_name: g.nickname,
+        author_uid: g.uid,
+        catalog_category: g.category,
+        _official: true
+      }))
+    } catch {
+      return []
     }
   }
 
@@ -322,7 +344,9 @@ export class Community extends PlanetApp {
 
     let items
     try {
-      items = await shopItems()
+      // 先试官方商品柜全服挂单，有数据就用官方的
+      const officialGoods = await this.officialGoods(e)
+      items = officialGoods.length ? officialGoods : await shopItems()
     } catch (err) {
       return e.reply(`取商店失败：${err.message}`, false, { at: false })
     }

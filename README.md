@@ -269,6 +269,7 @@ header: Cookie（不能夹带旧的 e_hyg_token）
 GET https://api-takumi.mihoyo.com/event/hyg_wet_market/shop/home?game_biz=hyg_cn&lang=zh-cn
 GET https://api-takumi.mihoyo.com/event/hyg_wet_market/market/list?game_biz=hyg_cn&lang=zh-cn&type=Crop|Seed&filter_item_id=<id>
 GET https://api-takumi.mihoyo.com/event/hyg_wet_market/market/filter_options?game_biz=hyg_cn&lang=zh-cn&dict_type=crop|seed
+GET https://api-takumi.mihoyo.com/event/hyg_wet_market/goods/list?game_biz=hyg_cn&lang=zh-cn
 ```
 
 `shop/home` 返回：

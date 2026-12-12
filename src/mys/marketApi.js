@@ -186,6 +186,26 @@ export async function fetchMarketList(token, { type = "Crop", filterItemId = 0 }
   return d
 }
 
+/**
+ * 全服商品柜列表（家具 / 服饰这类）
+ * 接口有效，但目前国服返回 0 条，功能应该是还没开放。
+ */
+export async function fetchGoodsList(token, query = "") {
+  const d = await marketGet(token, `/goods/list?game_biz=${GAME_BIZ}&lang=zh-cn${query ? `&${query}` : ""}`)
+  return (d?.entries || []).map((e) => ({
+    uid: e.publisher?.uid || "",
+    nickname: e.publisher?.nickname || "",
+    avatar: e.publisher?.avatar_url || "",
+    itemId: e.item?.item_id,
+    name: e.item?.name || "",
+    icon: e.item?.icon_url || "",
+    price: Number(e.item?.price ?? 0),
+    category: e.item?.category_name || "",
+    count: e.item?.count ?? null,
+    visitCode: e.visit_code || ""
+  }))
+}
+
 /** 筛选选项，dictType = crop | seed */
 export async function fetchFilterOptions(token, { dictType = "crop", offset = 0, limit = 50 } = {}) {
   return await marketGet(
