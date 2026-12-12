@@ -209,10 +209,9 @@ export class Community extends PlanetApp {
     const nodes = []
     for (const g of groups) {
       const tie = g.maxCount > 1 ? `（${g.maxCount} 人并列，取最新）` : ""
-      nodes.push(`${g.crop}　最高 ${g.maxPrice} 星币${tie}`)
-      g.rows.slice(0, topN).forEach((r) => {
-        nodes.push(`${r.starCode}\n${r.price} 星币`)
-      })
+      // 价格作标题，下面只放星空码
+      nodes.push(`${g.crop}　${g.maxPrice} 星币${tie}`)
+      g.rows.slice(0, topN).forEach((r) => nodes.push(r.starCode))
     }
     nodes.push("数据来自星谷社区玩家提交，价格以游戏内为准")
 
