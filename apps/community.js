@@ -3,7 +3,7 @@ import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot } from "../src/config/config.js"
 import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown, shopMarkdown, shopText, shopGalleryCard } from "../src/render/communityCard.js"
-import { marketPriceCard, marketShopCard, marketText } from "../src/render/marketCard.js"
+import { marketPriceCard, marketShopCard, marketText, myMarketCard, myMarketText } from "../src/render/marketCard.js"
 import { vegetablePrices, shopItems, rankings, activities } from "../src/site/api.js"
 import {
   publishPrice,
@@ -45,6 +45,7 @@ export class Community extends PlanetApp {
 
         { reg: rule("(?:今日)?菜价(?:榜|排行)(?:\\s+(\\d+))?$"), fnc: "priceRank" },
         { reg: rule("(?:今日)?菜价(?:\\s+(.+))?$"), fnc: "price" },
+        { reg: rule("(?:我的|自己)(?:的)?商店$"), fnc: "myShop" },
         { reg: rule("商店(?:\\s+(.+))?$"), fnc: "shop" },
         { reg: rule("排行(?:\\s+(\\S+))?$"), fnc: "ranking" },
         { reg: rule("社区活动(?:\\s+(.+))?$"), fnc: "activity" }
@@ -254,6 +255,36 @@ export class Community extends PlanetApp {
     if (!data.length) return e.reply(`没有找到「${kw}」的菜价记录。发 p菜价 看全部。`, false, { at: false })
 
     return this.sendCard(e, priceCard(data), { tag: "price", text: communityText("price", collectPrices(data)) })
+  }
+
+  /** p我的商店 —— 只看自己账号的官方市集 */
+  async myShop(e) {
+    if (!this.enabled) return false
+    const acc = await resolveHygAccount(this.qq(e))
+    if (!acc) {
+      return e.reply("还没绑定米游社账号。发 p绑定ck <Cookie> 先绑定，才能看自己的市集。", false, { at: false })
+    }
+    const home = await this.marketHome(e)
+    if (!home) {
+      return e.reply("取不到市集数据。可能是 Cookie 失效或米游社接口异常，稍后再试。", false, { at: false })
+    }
+
+    const e2 = { ...e, bot: e.bot }
+    if (isQBot(e2)) {
+      const cfg = this.conf?.render || {}
+      if (cfg.enabled !== false) {
+        try {
+          const { shoot } = await import("../src/render/shoot.js")
+          const r = await shoot(myMarketCard(home), { tag: "my-market", timeout: cfg.timeout, scale: cfg.scale })
+          if (r.ok && globalThis.segment?.image) {
+            return await e.reply(globalThis.segment.image(r.buffer), false)
+          }
+        } catch (err) {
+          globalThis.logger?.error?.(`[星布谷地] 我的商店出图失败：${err?.message || err}`)
+        }
+      }
+    }
+    return e.reply(myMarketText(home), false, { at: false })
   }
 
   async shop(e) {

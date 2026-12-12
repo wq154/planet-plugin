@@ -126,6 +126,65 @@ export function marketShopCard(home) {
   return shell({ title: "星布谷地", small: "商店", body, width: 1180, extraCss: CSS })
 }
 
+/** 我自己的市集：访问码 + 菜价 / 种子 / 商品 */
+export function myMarketCard(home) {
+  const { player, crops = [], seeds = [], goods = [], countdown = {}, visitCode = "" } = home
+  const remain = (s) => {
+    const n = Number(s)
+    if (!Number.isFinite(n) || n < 0) return ""
+    const h = Math.floor(n / 3600)
+    const m = Math.floor((n % 3600) / 60)
+    return h > 0 ? `${h} 小时 ${m} 分` : `${m} 分钟`
+  }
+
+  const block = (title, list, unit, tip) => {
+    const rows = list
+      .map(
+        (i) => `<div class="trow">
+      <div class="ic">${safeImg(i.icon) ? `<img src="${safeImg(i.icon)}" alt="">` : "🌾"}</div>
+      <div class="nm">${esc(i.name)}${i.count > 1 ? `<span class="tag">×${i.count}</span>` : ""}</div>
+      <div class="vl">${i.price}<small>${unit}</small></div>
+    </div>`
+      )
+      .join("")
+    return `<div class="sec-title" style="margin-top:22px">${esc(title)}</div>
+    <div class="tbl">${rows || `<div class="trow"><div class="nm">${esc(tip)}</div></div>`}</div>`
+  }
+
+  const body = `
+  <div class="main">
+    ${hero(player?.avatar_url, player?.nickname || "我的市集", `访问码 ${visitCode || "—"}　UID ${player?.uid || "—"}`)}
+    ${block("菜价", crops, "星币", "今天还没上架作物")}
+    ${block("种子", seeds, "星币", "种子铺今天没货")}
+    ${block("商品", goods, "星币", "商品柜今天没货")}
+    <div class="footnote">菜价刷新倒计时 ${esc(remain(countdown.crop) || "—")}　商品 ${esc(remain(countdown.goods) || "—")}</div>
+  </div>`
+
+  return shell({ title: "星布谷地", small: "我的商店", body, width: 1180, extraCss: CSS })
+}
+
+/** 我的市集纯文本 */
+export function myMarketText(home) {
+  const { player, crops = [], seeds = [], goods = [], countdown = {}, visitCode = "" } = home
+  const lines = [`【我的市集】${player?.nickname || ""}　UID ${player?.uid || "—"}`, `访问码：${visitCode || "—"}`, ""]
+  const put = (title, list, tip) => {
+    lines.push(`${title}（${list.length}）`)
+    if (!list.length) lines.push(`  ${tip}`)
+    for (const i of list) lines.push(`  ${i.name}　${i.price} 星币${i.count > 1 ? ` ×${i.count}` : ""}`)
+    lines.push("")
+  }
+  put("菜价", crops, "今天还没上架作物")
+  put("种子", seeds, "种子铺今天没货")
+  put("商品", goods, "商品柜今天没货")
+  const m = (s) => {
+    const n = Number(s)
+    if (!Number.isFinite(n) || n < 0) return "—"
+    return n > 3600 ? `${Math.floor(n / 3600)} 小时 ${Math.floor((n % 3600) / 60)} 分` : `${Math.floor(n / 60)} 分钟`
+  }
+  lines.push(`菜价刷新 ${m(countdown.crop)}　商品刷新 ${m(countdown.goods)}`)
+  return lines.join("\n")
+}
+
 /** 纯文本兜底 */
 export function marketText(home, kind = "price") {
   const list = kind === "shop" ? home.goods || [] : home.crops || []
