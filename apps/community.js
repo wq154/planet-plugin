@@ -201,7 +201,7 @@ export class Community extends PlanetApp {
     const groups = groupPricesByCrop(items)
     if (!groups.length) return e.reply("暂时没有菜价数据。", false, { at: false })
 
-    // 图片 + 纯文本（文本里的星空码可直接复制）
+    // 只出图，不再额外发文本
     const card = priceRankCard(groups, topN)
     const text = priceRankText(groups, topN)
     const cfg = this.conf?.render || {}
@@ -211,8 +211,7 @@ export class Community extends PlanetApp {
         const { shoot } = await import("../src/render/shoot.js")
         const r = await shoot(card, { tag: "price-rank", timeout: cfg.timeout, scale: cfg.scale })
         if (r.ok && globalThis.segment?.image) {
-          await e.reply(globalThis.segment.image(r.buffer), false)
-          return await e.reply(text, false, { at: false })
+          return await e.reply(globalThis.segment.image(r.buffer), false)
         }
       } catch (err) {
         globalThis.logger?.error?.(`[星布谷地] 菜价榜出图失败：${err?.message || err}`)

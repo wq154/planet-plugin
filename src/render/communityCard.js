@@ -229,8 +229,7 @@ export { siteUrl }
 
 /** 各作物最高价前 N 的星空码（表格，星空码可长按复制） */
 export function priceRankCard(groups = [], topN = 5) {
-  const cols = Math.min(3, Math.max(1, groups.length))
-  const cards = groups
+  const blocks = groups
     .map((g) => {
       const rows = g.rows
         .slice(0, topN)
@@ -238,14 +237,13 @@ export function priceRankCard(groups = [], topN = 5) {
           (r, i) => `<div class="crow">
         <span class="no">${i + 1}</span>
         <span class="code">${esc(r.starCode)}</span>
-        <span class="pr">${r.price}</span>
+        <span class="pr">${r.price}<small>星币</small></span>
       </div>`
         )
         .join("")
-      const tie = g.maxCount > 1 ? ` · ${g.maxCount} 人并列` : ""
+      const tie = g.maxCount > 1 ? `　${g.maxCount} 人并列，取最新` : ""
       return `<div class="pcard">
-      <div class="phead">${esc(g.crop)}</div>
-      <div class="pmeta">最高 ${g.maxPrice} 星币${esc(tie)}</div>
+      <div class="phead">${esc(g.crop)}<span class="pmeta">最高 ${g.maxPrice} 星币${esc(tie)}</span></div>
       ${rows}
     </div>`
     })
@@ -254,8 +252,8 @@ export function priceRankCard(groups = [], topN = 5) {
 
   const body = `
   <div class="main">
-    ${hero("菜价榜", `各作物报价最高的星空码 · 共 ${groups.length} 种作物 · 同价取最新`)}
-    <div class="pgrid" style="grid-template-columns:repeat(${cols},1fr)">${cards}</div>
+    ${hero("菜价榜", `各作物报价最高的星空码 · 共 ${groups.length} 种作物`)}
+    ${blocks || `<div class="kcard"><div class="n">暂时没有菜价数据</div></div>`}
     <div class="footnote">数据来自星谷社区玩家提交，价格以游戏内为准</div>
   </div>`
 
@@ -263,20 +261,26 @@ export function priceRankCard(groups = [], topN = 5) {
 }
 
 const RANK_CSS = `
-.pgrid{display:grid;gap:18px}
-.pcard{background:var(--cream);border-radius:var(--r-md);padding:22px 24px;
-  box-shadow:0 3px 10px rgba(112,94,53,.05)}
-.phead{font-size:36px;font-weight:900;color:#4f4438;line-height:1.25}
-.pmeta{font-size:21px;font-weight:700;color:#9a9077;margin-top:4px;padding-bottom:12px;
-  border-bottom:2px dotted rgba(185,174,134,.35)}
-.crow{display:flex;gap:12px;align-items:center;padding:12px 0;
-  border-bottom:2px dotted rgba(185,174,134,.22)}
+.pcard{background:var(--cream);border-radius:var(--r-md);padding:12px 22px 4px;
+  box-shadow:0 3px 10px rgba(112,94,53,.05);margin-bottom:10px}
+.phead{display:flex;align-items:baseline;gap:14px;font-size:28px;font-weight:900;color:#4f4438;
+  padding-bottom:6px;border-bottom:3px dotted rgba(185,174,134,.35)}
+.pmeta{font-size:18px;font-weight:700;color:#9a9077}
+.crow{display:flex;gap:16px;align-items:center;padding:4px 0;
+  border-bottom:2px dotted rgba(185,174,134,.2)}
 .crow:last-child{border-bottom:none}
-.crow .no{flex:0 0 34px;font-size:24px;font-weight:900;color:#c6a12f}
-.crow .code{flex:1;font-size:27px;font-weight:900;color:#3f5a2c;background:#eef2da;
-  border-radius:14px;padding:8px 10px;letter-spacing:1px;text-align:center;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crow .pr{flex:0 0 56px;font-size:28px;font-weight:900;color:#c6a12f;text-align:right}
+.crow .no{flex:0 0 38px;font-size:21px;font-weight:900;color:#c6a12f}
+.crow .code{flex:0 0 296px;font-size:27px;font-weight:900;color:#3f5a2c;background:#eef2da;
+  border-radius:14px;padding:4px 16px;letter-spacing:2px;text-align:center;white-space:nowrap}
+.crow .pr{flex:1;font-size:28px;font-weight:900;color:#4f4438;text-align:right;white-space:nowrap}
+.crow .pr small{font-size:17px;color:#8b8069;font-weight:700;margin-left:4px}
+.topbar{height:112px}
+.brand{font-size:36px}
+.hero{margin-bottom:14px;padding:16px 20px 12px}
+.hero .inner{padding:14px 22px}
+.hero .t{font-size:34px}
+.hero .s{font-size:20px;margin-top:4px}
+.main{padding:28px 34px 0}
 `
 
 /** 菜价榜纯文本，方便直接复制星空码 */
