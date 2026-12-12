@@ -302,12 +302,10 @@ export function shopMarkdown(groups = [], maxCode = 8, maxItem = 8) {
 }
 
 /** 商店图片卡：顶部星空码表格，下面是带图标的商品 */
-export function shopGalleryCard(groups = [], { total = 0, maxCode = 6, maxItem = 8 } = {}) {
-  const codes = groups.slice(0, maxCode)
-  const rows = codes
+export function shopGalleryCard(groups = [], { total = 0, pageTotal = 0, pageHint = "" } = {}) {
+  const rows = groups
     .map((g) => {
-      const shown = g.items.slice(0, maxItem)
-      const items = shown
+      const items = g.items
         .map(
           (i) => `<div class="item">
         <div class="ic">${i.icon ? `<img src="${esc(i.icon)}" alt="">` : esc(i.emoji || "📦")}</div>
@@ -315,25 +313,23 @@ export function shopGalleryCard(groups = [], { total = 0, maxCode = 6, maxItem =
       </div>`
         )
         .join("")
-      const more = g.items.length > maxItem ? `<div class="more">还有 +${g.items.length - maxItem} 件</div>` : ""
+      const more = ""
       return `<div class="srow">
       <div class="left">
         <div class="code">${esc(g.code)}</div>
         <div class="who">${esc(g.author || "匿名")}</div>
         <div class="cnt">${g.items.length} 件</div>
       </div>
-      <div class="prods">${items}${more}</div>
+      <div class="prods">${items}</div>
     </div>`
     })
     .join("")
 
-  const rest = groups.length > maxCode ? `　还有 ${groups.length - maxCode} 个星空码` : ""
-
   const body = `
   <div class="main">
-    ${hero("格连商店", `${total} 件在售 · ${groups.length} 个星空码`)}
+    ${hero("格连商店", `${total} 件在售 · ${groups.length} 个星空码${pageTotal && pageTotal !== total ? ` · 本页 ${pageTotal} 件` : ""}`)}
     ${rows || `<div class="kcard"><div class="n">暂无商品</div></div>`}
-    <div class="footnote">${esc(`数据来自星谷社区玩家提交，交易请在游戏内完成${rest}`)}</div>
+    <div class="footnote">${esc(pageHint || "数据来自星谷社区玩家提交，交易请在游戏内完成")}</div>
   </div>`
 
   return shell({ title: "星布谷地", small: "商店", body, width: 1180, extraCss: CSS + GALLERY_CSS })

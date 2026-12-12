@@ -259,7 +259,11 @@ export class Community extends PlanetApp {
   async shop(e) {
     if (!this.enabled) return false
     const m = this.match(e, rule("商店(?:\\s+(.+))?$"))
-    const kw = (m?.[1] || "").trim()
+    const arg = (m?.[1] || "").trim()
+    // 支持「p商店 2」和「p商店 2 关键词」
+    const pm = /^(\d+)(?:\s+(.+))?$/.exec(arg)
+    const pageNo = pm ? Number(pm[1]) : 1
+    const kw = (pm ? pm[2] || "" : arg).trim()
 
     // 优先读官方市集；官方为空时回退社区数据
     const home = await this.marketHome(e)
@@ -288,13 +292,30 @@ export class Community extends PlanetApp {
       : usable
     if (!data.length) return e.reply(`没有找到「${kw}」相关的商品。发 p商店 看全部。`, false, { at: false })
 
-    // 按星空码分组，并补上图鉴图标
-    const groups = groupShopByCode(data)
-    fillIcons(groups)
+    // 按星空码分组，补图标，再做全局同名去重
+    const all = groupShopByCode(data)
+    fillIcons(all)
+    const groups = dedupeShopGroups(all)
 
-    // 官方 QQBot 出图（能看到商品图），其余发合并转发文本
+    if (!groups.length) return e.reply("商品去重后为空。", false, { at: false })
+
+    // 分页：按件数切，不拆散同一个星空码
+    const PAGE_SIZE = 32
+    const pages = paginateGroups(groups, PAGE_SIZE)
+    const page = Math.min(Math.max(1, pageNo), pages.length)
+    const pageGroups = pages[page - 1]
+    const pageTotal = pageGroups.reduce((n, g) => n + g.items.length, 0)
+    const total = groups.reduce((n, g) => n + g.items.length, 0)
+    const pageHint = pages.length > 1 ? `第 ${page}/${pages.length} 页　翻页：p商店 <页码>` : ""
+    const cmdPrefix = `p商店${kw ? ` ${kw}` : ""}`
+
+    // 官方 QQBot 出图，其余发合并转发文本
     if (isQBot(e)) {
-      const card = shopGalleryCard(groups, { total: data.length })
+      const card = shopGalleryCard(pageGroups, {
+        total,
+        pageTotal,
+        pageHint: pages.length > 1 ? `第 ${page}/${pages.length} 页 · 翻页：${cmdPrefix} <页码>` : ""
+      })
       const cfg = this.conf?.render || {}
       if (cfg.enabled !== false) {
         try {
@@ -307,26 +328,22 @@ export class Community extends PlanetApp {
           globalThis.logger?.error?.(`[星布谷地] 商店出图失败：${err?.message || err}`)
         }
       }
-      return e.reply(shopText(groups), false, { at: false })
+      return e.reply(shopText(pageGroups, pageHint), false, { at: false })
     }
 
-    const MAX_CODE = 8
-    const MAX_ITEM = 8
     const nodes = []
-    for (const g of groups.slice(0, MAX_CODE)) {
+    for (const g of pageGroups) {
       nodes.push(`${g.code}${g.author ? `　${g.author}` : ""}　${g.items.length} 件`)
-      for (const i of g.items.slice(0, MAX_ITEM)) nodes.push(`${i.name}${i.count > 1 ? ` ×${i.count}` : ""}`)
-      if (g.items.length > MAX_ITEM) nodes.push(`…还有 ${g.items.length - MAX_ITEM} 件`)
+      for (const i of g.items) nodes.push(`${i.name}${i.count > 1 ? ` ×${i.count}` : ""}`)
     }
-    if (groups.length > MAX_CODE) nodes.push(`…还有 ${groups.length - MAX_CODE} 个星空码`)
-    nodes.push("数据来自星谷社区玩家提交，交易请在游戏内完成")
+    nodes.push(pageHint || "数据来自星谷社区玩家提交，交易请在游戏内完成")
 
     try {
       const { default: common } = await import("../../../lib/common/common.js")
       return await e.reply(await common.makeForwardMsg(e, nodes, "格连商店"), false)
     } catch (err) {
       globalThis.logger?.error?.(`[星布谷地] 商店转发失败，改发文本：${err?.message || err}`)
-      return e.reply(shopText(groups), false, { at: false })
+      return e.reply(shopText(pageGroups, pageHint), false, { at: false })
     }
   }
 
@@ -632,4 +649,38 @@ function emojiOf(name) {
   if (/桌|椅|柜|床|架|台|灯|毯|墙|门|窗|栏|柜/.test(name)) return "🪑"
   if (/食|菜|果|茶|汤|饭|饼|糕/.test(name)) return "🍲"
   return "📦"
+}
+/**
+ * 商店去重：同名商品全局只保留第一次出现。
+ * 商品被全部去掉的星空码不显示。
+ */
+function dedupeShopGroups(groups) {
+  const seen = new Set()
+  const out = []
+  for (const g of groups) {
+    const kept = []
+    for (const it of g.items) {
+      const name = String(it.name || "").trim()
+      if (!name || seen.has(name)) continue
+      seen.add(name)
+      kept.push(it)
+    }
+    if (kept.length) out.push({ ...g, items: kept })
+  }
+  return out
+}
+
+/** 按件数分页，不拆散同一个星空码 */
+function paginateGroups(groups, pageSize) {
+  const pages = [[]]
+  let count = 0
+  for (const g of groups) {
+    if (count > 0 && count + g.items.length > pageSize) {
+      pages.push([])
+      count = 0
+    }
+    pages[pages.length - 1].push(g)
+    count += g.items.length
+  }
+  return pages.filter((p) => p.length)
 }
