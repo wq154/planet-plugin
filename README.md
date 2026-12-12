@@ -36,6 +36,17 @@
 | `p星屿 <名称>` | 单岛产出与所在区域 |
 | `p星屿特产 <名称>` | 反查哪座岛产出该特产 |
 
+### 星谷社区
+
+| 指令 | 说明 |
+| --- | --- |
+| `p菜价 [作物]` | 今日菜价，按作物聚合，可按名称筛选 |
+| `p商店 [关键词]` | 格连商店在售商品，按星空码分组 |
+| `p排行 [物种]` | 巨物体型排行 |
+| `p社区活动` | 社群组织的活动与奖励 |
+
+数据来自星谷社区站点，由玩家手动提交，仅供参考。
+
 ### 米游社
 
 | 指令 | 说明 |
@@ -245,6 +256,25 @@ POST https://hyg-sdk.mihoyo.com/common/apicdkey/api/webExchangeCdkeyRisk
 
 ---
 
+### 三、星谷社区接口
+
+站点：`https://xbgd.sanha2333.cn/api`，全部为只读 GET，不需要鉴权。
+
+| 接口 | 内容 |
+| --- | --- |
+| `/tickets?type=vegetable_price&limit=100` | 玩家提交的菜价 |
+| `/shop/shop/items?limit=100` | 格连商店在售商品 |
+| `/shop/consignment/items` | 寄售 |
+| `/shop/wanted/items` | 求购 |
+| `/rankings/top?limit=5` | 巨物排行，按分类分组 |
+| `/activities?limit=50` | 社区活动 |
+| `/habitats` | 小栖地需求 |
+| `/invites` | 邀请码 |
+| `/team-up?limit=60` | 联机组队 |
+| `/planet-share?limit=60` | 星球分享 |
+
+插件只使用其中只读的查询接口，不会向站点提交任何数据。
+
 ## 数据同步
 
 ### 自动
@@ -306,6 +336,7 @@ planet-plugin/
 ├── index.js                 插件入口，动态加载 apps/
 ├── apps/
 │   ├── codex.js             图鉴、星屿、兑换码查询
+│   ├── community.js         菜价、商店、排行、活动
 │   ├── help.js              帮助
 │   ├── mys.js               米游社：绑定、名片、签到、兑换
 │   └── sync.js              数据同步与定时任务
@@ -315,12 +346,14 @@ planet-plugin/
 │   ├── config/config.js     配置读取
 │   ├── mys/account.js       米游社账号与 Cookie 管理
 │   ├── mys/hygApi.js        米游社接口封装
+│   ├── site/api.js          星谷社区接口
 │   └── render/
 │       ├── theme.js         设计系统与通用外壳
 │       ├── shoot.js         调用宿主渲染器截图
 │       ├── profileCard.js   星球名片
 │       ├── codexCard.js     图鉴详情与列表
 │       ├── codeCard.js      兑换码
+│       ├── communityCard.js 菜价 / 商店 / 排行 / 活动
 │       ├── helpCard.js      帮助
 │       └── cards.js         空结果
 ├── data/codex/              图鉴数据

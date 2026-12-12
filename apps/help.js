@@ -48,6 +48,15 @@ const SECTIONS = [
     ]
   },
   {
+    title: "星谷社区",
+    items: [
+      { cmd: "p菜价 [作物]", desc: "今日菜价，可按作物筛选" },
+      { cmd: "p商店 [关键词]", desc: "格连商店在售商品，按星空码分组" },
+      { cmd: "p排行 [物种]", desc: "巨物体型排行" },
+      { cmd: "p社区活动", desc: "社群组织的活动与奖励" }
+    ]
+  },
+  {
     title: "米游社",
     items: [
       { cmd: "p绑定ck <Cookie>", desc: "绑定米游社 Cookie（建议私聊）" },
