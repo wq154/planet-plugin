@@ -177,27 +177,39 @@ export function reload() {
   catalogIndex = creatureIndex = recipeIndex = neighborIndex = flowerIndex = cropIndex = null
 }
 
-/** 兑换码：公开接口（实时）优先，本地快照补集，按 code 去重 */
+/**
+ * 兑换码：合并两个实时数据源，按 code 去重
+ *   1. xinggu 实时接口
+ *   2. holyfox 兑换码库
+ */
 export function allCodes() {
-  const live = load("codes")?.items || []
-  const local = load("codes-local") || []
   const map = new Map()
-  for (const c of live) {
-    const k = String(c.code || "").toUpperCase()
-    if (k) map.set(k, { code: c.code, reward: c.reward || "", scope: c.scope || "", expiry: c.expiry || "", source: "实时接口" })
+  const add = (list, source, pick) => {
+    for (const raw of list || []) {
+      const c = pick(raw)
+      const k = String(c?.code || "").toUpperCase()
+      if (!k || map.has(k)) continue
+      map.set(k, { ...c, code: c.code, source })
+    }
   }
-  for (const c of local) {
-    const k = String(c.code || "").toUpperCase()
-    if (!k || map.has(k)) continue
-    map.set(k, {
-      code: c.code,
-      reward: c.reward || "",
-      scope: c.server || c.origin || "",
-      expiry: c.validUntil || "",
-      note: c.note || "",
-      source: "本地快照"
-    })
-  }
+
+  add(load("codes")?.items, "实时接口", (c) => ({
+    code: c.code,
+    reward: c.reward || "",
+    scope: c.scope || "",
+    expires: String(c.expires || "").slice(0, 10),
+    note: c.note || ""
+  }))
+
+  add(load("codes-holyfox")?.items, "holyfox", (c) => ({
+    code: c.code,
+    reward: c.reward || "",
+    scope: c.scope || "",
+    expires: String(c.expires || "").slice(0, 10),
+    note: c.note || ""
+  }))
+
+
   return [...map.values()]
 }
 

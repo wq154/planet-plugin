@@ -25,6 +25,23 @@ function saveBind(db) {
   fs.writeFileSync(BIND_FILE, JSON.stringify(db, null, 2), "utf8")
 }
 
+/**
+ * 读 genshin 插件里已选的星布谷地角色 UID
+ * genshin 的 mys 体系用 gameKey = "pet" 表示星布谷地。
+ * 本地 genshin 若还没支持 pet，gameKey("pet") 不等于 "pet"，直接返回 null。
+ */
+async function genshinPetUid(qq) {
+  try {
+    const { default: NoteUser } = await import("../../../genshin/model/mys/NoteUser.js")
+    const user = await NoteUser?.create?.(qq)
+    if (!user || typeof user.gameKey !== "function") return ""
+    if (user.gameKey("pet") !== "pet") return ""
+    const uid = String(user.getGameDs?.("pet")?.uid ?? user.getUid?.("pet") ?? "").trim()
+    return /^\d+$/.test(uid) && !/^0+$/.test(uid) ? uid : ""
+  } catch {
+    return ""
+  }
+}
 /** 从 cookie 里取 ltuid */
 function ltuidOfCookie(ck) {
   return ltuidOf(ck) || ""
@@ -112,23 +129,36 @@ export class Mys extends PlanetApp {
     return e.reply("已解绑 Cookie。", false, { at: false })
   }
 
-  /** 取当前用户的 cookie（优先绑定，其次本机自己绑定的） */
+  /**
+   * 取当前用户的 cookie
+   *   1. 本插件 p绑定ck 的记录
+   *   2. genshin 插件里已选的星布谷地角色（gameKey = pet）优先匹配
+   *   3. 本机 Yunzai 已绑定账号里第一个星布谷地角色
+   */
   async resolveCookie(e) {
     const rec = loadBind()[this.key(e)]
     if (rec?.ck) return { ck: rec.ck, ltuid: rec.ltuid, uid: rec.uid, region: rec.region }
+
     const own = cookiesForUser(this.key(e))
-    if (own.length) {
-      for (const c of own) {
-        try {
-          const roles = await rolesByCookie(c.ck)
-          const hyg = roles.filter((r) => HYG_BIZ.has(r.biz))
-          if (hyg.length) return { ck: c.ck, ltuid: c.ltuid, uid: hyg[0].uid, region: hyg[0].region }
-        } catch {
-          /* 换下一个 */
-        }
+    if (!own.length) return null
+
+    const preferred = await genshinPetUid(this.key(e))
+    let fallback = null
+
+    for (const c of own) {
+      try {
+        const roles = await rolesByCookie(c.ck)
+        const hyg = roles.filter((r) => HYG_BIZ.has(r.biz))
+        if (!hyg.length) continue
+        const hit = preferred ? hyg.find((r) => r.uid === preferred) : null
+        if (hit) return { ck: c.ck, ltuid: c.ltuid, uid: hit.uid, region: hit.region }
+        if (!fallback) fallback = { ck: c.ck, ltuid: c.ltuid, uid: hyg[0].uid, region: hyg[0].region }
+      } catch {
+        /* 换下一个 */
       }
     }
-    return null
+
+    return fallback
   }
 
   /** p资料 / p名片 */
@@ -296,9 +326,13 @@ export class Mys extends PlanetApp {
     if (!ctx) return e.reply("还没绑定 Cookie，发 p绑定ck <Cookie> 先绑定。", false, { at: false })
 
     const isCn = (ctx.region || "prod_gf_cn") === "prod_gf_cn"
+    const today = new Date().toISOString().slice(0, 10)
     const all = allCodes().filter((c) => c.code)
-    // 国服账号跳过国际服专属码，免得白跑一次
+
     const usable = all.filter((c) => {
+      // 已过期
+      if (c.expires && c.expires < today) return false
+      // 国服账号跳过国际服专属码
       const blob = `${c.scope || ""}${c.note || ""}${c.reward || ""}`
       if (isCn && /国际服|global|PTPL1204/i.test(blob) && !/国服/.test(blob)) return false
       return true

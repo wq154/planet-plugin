@@ -52,7 +52,7 @@
 
 | 指令 | 说明 |
 | --- | --- |
-| `p兑换码` | 全部可用兑换码，标注来源 |
+| `p兑换码` | 全部可用兑换码，标注来源与到期时间 |
 | `p兑换码 <码>` | 查询单个兑换码 |
 | `p兑换 <码>` | 兑换单个 |
 | `p一键兑换` | 逐个兑换所有未使用过的码 |
@@ -116,6 +116,14 @@ mys:
 ```
 
 `mys` 三项留空时，插件会自动读取本机 Yunzai 已绑定的米游社账号。
+
+如果本机装有 genshin 插件，且它已支持星布谷地（`gameKey = pet`），插件会优先使用你在 genshin 里选中的那个角色。该能力是可选依赖，genshin 未支持时自动跳过，不影响其他绑定方式。
+
+账号解析顺序：
+
+1. 本插件 `p绑定ck` 的记录
+2. genshin 插件里已选的星布谷地角色
+3. 本机 Yunzai 已绑定账号中第一个星布谷地角色
 
 ---
 
@@ -220,10 +228,20 @@ POST https://hyg-sdk.mihoyo.com/common/apicdkey/api/webExchangeCdkeyRisk
 | `GET https://xinggu.i7f.cn/api/flowers` | 花卉与杂交配方 |
 | `GET https://xinggu.i7f.cn/api/starsea` | 星屿地图、岛屿产出、物种 |
 | `GET https://xinggu.i7f.cn/api/redeem-codes` | 兑换码 |
+| `GET https://petiti-planet.holyfox.net/api/codes` | 兑换码（含到期时间） |
 
 同步脚本会把结果转成插件内部格式，写入 `data/codex/`。
 
 图标不落盘，直接引用图鉴站返回的图片直链，因此数据目录只有文本，约 9 MB。
+
+兑换码同时读取两个数据源，按码去重合并，卡片上标注每条来自哪个源：
+
+| 数据源 | 内容 |
+| --- | --- |
+| xinggu | 官方活动码为主，含国际服专属码 |
+| holyfox | 渠道专属头像码为主，带到期时间 |
+
+`p一键兑换` 会跳过已过期的码，以及国服账号无法使用的国际服专属码。
 
 ---
 

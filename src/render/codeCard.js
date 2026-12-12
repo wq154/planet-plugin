@@ -21,6 +21,7 @@ const CSS = `
 .code-row .cd{flex:0 0 340px;font-size:32px;font-weight:900;color:#3f5a2c;background:#eef2da;border-radius:20px;
   padding:12px 20px;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .code-row .rw{flex:1;font-size:26px;font-weight:800;color:#5a4a3b;line-height:1.45}
+.code-row .exp{display:inline-block;margin-left:12px;font-size:20px;font-weight:700;color:#a2937a;background:#f3ecd8;border-radius:14px;padding:3px 12px;vertical-align:middle}
 .code-row .src{flex:none;font-size:20px;font-weight:800;color:#8b8069;background:var(--cream-2);
   border-radius:16px;padding:6px 14px}
 .note{text-align:center;color:#9a9077;font-size:20px;font-weight:700;margin:26px 0 8px;line-height:1.7}
@@ -32,7 +33,7 @@ export function codeCard({ codes = [], instructions = "" } = {}) {
     .map(
       (c) => `<div class="code-row">
       <div class="cd">${esc(c.code)}</div>
-      <div class="rw">${esc(c.reward || "—")}</div>
+      <div class="rw">${esc(c.reward || "—")}${c.expires ? `<span class="exp">${esc(c.expires)} 到期</span>` : ""}</div>
       <div class="src">${esc(c.source)}</div>
     </div>`
     )

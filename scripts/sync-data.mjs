@@ -12,6 +12,7 @@ const CODEX = path.join(ROOT, "data", "codex")
 const STATE = path.join(CODEX, "sync-state.json")
 const UA = "planet-plugin/0.9 (data sync; low rate)"
 const BASE = "https://xinggu.i7f.cn/api"
+const HOLYFOX_CODES_URL = "https://petiti-planet.holyfox.net/api/codes"
 
 const args = process.argv.slice(2)
 const FORCE = args.includes("--force")
@@ -143,6 +144,36 @@ function mapStarsea(d) {
   return { version: d.version ?? null, regions, maps: regions, species: d.species || [], notes: d.notes || {}, point_types: d.point_types || [] }
 }
 
+/** Holyfox 兑换码库 */
+async function fetchHolyfoxCodes() {
+  const ac = new AbortController()
+  const timer = setTimeout(() => ac.abort(), 20000)
+  try {
+    const r = await fetch(HOLYFOX_CODES_URL, { headers: { "User-Agent": UA }, signal: ac.signal })
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    const j = await r.json()
+    const rows = Array.isArray(j?.codes) ? j.codes : []
+    const today = new Date().toISOString().slice(0, 10)
+    return rows
+      .map((raw) => {
+        const code = String(raw?.code || "").trim()
+        if (!code) return null
+        const expires = String(raw?.expires_at || "").trim()
+        const expired = raw?.status === "expired" || (expires && expires.slice(0, 10) < today)
+        if (expired) return null
+        return {
+          code,
+          reward: String(raw?.reward || raw?.all_rewards || "").trim(),
+          scope: raw?.server ? String(raw.server).trim() : "",
+          note: raw?.note ? String(raw.note).trim() : "",
+          expires: expires.slice(0, 10)
+        }
+      })
+      .filter(Boolean)
+  } finally {
+    clearTimeout(timer)
+  }
+}
 const JOBS = [
   { key: "recipes", path: "/recipes", file: "recipes.json", map: mapRecipes, label: "菜谱" },
   { key: "neighbors", path: "/neighbors", file: "neighbors.json", map: mapNeighbors, label: "友邻" },
@@ -178,20 +209,28 @@ for (const job of JOBS) {
   await new Promise((r) => setTimeout(r, 400))
 }
 
-// 兑换码（单独存，不参与图鉴索引）
+// 兑换码：两个数据源分别落盘，运行时合并去重
 try {
   const codes = await getJSON("/redeem-codes")
   const list = (codes.items || []).map((c) => ({
     code: c.code,
     reward: c.reward || "",
     scope: c.scope || "",
-    expiry: c.expiry || "",
+    expires: String(c.expiry || "").slice(0, 10),
     note: c.note || ""
   }))
   await writeJSON(path.join(CODEX, "codes.json"), { count: list.length, items: list, instructions: codes.instructions || [] })
-  summary.push(`兑换码 ${list.length} 条`)
+  summary.push(`兑换码 xinggu ${list.length} 条`)
 } catch (err) {
-  summary.push(`兑换码失败：${err.message}`)
+  summary.push(`兑换码 xinggu 失败：${err.message}`)
+}
+
+try {
+  const list = await fetchHolyfoxCodes()
+  await writeJSON(path.join(CODEX, "codes-holyfox.json"), { count: list.length, items: list })
+  summary.push(`兑换码 holyfox ${list.length} 条`)
+} catch (err) {
+  summary.push(`兑换码 holyfox 失败：${err.message}`)
 }
 
 if (!DRY) {
