@@ -280,9 +280,12 @@ export class Community extends PlanetApp {
     }
     if (!items.length) return e.reply("暂时没有商品。", false, { at: false })
 
+    // 剔除种子类，只留家具 / 服饰这类能在图鉴里找到图的
+    const isSeed = (i) => /种子|苗$/.test(String(i.item_name || "")) || /种子/.test(String(i.catalog_category || ""))
+    const usable = items.filter((i) => !isSeed(i))
     const data = kw
-      ? items.filter((i) => `${i.item_name || ""}${i.star_code || ""}${i.catalog_category || ""}${i.author_name || ""}`.includes(kw))
-      : items
+      ? usable.filter((i) => `${i.item_name || ""}${i.star_code || ""}${i.catalog_category || ""}${i.author_name || ""}`.includes(kw))
+      : usable
     if (!data.length) return e.reply(`没有找到「${kw}」相关的商品。发 p商店 看全部。`, false, { at: false })
 
     // 按星空码分组，并补上图鉴图标
