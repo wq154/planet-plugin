@@ -225,3 +225,69 @@ export function communityText(kind, data) {
 }
 
 export { siteUrl }
+
+
+/** 各作物最高价前 N 的星空码（表格，星空码可长按复制） */
+export function priceRankCard(groups = [], topN = 5) {
+  const cols = Math.min(3, Math.max(1, groups.length))
+  const cards = groups
+    .map((g) => {
+      const rows = g.rows
+        .slice(0, topN)
+        .map(
+          (r, i) => `<div class="crow">
+        <span class="no">${i + 1}</span>
+        <span class="code">${esc(r.starCode)}</span>
+        <span class="pr">${r.price}</span>
+      </div>`
+        )
+        .join("")
+      const tie = g.maxCount > 1 ? ` · ${g.maxCount} 人并列` : ""
+      return `<div class="pcard">
+      <div class="phead">${esc(g.crop)}</div>
+      <div class="pmeta">最高 ${g.maxPrice} 星币${esc(tie)}</div>
+      ${rows}
+    </div>`
+    })
+    .filter(Boolean)
+    .join("")
+
+  const body = `
+  <div class="main">
+    ${hero("菜价榜", `各作物报价最高的星空码 · 共 ${groups.length} 种作物 · 同价取最新`)}
+    <div class="pgrid" style="grid-template-columns:repeat(${cols},1fr)">${cards}</div>
+    <div class="footnote">数据来自星谷社区玩家提交，价格以游戏内为准</div>
+  </div>`
+
+  return shell({ title: "星布谷地", small: "菜价榜", body, width: 1180, extraCss: CSS + RANK_CSS })
+}
+
+const RANK_CSS = `
+.pgrid{display:grid;gap:18px}
+.pcard{background:var(--cream);border-radius:var(--r-md);padding:22px 24px;
+  box-shadow:0 3px 10px rgba(112,94,53,.05)}
+.phead{font-size:36px;font-weight:900;color:#4f4438;line-height:1.25}
+.pmeta{font-size:21px;font-weight:700;color:#9a9077;margin-top:4px;padding-bottom:12px;
+  border-bottom:2px dotted rgba(185,174,134,.35)}
+.crow{display:flex;gap:12px;align-items:center;padding:12px 0;
+  border-bottom:2px dotted rgba(185,174,134,.22)}
+.crow:last-child{border-bottom:none}
+.crow .no{flex:0 0 34px;font-size:24px;font-weight:900;color:#c6a12f}
+.crow .code{flex:1;font-size:27px;font-weight:900;color:#3f5a2c;background:#eef2da;
+  border-radius:14px;padding:8px 10px;letter-spacing:1px;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .pr{flex:0 0 56px;font-size:28px;font-weight:900;color:#c6a12f;text-align:right}
+`
+
+/** 菜价榜纯文本，方便直接复制星空码 */
+export function priceRankText(groups = [], topN = 5) {
+  const lines = ["【菜价榜】各作物最高价星空码"]
+  for (const g of groups) {
+    lines.push("", `— ${g.crop} —`)
+    if (g.maxCount > 1) lines.push(`（最高 ${g.maxPrice} 星币，${g.maxCount} 人并列，以下为最新 ${Math.min(topN, g.rows.length)} 个）`)
+    for (const r of g.rows.slice(0, topN)) {
+      lines.push(`${r.starCode}  ${r.price} 星币${r.author ? `  ${r.author}` : ""}`)
+    }
+  }
+  return lines.join("\n")
+}

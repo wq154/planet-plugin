@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot } from "../src/config/config.js"
-import { priceCard, shopCard, rankCard, activityCard, communityText } from "../src/render/communityCard.js"
+import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText } from "../src/render/communityCard.js"
 import { marketPriceCard, marketShopCard, marketText } from "../src/render/marketCard.js"
 import { vegetablePrices, shopItems, rankings, activities } from "../src/site/api.js"
 import {
@@ -42,6 +42,7 @@ export class Community extends PlanetApp {
         { reg: rule("组队\\s*发布\\s+(.+)$"), fnc: "publishTeam" },
         { reg: rule("邀请码\\s+([A-Za-z0-9]{4,20})$"), fnc: "publishInvite" },
 
+        { reg: rule("(?:今日)?菜价(?:榜|排行)(?:\\s+(\\d+))?$"), fnc: "priceRank" },
         { reg: rule("(?:今日)?菜价(?:\\s+(.+))?$"), fnc: "price" },
         { reg: rule("商店(?:\\s+(.+))?$"), fnc: "shop" },
         { reg: rule("排行(?:\\s+(\\S+))?$"), fnc: "ranking" },
@@ -182,6 +183,43 @@ export class Community extends PlanetApp {
   }
 
   // ── 查询 ─────────────────────────────────────────
+
+  /** p菜价榜 [前N名] —— 星光小站各作物最高价前 N 的星空码 */
+  async priceRank(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("(?:今日)?菜价(?:榜|排行)(?:\\s+(\\d+))?$"))
+    const topN = Math.min(10, Math.max(1, Number(m?.[1] || 5)))
+
+    let items
+    try {
+      items = await vegetablePrices()
+    } catch (err) {
+      return e.reply(`取菜价失败：${err.message}`, false, { at: false })
+    }
+    if (!items.length) return e.reply("暂时没有菜价数据。", false, { at: false })
+
+    const groups = groupPricesByCrop(items)
+    if (!groups.length) return e.reply("暂时没有菜价数据。", false, { at: false })
+
+    // 图片 + 纯文本（文本里的星空码可直接复制）
+    const card = priceRankCard(groups, topN)
+    const text = priceRankText(groups, topN)
+    const cfg = this.conf?.render || {}
+
+    if (cfg.enabled !== false) {
+      try {
+        const { shoot } = await import("../src/render/shoot.js")
+        const r = await shoot(card, { tag: "price-rank", timeout: cfg.timeout, scale: cfg.scale })
+        if (r.ok && globalThis.segment?.image) {
+          await e.reply(globalThis.segment.image(r.buffer), false)
+          return await e.reply(text, false, { at: false })
+        }
+      } catch (err) {
+        globalThis.logger?.error?.(`[星布谷地] 菜价榜出图失败：${err?.message || err}`)
+      }
+    }
+    return e.reply(text, false, { at: false })
+  }
 
   async price(e) {
     if (!this.enabled) return false
@@ -448,4 +486,47 @@ function collectPrices(items) {
     }
   }
   return [...map.values()].sort((a, b) => b.val - a.val)
+}
+
+
+/** 按作物分组，组内按价格降序、星空码去重取最高 */
+function groupPricesByCrop(items) {
+  const byCrop = new Map()
+  for (const it of items) {
+    const code = String(it.star_code || "").trim().toUpperCase()
+    if (!code) continue
+    const at = it.published_at || it.created_at || ""
+
+    // 一条记录可能带多个「作物:价格」
+    const pairs = []
+    for (const seg of String(it.crops_data || "").split(/[;；,，]/)) {
+      const m = seg.match(/^\s*([^:：]+)[:：]\s*(\d+(?:\.\d+)?)\s*$/)
+      if (m) pairs.push({ crop: m[1].trim(), price: Number(m[2]) })
+    }
+    if (!pairs.length && it.related_name && it.related_value != null) {
+      pairs.push({ crop: String(it.related_name).trim(), price: Number(it.related_value) })
+    }
+
+    for (const p of pairs) {
+      if (!p.crop || !Number.isFinite(p.price)) continue
+      if (!byCrop.has(p.crop)) byCrop.set(p.crop, new Map())
+      const m = byCrop.get(p.crop)
+      const prev = m.get(code)
+      if (!prev || p.price > prev.price || (p.price === prev.price && at > prev.at)) {
+        m.set(code, { starCode: code, price: p.price, author: it.author_name || "", at })
+      }
+    }
+  }
+
+  return [...byCrop.entries()]
+    .map(([crop, map]) => {
+      // 同价时按提交时间倒序，最新的排前面
+      const rows = [...map.values()].sort(
+        (a, b) => b.price - a.price || String(b.at).localeCompare(String(a.at))
+      )
+      const maxPrice = rows[0]?.price ?? 0
+      const maxCount = rows.filter((r) => r.price === maxPrice).length
+      return { crop, rows, maxPrice, maxCount, total: rows.length }
+    })
+    .sort((a, b) => b.maxPrice - a.maxPrice || b.maxCount - a.maxCount)
 }

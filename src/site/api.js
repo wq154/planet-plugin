@@ -29,10 +29,18 @@ async function getJSON(path, { timeout = 15000, retries = 1 } = {}) {
 
 const listOf = (data) => (Array.isArray(data) ? data : data?.items || data?.tickets || [])
 
-/** 今日菜价 */
-export async function vegetablePrices(limit = 100) {
-  const d = await getJSON(`/tickets?type=vegetable_price&limit=${limit}`)
-  return listOf(d)
+/** 今日菜价，自动翻页拉全量 */
+export async function vegetablePrices(limit = 100, maxPages = 5) {
+  const out = []
+  for (let page = 1; page <= maxPages; page++) {
+    const d = await getJSON(`/tickets?type=vegetable_price&limit=${limit}&page=${page}`)
+    const items = listOf(d)
+    out.push(...items)
+    const totalPages = Number(d?.pagination?.totalPages || 1)
+    if (!items.length || page >= totalPages) break
+    await new Promise((r) => setTimeout(r, 250))
+  }
+  return out
 }
 
 /** 商店商品 */
