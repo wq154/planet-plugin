@@ -1,10 +1,10 @@
 import fs from "node:fs"
 import path from "node:path"
-import { PlanetApp, rule } from "../src/app/base.js"
+import { PlanetApp, rule, PREFIX } from "../src/app/base.js"
 import { pluginRoot } from "../src/config/config.js"
 import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown, shopMarkdown, shopText, shopGalleryCard } from "../src/render/communityCard.js"
 import { marketPriceCard, marketShopCard, marketText, myMarketCard, myMarketText } from "../src/render/marketCard.js"
-import { vegetablePrices, shopItems, rankings, activities } from "../src/site/api.js"
+import { vegetablePrices, shopItems, rankings, activities, wantedItems, consignmentItems } from "../src/site/api.js"
 import {
   publishPrice,
   publishShopItem,
@@ -14,6 +14,8 @@ import {
   publishInvite
 } from "../src/site/publish.js"
 import { getStarCode, setStarCode, removeStarCode, isValidStarCode } from "../src/site/starcode.js"
+import { upsertShop, localGroups, pruneShops, listShops } from "../src/site/shops.js"
+import { loadSettings, saveSettings } from "../src/site/settings.js"
 import { getHygToken, fetchMarketHome, fetchGoodsList } from "../src/mys/marketApi.js"
 import { resolveHygAccount } from "../src/mys/context.js"
 import { catalogItems, crops } from "../src/codex/store.js"
@@ -48,6 +50,8 @@ export class Community extends PlanetApp {
         { reg: rule("(?:今日)?菜价(?:榜|排行)(?:\\s+(\\d+))?$"), fnc: "priceRank" },
         { reg: rule("(?:今日)?菜价(?:\\s+(.+))?$"), fnc: "price" },
         { reg: rule("商店\\s*识别$"), fnc: "recognizeShopShot" },
+        { reg: rule("上传数据(?:\\s*(开|关|开启|关闭|on|off))?$"), fnc: "toggleUpload" },
+        { reg: rule("(?:寄售|求购)(?:\\s+(\\S+))?$"), fnc: "tradeList" },
         { reg: rule("(?:我的|自己)(?:的)?商店$"), fnc: "myShop" },
         { reg: rule("商店(?:\\s+(.+))?$"), fnc: "shop" },
         { reg: rule("排行(?:\\s+(\\S+))?$"), fnc: "ranking" },
@@ -325,7 +329,74 @@ export class Community extends PlanetApp {
     return e.reply(myMarketText(home), false, { at: false })
   }
 
-  /** p商店 识别 —— 识别一张格连商店截图，把商品名对齐到图鉴 */
+  /** p寄售 / p求购 [物品] —— 看别人挂的寄售或求购 */
+  async tradeList(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("(?:寄售|求购)(?:\\s+(\\S+))?$"))
+    const kind = this.rawMsg(e).replace(new RegExp(PREFIX), "").trim().startsWith("求购") ? "wanted" : "consignment"
+    const kw = (m?.[1] || "").trim()
+    const label = kind === "wanted" ? "求购" : "寄售"
+
+    let items
+    try {
+      items = kind === "wanted" ? await wantedItems() : await consignmentItems()
+    } catch (err) {
+      return e.reply(`取${label}失败：${err.message}`, false, { at: false })
+    }
+    if (!items.length) return e.reply(`暂时没有${label}信息。`, false, { at: false })
+
+    const data = kw
+      ? items.filter((i) => `${i.item_name || ""}${i.star_code || ""}${i.author_name || ""}`.includes(kw))
+      : items
+    if (!data.length) return e.reply(`没有找到「${kw}」相关的${label}。发 p${label} 看全部。`, false, { at: false })
+
+    // 按星空码分组
+    const map = new Map()
+    for (const it of data) {
+      const code = String(it.star_code || "").trim().toUpperCase() || "未知"
+      if (!map.has(code)) map.set(code, { code, author: it.author_name || "", items: [] })
+      const g = map.get(code)
+      if (!g.author && it.author_name) g.author = it.author_name
+      const price = Number(it.price)
+      g.items.push({
+        name: it.item_name || "?",
+        count: Number(it.item_count) || 1,
+        price: Number.isFinite(price) && price > 0 ? price : null
+      })
+    }
+    const groups = [...map.values()].sort((a, b) => b.items.length - a.items.length).slice(0, 10)
+
+    if (isQBot(e)) {
+      const lines = [`${label} · ${data.length} 条 · ${groups.length} 个星空码`, ""]
+      for (const g of groups) {
+        lines.push(`${g.code}${g.author ? `　${g.author}` : ""}`)
+        for (const i of g.items) {
+          lines.push(`  ${i.name}${i.count > 1 ? ` ×${i.count}` : ""}${i.price ? `　${i.price} 星币` : ""}`)
+        }
+        lines.push("")
+      }
+      return e.reply(lines.join("\n"), false, { at: false })
+    }
+
+    const nodes = []
+    for (const g of groups) {
+      nodes.push(`${g.code}${g.author ? `　${g.author}` : ""}　${g.items.length} 件`)
+      for (const i of g.items) {
+        nodes.push(`${i.name}${i.count > 1 ? ` ×${i.count}` : ""}${i.price ? `　${i.price} 星币` : ""}`)
+      }
+    }
+    nodes.push(`数据来自星谷社区玩家提交，交易请在游戏内完成`)
+
+    try {
+      const { default: common } = await import("../../../lib/common/common.js")
+      return await e.reply(await common.makeForwardMsg(e, nodes, label), false)
+    } catch (err) {
+      globalThis.logger?.error?.(`[星布谷地] ${label}转发失败：${err?.message || err}`)
+      return e.reply(`${label}共 ${data.length} 条`, false, { at: false })
+    }
+  }
+
+  /** p商店 识别 —— 识别一张格连商店截图，按发送者星空码存到本地 */
   async recognizeShopShot(e) {
     if (!this.enabled) return false
 
@@ -343,6 +414,10 @@ export class Community extends PlanetApp {
     if (!url) {
       return e.reply("发一张商店截图并引用它，再发 p商店 识别。", false, { at: false })
     }
+
+    // 识别结果要挂到发送者的星空码上
+    const idt = await this.identity(e)
+    if (!idt) return this.needStarCode(e)
 
     await e.reply("正在识别截图…", false, { at: false })
 
@@ -371,14 +446,37 @@ export class Community extends PlanetApp {
       return e.reply(`没认出货品名（识别到 ${res.total} 段文字）。截图尽量清晰、别缩放太狠。`, false, { at: false })
     }
 
+    // 写入本地库（同名去重，多次识别会累加）
+    const saved = upsertShop(idt.starCode, {
+      qq: this.qq(e),
+      nickname: idt.gameName,
+      items: res.items,
+      codes: res.codes
+    })
+
+    // 开了自动上传的话，把这次新增的商品传到公开站（后台跑，不挡回复）
+    if (saved.added > 0 && loadSettings().upload) {
+      const fresh = res.items.slice(0, saved.added)
+      this.uploadInBackground(idt, fresh, e)
+    }
+
+    const note = [
+      `星空码 ${idt.starCode}`,
+      `识别 ${res.items.length} 件，新增 ${saved.added} 件`,
+      `该星空码本地共 ${saved.total} 件`,
+      res.codes.length ? `截图内星空码 ${res.codes.join(" ")}` : "",
+      `耗时 ${res.elapsed}s`
+    ]
+      .filter(Boolean)
+      .join(" · ")
+
     const groups = [
       {
-        code: res.codes[0] || "识别结果",
-        author: "",
+        code: idt.starCode,
+        author: idt.gameName,
         items: res.items.map((i) => ({ name: i.name, count: 1, icon: i.icon, emoji: "📦" }))
       }
     ]
-    const note = `识别 ${res.items.length} 件 · 耗时 ${res.elapsed}s${res.codes.length ? ` · 星空码 ${res.codes.join(" ")}` : ""}`
 
     if (isQBot(e)) {
       const cfg = this.conf?.render || {}
@@ -396,10 +494,60 @@ export class Community extends PlanetApp {
       }
     }
 
-    const lines = [`${note}`]
-    if (res.codes.length) lines.push(`星空码：${res.codes.join(" ")}`)
-    lines.push("", ...res.items.map((i) => `· ${i.name}`))
+    const lines = [note, "", ...res.items.map((i) => `· ${i.name}`)]
     return e.reply(lines.join("\n"), false, { at: false })
+  }
+
+  /** 后台把新增商品上传到公开站（p上传数据 开启时） */
+  uploadInBackground(idt, items, e) {
+    const MAX = 40
+    const DELAY = 700
+    ;(async () => {
+      let ok = 0
+      let fail = 0
+      for (const it of items.slice(0, MAX)) {
+        try {
+          await publishShopItem(idt, it.name)
+          ok++
+        } catch {
+          fail++
+        }
+        await new Promise((r) => setTimeout(r, DELAY))
+      }
+      const msg = `[星布谷地] 自动上传完成：成功 ${ok}${fail ? ` 失败 ${fail}` : ""}${items.length > MAX ? `（本次只传前 ${MAX} 件）` : ""}`
+      globalThis.logger?.mark?.(msg)
+      if (e?.reply) {
+        e.reply(msg.replace("[星布谷地] ", "")).catch(() => {})
+      }
+    })().catch((err) => globalThis.logger?.error?.(`[星布谷地] 自动上传异常：${err?.message || err}`))
+  }
+
+  /** p上传数据 [开|关] —— 本地识别数据是否自动上传到公开站 */
+  async toggleUpload(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("上传数据(?:\\s*(开|关|开启|关闭|on|off))?$"))
+    const arg = String(m?.[1] || "").toLowerCase()
+    const db = loadSettings()
+
+    if (!arg) {
+      return e.reply(
+        [
+          `本地数据上传：${db.upload ? "已开启" : "已关闭"}`,
+          "",
+          "开启后，识别到的新商店数据会尝试上传到公开站点（含种子 / 上架 / 格连商店）。",
+          "用法：p上传数据 开 / p上传数据 关",
+          "",
+          "说明：公开站点没有格连商店的写入接口，目前只有菜价 / 寄售 / 求购 / 组队 / 邀请码能上传。"
+        ].join("\n"),
+        false,
+        { at: false }
+      )
+    }
+
+    const on = ["开", "开启", "on"].includes(arg)
+    db.upload = on
+    saveSettings(db)
+    return e.reply(`本地数据上传已${on ? "开启" : "关闭"}。`, false, { at: false })
   }
 
   async shop(e) {
@@ -443,7 +591,12 @@ export class Community extends PlanetApp {
     // 按星空码分组，补图标，再做全局同名去重
     const all = groupShopByCode(data)
     fillIcons(all)
-    const groups = dedupeShopGroups(all)
+    const remote = dedupeShopGroups(all)
+
+    // 本地识别过的星空码置顶，可信度更高
+    const local = localGroups()
+    const localCodes = new Set(local.map((g) => g.code))
+    const groups = [...local, ...remote.filter((g) => !localCodes.has(g.code))]
 
     if (!groups.length) return e.reply("商品去重后为空。", false, { at: false })
 

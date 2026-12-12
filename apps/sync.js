@@ -3,6 +3,7 @@ import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot, getCfg } from "../src/config/config.js"
 import { reload } from "../src/codex/store.js"
+import { pruneShops } from "../src/site/shops.js"
 
 const SCRIPT = path.join(pluginRoot, "scripts", "sync-data.mjs")
 
@@ -18,15 +19,26 @@ export class Sync extends PlanetApp {
       name: "星布谷地数据同步",
       dsc: "从图鉴站同步菜谱 / 友邻 / 花卉 / 星屿 / 兑换码",
       rule: [{ reg: rule("(?:同步|更新)数据$"), fnc: "sync" }],
-      task: conf.enabled === false
-        ? []
-        : [
-            {
-              name: "[planet-plugin]图鉴数据自动同步",
-              cron: conf.cron || "0 10 4 * * ?",
-              fnc: () => this.runSync(false)
-            }
-          ]
+      task: [
+        // 每天 6 点清掉前一天的本地商店识别数据（商店每日刷新）
+        {
+          name: "[planet-plugin]本地商店数据清理",
+          cron: "0 0 6 * * ?",
+          fnc: () => {
+            const n = pruneShops()
+            if (n) globalThis.logger?.mark?.(`[星布谷地] 已清理 ${n} 条过期商店数据`)
+          }
+        },
+        ...(conf.enabled === false
+          ? []
+          : [
+              {
+                name: "[planet-plugin]图鉴数据自动同步",
+                cron: conf.cron || "0 10 4 * * ?",
+                fnc: () => this.runSync(false)
+              }
+            ])
+      ]
     })
   }
 

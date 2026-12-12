@@ -34,7 +34,17 @@ if (target === ROOT) {
 
 const EXCLUDE_DIRS = new Set(["node_modules", "temp", ".git", "out"])
 // 按路径前缀排除（目录或文件都适用）：原始页缓存、本地配置、反馈日志
-const EXCLUDE_PREFIX = ["scripts/.cache", "test/out", "config/config.yaml", "data/feedback.jsonl"]
+const EXCLUDE_PREFIX = [
+  "scripts/.cache",
+  "test/out",
+  "config/config.yaml",
+  "data/feedback.jsonl",
+  "data/shops.json",
+  "data/settings.json",
+  "data/starcode.json",
+  "data/bind.json",
+  "data/cdk-used.json"
+]
 
 function copyDir(src, dst, rel = "") {
   fs.mkdirSync(dst, { recursive: true })
