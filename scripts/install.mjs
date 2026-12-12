@@ -68,6 +68,23 @@ const backup = path.join(backupsRoot, `${path.basename(target)}.bak-${stamp}`)
 
 console.log(`源：${ROOT}`)
 console.log(`目标：${target}`)
+
+// 运行时数据不参与覆盖：先暂存旧目录里的这些文件，复制完再放回去
+const KEEP_FILES = [
+  "data/shops.json",
+  "data/settings.json",
+  "data/starcode.json",
+  "data/bind.json",
+  "data/cdk-used.json",
+  "data/feedback.jsonl",
+  "config/config.yaml"
+]
+const preserved = new Map()
+for (const rel of KEEP_FILES) {
+  const p = path.join(target, rel)
+  if (fs.existsSync(p)) preserved.set(rel, fs.readFileSync(p))
+}
+
 if (fs.existsSync(target)) {
   console.log(`已存在，先备份到：${backup}`)
   if (!DRY) {
@@ -80,6 +97,16 @@ if (DRY) {
   process.exit(0)
 }
 copyDir(ROOT, target)
+
+// 放回运行时数据
+let restored = 0
+for (const [rel, buf] of preserved) {
+  const p = path.join(target, rel)
+  fs.mkdirSync(path.dirname(p), { recursive: true })
+  fs.writeFileSync(p, buf)
+  restored++
+}
+if (restored) console.log(`已保留运行时数据 ${restored} 个文件`)
 
 const need = ["index.js", "package.json", "config/default.yaml", "src/codex/store.js", "apps/help.js", "apps/codex.js", "apps/mys.js"]
 const missing = need.filter((f) => !fs.existsSync(path.join(target, f)))
