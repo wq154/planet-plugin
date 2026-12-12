@@ -35,3 +35,12 @@ mys:
   cookieFile: ""
   # 或指向一个 cookie 目录（兼容 xiaoyao-cvs-plugin 的 yaml 目录）
   cookieDir: ""
+
+# 截图识别（p商店 识别）
+# 需要本地装有 Python 与 rapidocr_onnxruntime：
+#   pip install rapidocr_onnxruntime
+ocr:
+  # 用哪个 python，留空则用 PATH 里的 python
+  python: ""
+  # 单次识别超时（毫秒）
+  timeout: 90000

@@ -17,6 +17,8 @@ import { getStarCode, setStarCode, removeStarCode, isValidStarCode } from "../sr
 import { getHygToken, fetchMarketHome, fetchGoodsList } from "../src/mys/marketApi.js"
 import { resolveHygAccount } from "../src/mys/context.js"
 import { catalogItems, crops } from "../src/codex/store.js"
+import { recognizeShop } from "../src/ocr/ocr.js"
+import os from "node:os"
 
 const BIND_FILE = path.join(pluginRoot, "data", "bind.json")
 
@@ -45,6 +47,7 @@ export class Community extends PlanetApp {
 
         { reg: rule("(?:今日)?菜价(?:榜|排行)(?:\\s+(\\d+))?$"), fnc: "priceRank" },
         { reg: rule("(?:今日)?菜价(?:\\s+(.+))?$"), fnc: "price" },
+        { reg: rule("商店\\s*识别$"), fnc: "recognizeShopShot" },
         { reg: rule("(?:我的|自己)(?:的)?商店$"), fnc: "myShop" },
         { reg: rule("商店(?:\\s+(.+))?$"), fnc: "shop" },
         { reg: rule("排行(?:\\s+(\\S+))?$"), fnc: "ranking" },
@@ -320,6 +323,83 @@ export class Community extends PlanetApp {
       }
     }
     return e.reply(myMarketText(home), false, { at: false })
+  }
+
+  /** p商店 识别 —— 识别一张格连商店截图，把商品名对齐到图鉴 */
+  async recognizeShopShot(e) {
+    if (!this.enabled) return false
+
+    // 取被引用的图片
+    let source = e.source
+    if (!source && typeof e.getReply === "function") {
+      try {
+        source = (await e.getReply())?.message
+      } catch {
+        /* 忽略 */
+      }
+    }
+    const seg = (Array.isArray(source) ? source : []).find((s) => s?.type === "image")
+    const url = seg?.url || seg?.file
+    if (!url) {
+      return e.reply("发一张商店截图并引用它，再发 p商店 识别。", false, { at: false })
+    }
+
+    await e.reply("正在识别截图…", false, { at: false })
+
+    const tmp = path.join(os.tmpdir(), `planet-shop-${Date.now()}.png`)
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(30000) })
+      if (!r.ok) throw new Error(`HTTP ${r.status}`)
+      fs.writeFileSync(tmp, Buffer.from(await r.arrayBuffer()))
+    } catch (err) {
+      return e.reply(`下载截图失败：${err.message}`, false, { at: false })
+    }
+
+    let res
+    try {
+      res = await recognizeShop(tmp)
+    } finally {
+      try {
+        fs.unlinkSync(tmp)
+      } catch {
+        /* 忽略 */
+      }
+    }
+
+    if (!res.ok) return e.reply(`识别失败：${res.error}`, false, { at: false })
+    if (!res.items.length) {
+      return e.reply(`没认出货品名（识别到 ${res.total} 段文字）。截图尽量清晰、别缩放太狠。`, false, { at: false })
+    }
+
+    const groups = [
+      {
+        code: res.codes[0] || "识别结果",
+        author: "",
+        items: res.items.map((i) => ({ name: i.name, count: 1, icon: i.icon, emoji: "📦" }))
+      }
+    ]
+    const note = `识别 ${res.items.length} 件 · 耗时 ${res.elapsed}s${res.codes.length ? ` · 星空码 ${res.codes.join(" ")}` : ""}`
+
+    if (isQBot(e)) {
+      const cfg = this.conf?.render || {}
+      if (cfg.enabled !== false) {
+        try {
+          const { shoot } = await import("../src/render/shoot.js")
+          const card = shopGalleryCard(groups, { total: res.items.length, pageHint: note })
+          const r = await shoot(card, { tag: "shop-ocr", timeout: cfg.timeout, scale: cfg.scale })
+          if (r.ok && globalThis.segment?.image) {
+            return await e.reply(globalThis.segment.image(r.buffer), false)
+          }
+        } catch (err) {
+          globalThis.logger?.error?.(`[星布谷地] 识别出图失败：${err?.message || err}`)
+        }
+      }
+    }
+
+    const lines = [`${note}`]
+    if (res.codes.length) lines.push(`星空码：${res.codes.join(" ")}`)
+    lines.push("", ...res.items.map((i) => `· ${i.name}`))
+    return e.reply(lines.join("\n"), false, { at: false })
   }
 
   async shop(e) {
