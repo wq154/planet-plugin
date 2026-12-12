@@ -3,6 +3,7 @@ import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot } from "../src/config/config.js"
 import { priceCard, shopCard, rankCard, activityCard, communityText } from "../src/render/communityCard.js"
+import { marketPriceCard, marketShopCard, marketText } from "../src/render/marketCard.js"
 import { vegetablePrices, shopItems, rankings, activities } from "../src/site/api.js"
 import {
   publishPrice,
@@ -13,6 +14,8 @@ import {
   publishInvite
 } from "../src/site/publish.js"
 import { getStarCode, setStarCode, removeStarCode, isValidStarCode } from "../src/site/starcode.js"
+import { getHygToken, fetchMarketHome } from "../src/mys/marketApi.js"
+import { resolveHygAccount } from "../src/mys/context.js"
 
 const BIND_FILE = path.join(pluginRoot, "data", "bind.json")
 
@@ -73,6 +76,20 @@ export class Community extends PlanetApp {
     }
   }
 
+  /** 拉官方市集首页数据，拿不到返回 null */
+  async marketHome(e) {
+    const acc = await resolveHygAccount(this.qq(e))
+    if (!acc) return null
+    const token = await getHygToken(acc.ck, acc.uid, acc.region)
+    if (!token) return null
+    try {
+      const home = await fetchMarketHome(token)
+      return { ...home, account: acc }
+    } catch {
+      return null
+    }
+  }
+
   /** 没有星空码时的统一提示 */
   async needStarCode(e) {
     return e.reply(
@@ -119,6 +136,27 @@ export class Community extends PlanetApp {
 
   async myStarCode(e) {
     if (!this.enabled) return false
+
+    // 官方市集能直接给出访问码（星空码），优先用它
+    const home = await this.marketHome(e)
+    if (home?.visitCode) {
+      const cur = getStarCode(this.qq(e))
+      if (cur?.starCode !== home.visitCode) {
+        setStarCode(this.qq(e), home.visitCode, home.player?.nickname || "", home.player?.uid || "")
+      }
+      return e.reply(
+        [
+          `星空码：${home.visitCode}`,
+          home.player?.nickname ? `角色：${home.player.nickname}` : "",
+          home.player?.uid ? `UID：${home.player.uid}` : "",
+          "",
+          "已从官方市集自动获取并绑定。"
+        ].filter(Boolean).join("\n"),
+        false,
+        { at: false }
+      )
+    }
+
     const star = getStarCode(this.qq(e))
     if (!star) {
       return e.reply("还没绑定星空码。发 p绑定星空码 <码> 绑定。", false, { at: false })
@@ -150,6 +188,17 @@ export class Community extends PlanetApp {
     const m = this.match(e, rule("(?:今日)?菜价(?:\\s+(.+))?$"))
     const kw = (m?.[1] || "").trim()
 
+    // 优先读官方市集
+    const home = await this.marketHome(e)
+    if (home) {
+      const crops = kw ? home.crops.filter((c) => c.name.includes(kw)) : home.crops
+      if (kw && !crops.length) {
+        return e.reply(`你的市集里没有「${kw}」。发 p菜价 看全部。`, false, { at: false })
+      }
+      const data = { ...home, crops }
+      return this.sendCard(e, marketPriceCard(data), { tag: "market-price", text: marketText(data, "price") })
+    }
+
     let items
     try {
       items = await vegetablePrices()
@@ -168,6 +217,17 @@ export class Community extends PlanetApp {
     if (!this.enabled) return false
     const m = this.match(e, rule("商店(?:\\s+(.+))?$"))
     const kw = (m?.[1] || "").trim()
+
+    // 优先读官方市集
+    const home = await this.marketHome(e)
+    if (home) {
+      const goods = kw ? home.goods.filter((g) => g.name.includes(kw)) : home.goods
+      if (kw && !goods.length) {
+        return e.reply(`你的商店里没有「${kw}」。发 p商店 看全部。`, false, { at: false })
+      }
+      const data = { ...home, goods }
+      return this.sendCard(e, marketShopCard(data), { tag: "market-shop", text: marketText(data, "shop") })
+    }
 
     let items
     try {

@@ -40,8 +40,8 @@
 
 | 指令 | 说明 |
 | --- | --- |
-| `p菜价 [作物]` | 今日菜价，按作物聚合，可按名称筛选 |
-| `p商店 [关键词]` | 格连商店在售商品，按星空码分组 |
+| `p菜价 [作物]` | 今日菜价。优先读官方市集（实时），取不到时回退社区数据 |
+| `p商店 [关键词]` | 格连商店在售商品。优先读官方市集（实时），取不到时回退社区数据 |
 | `p排行 [物种]` | 巨物体型排行 |
 | `p社区活动` | 社群组织的活动与奖励 |
 
@@ -49,12 +49,12 @@
 
 ### 发布与星空码
 
-发布类指令需要先绑定**星空码**。星空码是游戏内「星球 → 分享」里的一串 8 位字母数字，米游社接口不返回，只能手动填写。
+发布类指令需要先绑定**星空码**。星空码即官方市集的**访问码**。插件会通过官方市集接口自动获取；取不到时可以手动绑定（游戏内「星球 → 分享」里的一串 8 位字母数字）。
 
 | 指令 | 说明 |
 | --- | --- |
 | `p绑定星空码 <码>` | 绑定星空码 |
-| `p我的星空码` | 查看已绑定 |
+| `p我的星空码` | 查看星空码。官方市集可直接读取访问码，会自动绑定 |
 | `p解绑星空码` | 解除绑定 |
 | `p菜价 发布 辣椒 18` | 提交菜价，可一次多条 |
 | `p商店 发布 <商品名>` | 提交商店商品 |
@@ -246,7 +246,47 @@ POST https://hyg-sdk.mihoyo.com/common/apicdkey/api/webExchangeCdkeyRisk
 
 ---
 
-### 二、图鉴数据接口
+### 二、好星友市集接口（官方）
+
+菜价、商店与访问码都来自游戏官方接口，与游戏内实时一致。
+
+#### 鉴权：用 Cookie 换 e_hyg_token
+
+```
+POST https://api-takumi.mihoyo.com/common/badge/v1/login/account?game_biz=hyg_cn&lang=zh-cn
+body:   { game_biz: "hyg_cn", lang: "zh-cn", region: "prod_gf_cn", uid: "<uid>" }
+header: Cookie（不能夹带旧的 e_hyg_token）
+        x-rpc-app_version / x-rpc-client_type: 2 / x-rpc-app_id
+```
+
+响应头 `Set-Cookie` 里下发 `e_hyg_token`，后续市集请求只带它。
+
+#### 市集数据
+
+```
+GET https://api-takumi.mihoyo.com/event/hyg_wet_market/shop/home?game_biz=hyg_cn&lang=zh-cn
+GET https://api-takumi.mihoyo.com/event/hyg_wet_market/market/list?game_biz=hyg_cn&lang=zh-cn&type=Crop|Seed&filter_item_id=<id>
+GET https://api-takumi.mihoyo.com/event/hyg_wet_market/market/filter_options?game_biz=hyg_cn&lang=zh-cn&dict_type=crop|seed
+```
+
+`shop/home` 返回：
+
+| 字段 | 内容 |
+| --- | --- |
+| `player` | 昵称、UID、头像 |
+| `crops` | 自己的菜价（`name` / `price`） |
+| `seeds` | 种子 |
+| `goods` | 商店商品（`name` / `price` / `count`） |
+| `visit_code` | **访问码，即星空码** |
+| `crop_countdown` 等 | 刷新倒计时 |
+
+几个实测要点：
+
+- 市集请求**不能带 DS**，也不能带 `x-rpc-device_id` / `x-rpc-device_fp`，带上会判 `-100`
+- badge 请求里夹带旧 `e_hyg_token` 时，服务端会把旧 token 原样回显，新 token 发不出来
+- badge 登录太频繁会让新 token 立刻失效，插件对 token 做了 25 分钟缓存
+
+### 三、图鉴数据接口
 
 图鉴数据来自公开的社区图鉴站，接口返回 JSON 且带 `version` 字段，版本未变时同步脚本会跳过写入。
 
@@ -274,7 +314,7 @@ POST https://hyg-sdk.mihoyo.com/common/apicdkey/api/webExchangeCdkeyRisk
 
 ---
 
-### 三、星谷社区接口
+### 四、星谷社区接口
 
 站点：`https://xbgd.sanha2333.cn/api`，全部为只读 GET，不需要鉴权。
 
