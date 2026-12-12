@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot } from "../src/config/config.js"
-import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown, shopMarkdown, shopText } from "../src/render/communityCard.js"
+import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown, shopMarkdown, shopText, shopGalleryCard } from "../src/render/communityCard.js"
 import { marketPriceCard, marketShopCard, marketText } from "../src/render/marketCard.js"
 import { vegetablePrices, shopItems, rankings, activities } from "../src/site/api.js"
 import {
@@ -16,6 +16,7 @@ import {
 import { getStarCode, setStarCode, removeStarCode, isValidStarCode } from "../src/site/starcode.js"
 import { getHygToken, fetchMarketHome } from "../src/mys/marketApi.js"
 import { resolveHygAccount } from "../src/mys/context.js"
+import { catalogItems, crops } from "../src/codex/store.js"
 
 const BIND_FILE = path.join(pluginRoot, "data", "bind.json")
 
@@ -284,10 +285,26 @@ export class Community extends PlanetApp {
       : items
     if (!data.length) return e.reply(`没有找到「${kw}」相关的商品。发 p商店 看全部。`, false, { at: false })
 
-    // 按星空码分组：官方 QQBot 发 markdown，其余发合并转发
+    // 按星空码分组，并补上图鉴图标
     const groups = groupShopByCode(data)
+    fillIcons(groups)
+
+    // 官方 QQBot 出图（能看到商品图），其余发合并转发文本
     if (isQBot(e)) {
-      return e.reply(shopMarkdown(groups), false)
+      const card = shopGalleryCard(groups, { total: data.length })
+      const cfg = this.conf?.render || {}
+      if (cfg.enabled !== false) {
+        try {
+          const { shoot } = await import("../src/render/shoot.js")
+          const r = await shoot(card, { tag: "shop-gallery", timeout: cfg.timeout, scale: cfg.scale })
+          if (r.ok && globalThis.segment?.image) {
+            return await e.reply(globalThis.segment.image(r.buffer), false)
+          }
+        } catch (err) {
+          globalThis.logger?.error?.(`[星布谷地] 商店出图失败：${err?.message || err}`)
+        }
+      }
+      return e.reply(shopText(groups), false, { at: false })
     }
 
     const MAX_CODE = 8
@@ -578,4 +595,38 @@ function groupShopByCode(items) {
     g.items.push({ name: it.item_name || "?", count: Number(it.item_count) || 1 })
   }
   return [...map.values()].sort((a, b) => b.items.length - a.items.length)
+}
+/** 用本地图鉴给商品补图标，没有图的按分类给个 emoji */
+let iconIndex = null
+function fillIcons(groups) {
+  if (!iconIndex) {
+    iconIndex = new Map()
+    const put = (name, icon) => {
+      const k = String(name || "").trim()
+      if (k && icon && !iconIndex.has(k)) iconIndex.set(k, icon)
+    }
+    for (const c of catalogItems()) put(c.name, c.icon)
+    for (const c of crops()) {
+      for (const v of c.varieties || []) put(v.name, v.icon)
+      put(c.kind, c.varieties?.[0]?.icon)
+    }
+  }
+  for (const g of groups) {
+    for (const i of g.items) {
+      const name = String(i.name || "").trim()
+      i.icon = iconIndex.get(name) || ""
+      if (!i.icon) i.emoji = emojiOf(name)
+    }
+  }
+}
+
+/** 没有图时按名字猜个分类图标 */
+function emojiOf(name) {
+  if (/种子|苗/.test(name)) return "🌱"
+  if (/鱼|虾|蟹|贝/.test(name)) return "🐟"
+  if (/花|草|树|叶/.test(name)) return "🌸"
+  if (/衣|裤|裙|鞋|帽|发|眼|耳|项/.test(name)) return "👕"
+  if (/桌|椅|柜|床|架|台|灯|毯|墙|门|窗|栏|柜/.test(name)) return "🪑"
+  if (/食|菜|果|茶|汤|饭|饼|糕/.test(name)) return "🍲"
+  return "📦"
 }

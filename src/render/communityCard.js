@@ -301,6 +301,72 @@ export function shopMarkdown(groups = [], maxCode = 8, maxItem = 8) {
   return md
 }
 
+/** 商店图片卡：顶部星空码表格，下面是带图标的商品 */
+export function shopGalleryCard(groups = [], { total = 0, maxCode = 8, maxItem = 18 } = {}) {
+  const codes = groups.slice(0, maxCode)
+  const codeRows = codes
+    .map(
+      (g) => `<div class="crow">
+      <span class="code">${esc(g.code)}</span>
+      <span class="who">${esc(g.author || "匿名")}</span>
+      <span class="cnt">${g.items.length} 件</span>
+    </div>`
+    )
+    .join("")
+
+  const flat = []
+  for (const g of codes) {
+    for (const i of g.items) flat.push({ ...i, code: g.code })
+  }
+  const shown = flat.slice(0, maxItem)
+
+  const itemHtml = shown
+    .map(
+      (i) => `<div class="item">
+      <div class="ic">${i.icon ? `<img src="${esc(i.icon)}" alt="">` : esc(i.emoji || "📦")}</div>
+      <div class="nm">${esc(i.name)}${i.count > 1 ? `<span class="ct">×${i.count}</span>` : ""}</div>
+    </div>`
+    )
+    .join("")
+
+  const more = flat.length > maxItem ? `　还有 ${flat.length - maxItem} 件未显示` : ""
+  const moreCode = groups.length > maxCode ? `　还有 ${groups.length - maxCode} 个星空码` : ""
+
+  const body = `
+  <div class="main">
+    ${hero("格连商店", `${total} 件在售 · ${groups.length} 个星空码`)}
+    <div class="sec-title">星空码</div>
+    <div class="ctbl">${codeRows || `<div class="crow"><span class="who">暂无</span></div>`}</div>
+    <div class="sec-title" style="margin-top:26px">在售商品</div>
+    <div class="igrid">${itemHtml || `<div class="kcard"><div class="n">暂无商品</div></div>`}</div>
+    <div class="footnote">${esc(`${more}${moreCode}`.trim() || "数据来自星谷社区玩家提交，交易请在游戏内完成")}</div>
+  </div>`
+
+  return shell({ title: "星布谷地", small: "商店", body, width: 1180, extraCss: CSS + GALLERY_CSS })
+}
+
+const GALLERY_CSS = `
+.ctbl{background:var(--cream);border-radius:var(--r-md);padding:8px 26px;
+  box-shadow:0 3px 10px rgba(112,94,53,.05)}
+.crow{display:flex;gap:20px;align-items:center;padding:9px 0;
+  border-bottom:2px dotted rgba(185,174,134,.25)}
+.crow:last-child{border-bottom:none}
+.crow .code{flex:0 0 280px;font-size:27px;font-weight:900;color:#3f5a2c;background:#eef2da;
+  border-radius:14px;padding:7px 18px;letter-spacing:2px;text-align:center;white-space:nowrap}
+.crow .who{flex:1;font-size:23px;font-weight:800;color:#6b5d4b;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cnt{flex:none;font-size:24px;font-weight:800;color:#9a9077}
+.igrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.item{background:var(--cream);border-radius:20px;padding:10px 8px 8px;text-align:center;
+  box-shadow:0 3px 10px rgba(112,94,53,.05)}
+.item .ic{width:100%;aspect-ratio:1;border-radius:14px;background:#f1edda;display:grid;
+  place-items:center;overflow:hidden;font-size:36px}
+.item .ic img{width:100%;height:100%;object-fit:contain}
+.item .nm{font-size:19px;font-weight:800;color:#4f4438;line-height:1.3;margin-top:7px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .ct{display:inline-block;margin-left:4px;font-size:19px;color:#9a9077}
+`
+
 /** 商店纯文本，星空码独占一行 */
 export function shopText(groups = []) {
   const lines = ["【格连商店】"]
