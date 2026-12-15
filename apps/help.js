@@ -3,6 +3,7 @@ import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { helpCardHtml } from "../src/render/helpCard.js"
 import { codexStats } from "../src/codex/store.js"
+import { mpStats } from "../src/maapetit/store.js"
 import { pluginRoot } from "../src/config/config.js"
 
 const VERSION = (() => {
@@ -112,7 +113,9 @@ export class Help extends PlanetApp {
     let statsRow = ""
     try {
       const s = codexStats()
+      const mp = mpStats()
       statsRow = `图鉴：物品 ${s.catalog} · 生物 ${s.creatures} · 菜谱 ${s.recipes} · 友邻 ${s.neighbors} · 花卉 ${s.flowers}`
+      if (mp) statsRow += `\nMaaPetit 手册：作物 ${mp.crops} · 花卉 ${mp.flowers} · 料理 ${mp.recipes} · 星屿 ${mp.islets}`
     } catch {
       statsRow = "图鉴数据还没导入"
     }

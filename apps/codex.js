@@ -1,6 +1,7 @@
 import { PlanetApp, rule } from "../src/app/base.js"
 import { codexDetail, codexList, codexText } from "../src/render/codexCard.js"
 import { codeCard, codeText } from "../src/render/codeCard.js"
+import { extraFields } from "../src/maapetit/store.js"
 import {
   findAny, searchIn, listBy, creatures, recipes, neighbors, flowers, crops,
   catalogItems, islandRegions, codexStats, allCodes, codeInstructions
@@ -47,7 +48,7 @@ export class Codex extends PlanetApp {
     if (!hit) {
       return this.sendEmpty(e, `没有找到「${q}」`, "换个名字试试，或者发 p家具列表 / p生物列表 浏览全部。")
     }
-    return this.sendCard(e, codexDetail(hit.type, hit.entry), {
+    return this.sendCard(e, codexDetail(hit.type, hit.entry, extraFields(hit.type, hit.entry)), {
       tag: `codex-${hit.type}`,
       text: codexText(hit.type, hit.entry)
     })
@@ -57,7 +58,7 @@ export class Codex extends PlanetApp {
     const q = (this.match(e, rule("花卉\\s+(\\S+)$"))?.[1] || "").trim()
     const hit = flowers().find((f) => f.name === q) || flowers().find((f) => f.name.includes(q))
     if (!hit) return this.sendEmpty(e, `没有找到花卉「${q}」`, "试试 p花卉列表 看全部花种。")
-    return this.sendCard(e, codexDetail("flower", hit), { tag: "codex-flower", text: codexText("flower", hit) })
+    return this.sendCard(e, codexDetail("flower", hit, extraFields("flower", hit)), { tag: "codex-flower", text: codexText("flower", hit) })
   }
 
   async recipe(e) {
@@ -65,7 +66,7 @@ export class Codex extends PlanetApp {
     // 先按菜名，再按食材反查
     const byName = recipes().find((r) => r.name === q) || recipes().find((r) => r.name.includes(q))
     if (byName) {
-      return this.sendCard(e, codexDetail("recipe", byName), { tag: "codex-recipe", text: codexText("recipe", byName) })
+      return this.sendCard(e, codexDetail("recipe", byName, extraFields("recipe", byName)), { tag: "codex-recipe", text: codexText("recipe", byName) })
     }
     const byIng = recipes().filter((r) =>
       (r.ingredients || []).some((i) => (i.names || []).some((n) => String(n).includes(q)))
@@ -93,7 +94,7 @@ export class Codex extends PlanetApp {
     const q = (this.match(e, rule("(?:友邻|好感)\\s+(\\S+)$"))?.[1] || "").trim()
     const hit = neighbors().find((n) => n.name === q) || neighbors().find((n) => n.name.includes(q))
     if (!hit) return this.sendEmpty(e, `没有找到友邻「${q}」`, "试试 p友邻列表 看全部友邻。")
-    return this.sendCard(e, codexDetail("neighbor", hit), { tag: "codex-neighbor", text: codexText("neighbor", hit) })
+    return this.sendCard(e, codexDetail("neighbor", hit, extraFields("neighbor", hit)), { tag: "codex-neighbor", text: codexText("neighbor", hit) })
   }
 
   async neighborHint(e) {

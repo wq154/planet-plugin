@@ -3,6 +3,7 @@ import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot, getCfg } from "../src/config/config.js"
 import { reload } from "../src/codex/store.js"
+import { reloadMaapetit } from "../src/maapetit/store.js"
 import { pruneShops } from "../src/site/shops.js"
 
 const SCRIPT = path.join(pluginRoot, "scripts", "sync-data.mjs")
@@ -59,10 +60,11 @@ export class Sync extends PlanetApp {
         } catch {
           /* 超时忽略 */
         }
-      }, 120000)
+      }, 180000)
       child.on("close", (code) => {
         clearTimeout(timer)
         reload()
+        reloadMaapetit()
         if (verbose) globalThis.logger?.mark?.(`[星布谷地] 数据同步完成 code=${code}`)
         resolve({ code, out: out.trim(), err: err.trim() })
       })

@@ -233,6 +233,15 @@ try {
   summary.push(`兑换码 holyfox 失败：${err.message}`)
 }
 
+// 同步 MaaPetit 手册数据（生物 / 作物 / 花卉 / 友邻 / 星海 / 料理）
+try {
+  const { syncMaapetit } = await import("./sync-maapetit.mjs")
+  const n = await syncMaapetit()
+  summary.push(`MaaPetit ${n} 个文件更新`)
+} catch (err) {
+  summary.push(`MaaPetit 同步失败：${err.message}`)
+}
+
 if (!DRY) {
   state.updatedAt = new Date().toISOString()
   state.changed = changed

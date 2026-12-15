@@ -10,6 +10,7 @@ data/cdk-used.json
 data/bind.json
 data/starcode.json
 data/shops.json
+data/maapetit/
 data/settings.json
 data/feedback.jsonl
 resources/img/official/npc/*
