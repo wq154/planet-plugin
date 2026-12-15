@@ -400,7 +400,7 @@ ocr:
 node scripts/sync-maapetit.mjs
 ```
 
-拉取。数据来自 MaaPetit（AGPL-3.0），仅本地只读使用。
+拉取。首次安装若缺少 `data/maapetit`，插件启动后会自动在后台同步一次；数据来自 MaaPetit（AGPL-3.0），仅本地只读使用。
 
 ## 数据同步
 
