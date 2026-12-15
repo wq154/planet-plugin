@@ -1,7 +1,7 @@
 import { PlanetApp, rule } from "../src/app/base.js"
 import { codexDetail, codexList, codexText } from "../src/render/codexCard.js"
 import { codeCard, codeText } from "../src/render/codeCard.js"
-import { extraFields } from "../src/maapetit/store.js"
+import { extraFields, mpRecipeList, mpRecipeToEntry, findMpRecipe } from "../src/maapetit/store.js"
 import {
   findAny, searchIn, listBy, creatures, recipes, neighbors, flowers, crops,
   catalogItems, islandRegions, codexStats, allCodes, codeInstructions
@@ -63,12 +63,13 @@ export class Codex extends PlanetApp {
 
   async recipe(e) {
     const q = (this.match(e, rule("菜谱\\s+(.+)$"))?.[1] || "").trim()
+    const all = allRecipeEntries()
     // 先按菜名，再按食材反查
-    const byName = recipes().find((r) => r.name === q) || recipes().find((r) => r.name.includes(q))
+    const byName = all.find((r) => r.name === q) || all.find((r) => r.name.includes(q))
     if (byName) {
       return this.sendCard(e, codexDetail("recipe", byName, extraFields("recipe", byName)), { tag: "codex-recipe", text: codexText("recipe", byName) })
     }
-    const byIng = recipes().filter((r) =>
+    const byIng = all.filter((r) =>
       (r.ingredients || []).some((i) => (i.names || []).some((n) => String(n).includes(q)))
     )
     if (!byIng.length) {
@@ -82,7 +83,7 @@ export class Codex extends PlanetApp {
   }
 
   async recipeHint(e) {
-    const all = recipes()
+    const all = allRecipeEntries()
     return this.sendCard(
       e,
       codexList({ title: "菜谱列表", subtitle: `共 ${all.length} 道`, items: all, type: "recipe", pageSize: 20 }),
@@ -206,4 +207,15 @@ export class Codex extends PlanetApp {
       { at: false }
     )
   }
+}
+
+/** 现有图鉴的菜谱 + MaaPetit 补充的菜谱（去重） */
+function allRecipeEntries() {
+  const ours = recipes()
+  const names = new Set(ours.map((r) => r.name))
+  const extra = mpRecipeList()
+    .filter((r) => r?.name && !names.has(r.name))
+    .map((r) => mpRecipeToEntry(r))
+    .filter(Boolean)
+  return [...ours, ...extra]
 }

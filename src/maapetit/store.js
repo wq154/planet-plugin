@@ -234,6 +234,55 @@ export function extraFields(type, entry) {
   return { fields }
 }
 
+/** MaaPetit 的料理列表（165 道） */
+export function mpRecipeList() {
+  return load("cuisine_recipes") || []
+}
+
+const CATEGORY = {
+  simple: "简单菜",
+  signature: "招牌菜",
+  banquet: "宴客菜",
+  free: "自由烹饪",
+  secret: "秘制菜",
+  miracle: "奇迹盛宴",
+  mysterious: "神秘料理"
+}
+const APPLIANCE = { pot: "煮锅", juicer: "榨汁机", oven: "烤炉", any: "任意厨具" }
+const MP_QUALITY = { normal: "普通", purple: "紫色", gold: "金色" }
+
+/** 把 MaaPetit 的料理条目转成插件现有 recipe 结构 */
+export function mpRecipeToEntry(r) {
+  if (!r) return null
+  const detail = load("cookingDetails")?.recipes?.[r.name]
+  return {
+    name: r.name,
+    category: CATEGORY[r.category] || r.category || "",
+    cooker: APPLIANCE[r.appliance] || r.appliance || "",
+    stamina: r.stamina ?? null,
+    quality: MP_QUALITY[r.quality] || r.quality || "",
+    cuisine: "",
+    buff: r.buffLabel || "",
+    tags: r.tags || [],
+    ingredients: (r.ingredients || []).map((i) => ({
+      names: [i.label || (i.accepts || []).join("/")],
+      quality: i.quality || null,
+      note: i.isCategory ? null : null
+    })),
+    description: detail?.description?.["zh-CN"] || r.note || "",
+    image: "",
+    details: null
+  }
+}
+
+/** 按名字找 MaaPetit 料理（返回转换后的 entry） */
+export function findMpRecipe(name) {
+  const list = mpRecipeList()
+  const q = norm(name)
+  const hit = list.find((r) => norm(r.name) === q) || list.find((r) => norm(r.name).includes(q))
+  return hit ? mpRecipeToEntry(hit) : null
+}
+
 /** 统计信息，供帮助/状态展示 */
 export function mpStats() {
   if (!mpReady()) return null
