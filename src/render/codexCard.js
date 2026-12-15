@@ -116,7 +116,7 @@ export function codexDetail(type, entry, extra = {}) {
     .join("")
 
   const ingHtml = type === "recipe" && Array.isArray(entry.ingredients)
-    ? `<div class="panel deco"><div class="sec-title">所需食材（底色＝品质要求）</div><div class="ing">${entry.ingredients
+    ? `<div class="panel deco"><div class="sec-title">所需食材</div><div class="ing">${entry.ingredients
         .map((i) => {
           const q = qualityInfo(i.quality)
           const color = q?.color || "#9a9a9a"
