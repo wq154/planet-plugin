@@ -50,13 +50,12 @@ const DETAIL_CSS = `
 .hero .txt{flex:1;min-width:0;position:relative;z-index:1}
 .hero h1{margin:10px 0 0;font-size:58px;font-weight:900;line-height:1.2;color:#4f4438;
   display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.hero h1 .q{font-size:24px;font-weight:800;padding:6px 18px;border-radius:20px;color:#fff}
+.hero h1 .qdot{width:34px;height:34px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 3px rgba(255,255,255,.42),0 2px 6px rgba(79,68,56,.18);vertical-align:middle}
 .kicker{display:inline-block;background:rgba(255,250,224,.62);border-radius:22px;padding:8px 20px;
   font-size:24px;font-weight:800;color:#6b5d4b}
 .ing{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
-.ing .it{background:var(--cream-2);border-radius:22px;padding:14px 22px;font-size:26px;font-weight:800;
-  color:#7a6a4a;box-shadow:inset 0 0 0 2px rgba(185,174,134,.32);display:inline-flex;align-items:center;gap:12px}
-.ing .need{font-size:18px;line-height:1.2;padding:5px 12px;border-radius:14px;color:#fff;font-weight:900;white-space:nowrap}
+.ing .it{border-radius:22px;padding:14px 22px;font-size:26px;font-weight:800;color:#fff;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(79,68,56,.12);display:inline-flex;align-items:center;text-shadow:0 1px 1px rgba(0,0,0,.12)}
 `
 
 const LIST_CSS = `
@@ -69,7 +68,8 @@ const LIST_CSS = `
 .it .nm{font-size:30px;font-weight:900;color:#4f4438;line-height:1.3;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 .it .sub{font-size:22px;font-weight:700;color:#8b8069;line-height:1.45;margin-top:4px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
+.it .qdot{width:20px;height:20px;flex:none;border-radius:50%;display:inline-block}
 `
 
 function safeImage(url) {
@@ -97,7 +97,7 @@ export function codexDetail(type, entry, extra = {}) {
   } else if (type === "recipe") {
     push("分类", entry.category); push("厨具", entry.cooker)
     push("恢复力气", entry.stamina ?? entry.strength); push("风味", entry.cuisine)
-    push("品质", entry.quality); push("标签", (entry.tags || []).join("、")); push("增益", entry.buff)
+    push("标签", (entry.tags || []).join("、")); push("增益", entry.buff)
   } else if (type === "neighbor") {
     push("出身", entry.origin); push("生日", entry.birthday); push("职业", entry.job); push("称号", entry.intro_title)
   } else if (type === "flower") {
@@ -116,13 +116,11 @@ export function codexDetail(type, entry, extra = {}) {
     .join("")
 
   const ingHtml = type === "recipe" && Array.isArray(entry.ingredients)
-    ? `<div class="panel deco"><div class="sec-title">所需食材（品质要求）</div><div class="ing">${entry.ingredients
+    ? `<div class="panel deco"><div class="sec-title">所需食材（底色＝品质要求）</div><div class="ing">${entry.ingredients
         .map((i) => {
           const q = qualityInfo(i.quality)
-          const badge = q
-            ? `<span class="need" style="background:${q.color}">${esc(q.label)}</span>`
-            : `<span class="need" style="background:#9a9a9a">不限品质</span>`
-          return `<span class="it">${esc((i.names || []).join(" / ") || "—")}${badge}</span>`
+          const color = q?.color || "#9a9a9a"
+          return `<span class="it" style="background:${color}">${esc((i.names || []).join(" / ") || "—")}</span>`
         }).join("")}</div></div>`
     : ""
 
@@ -140,7 +138,7 @@ export function codexDetail(type, entry, extra = {}) {
         <div class="art">${icon ? `<img src="${icon}" alt="">` : `<span class="ph">${meta.icon}</span>`}</div>
         <div class="txt">
           <span class="kicker">${meta.icon} ${esc(kicker)}</span>
-          <h1>${esc(entry.name)}${entry.quality ? `<span class="q" style="background:${QUALITY_COLOR[entry.quality] || qualityInfo(entry.quality)?.color || "#9a9a9a"}">${esc(entry.quality)}</span>` : ""}</h1>
+          <h1>${esc(entry.name)}${entry.quality ? `<span class="qdot" style="background:${QUALITY_COLOR[entry.quality] || qualityInfo(entry.quality)?.color || "#9a9a9a"}"></span>` : ""}</h1>
         </div>
       </div>
     </div>
@@ -162,10 +160,13 @@ export function codexList({ title, subtitle = "", items = [], type = "catalog", 
 
   const rows = slice.map((it) => {
     const icon = safeImage(it.icon || it.image || it.avatar)
-    const sub = [it.category || it.subcategory || it.creatureType, it.quality].filter(Boolean).join(" · ")
+    const isRecipe = type === "recipe"
+    const q = isRecipe ? qualityInfo(it.quality) : null
+    const sub = [it.category || it.subcategory || it.creatureType, isRecipe ? "" : it.quality].filter(Boolean).join(" · ")
+    const dot = q ? `<span class="qdot" style="background:${q.color}"></span>` : ""
     return `<div class="it">
       <div class="ic">${icon ? `<img src="${icon}" alt="">` : meta.icon}</div>
-      <div class="bd"><div class="nm">${esc(it.name)}</div><div class="sub">${esc(sub || "—")}</div></div>
+      <div class="bd"><div class="nm">${esc(it.name)}</div><div class="sub">${dot}${esc(sub || "—")}</div></div>
     </div>`
   }).join("")
 
@@ -183,7 +184,8 @@ export function codexList({ title, subtitle = "", items = [], type = "catalog", 
 /** 纯文本详情（兜底） */
 export function codexText(type, entry) {
   const meta = TYPE_META[type] || TYPE_META.catalog
-  const lines = [`【${meta.label}】${entry.name}${entry.quality ? ` · ${entry.quality}` : ""}`]
+  const titleQ = qualityInfo(entry.quality)?.label || entry.quality
+  const lines = [`【${meta.label}】${entry.name}${titleQ ? ` · ${titleQ}` : ""}`]
   if (type === "recipe" && Array.isArray(entry.ingredients) && entry.ingredients.length) {
     lines.push("", "所需食材：")
     for (const i of entry.ingredients) {
