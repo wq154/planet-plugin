@@ -76,7 +76,7 @@ export function crossbreed() {
   return load("flowers")?.crossbreed || []
 }
 export function crops() {
-  return load("crops")?.crops || []
+  return (load("crops")?.crops || []).map((c) => ({ ...c, name: c.name || c.kind }))
 }
 export function islandRegions() {
   return load("island-maps")?.regions || []

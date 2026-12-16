@@ -11,23 +11,34 @@ const TYPE_META = {
   crop: { label: "作物图鉴", icon: "🌾" }
 }
 
-const RECIPE_QUALITY = {
-  B: { label: "蓝色品质", color: "#4f86c6" },
-  A: { label: "紫色品质", color: "#8a6fc7" },
-  S: { label: "金色品质", color: "#d9a441" },
-  C: { label: "绿色品质", color: "#5a9e5a" },
-  normal: { label: "普通品质", color: "#9a9a9a" },
-  purple: { label: "紫色品质", color: "#8a6fc7" },
-  gold: { label: "金色品质", color: "#d9a441" }
+const QUALITY_STYLES = {
+  C: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
+  common: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
+  normal: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
+  white: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
+  白色: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
+  普通: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
+  B: { label: "蓝色", color: "#4f86c6", fg: "#fff" },
+  blue: { label: "蓝色", color: "#4f86c6", fg: "#fff" },
+  蓝色: { label: "蓝色", color: "#4f86c6", fg: "#fff" },
+  A: { label: "紫色", color: "#8a6fc7", fg: "#fff" },
+  purple: { label: "紫色", color: "#8a6fc7", fg: "#fff" },
+  紫色: { label: "紫色", color: "#8a6fc7", fg: "#fff" },
+  S: { label: "金色", color: "#d9a441", fg: "#fff" },
+  gold: { label: "金色", color: "#d9a441", fg: "#fff" },
+  金色: { label: "金色", color: "#d9a441", fg: "#fff" },
+  幻彩: { label: "幻彩", color: "#c76fb0", fg: "#fff" },
+  绿色: { label: "绿色", color: "#5a9e5a", fg: "#fff" },
+  灰色: { label: "灰色", color: "#9a9a9a", fg: "#fff" }
 }
 
 function qualityInfo(q) {
-  return RECIPE_QUALITY[String(q || "").trim()] || null
+  return QUALITY_STYLES[String(q || "").trim()] || null
 }
 
 const QUALITY_COLOR = {
   幻彩: "#c76fb0", 金色: "#d9a441", 紫色: "#8a6fc7",
-  蓝色: "#4f86c6", 绿色: "#5a9e5a", 灰色: "#9a9a9a"
+  蓝色: "#4f86c6", 绿色: "#5a9e5a", 灰色: "#9a9a9a", 白色: "#d8d2c0"
 }
 
 const DETAIL_CSS = `
@@ -51,6 +62,7 @@ const DETAIL_CSS = `
 .hero h1{margin:10px 0 0;font-size:58px;font-weight:900;line-height:1.2;color:#4f4438;
   display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .hero h1 .qdot{width:34px;height:34px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 3px rgba(255,255,255,.42),0 2px 6px rgba(79,68,56,.18);vertical-align:middle}
+.hero h1 .q{font-size:24px;font-weight:800;padding:6px 18px;border-radius:20px}
 .kicker{display:inline-block;background:rgba(255,250,224,.62);border-radius:22px;padding:8px 20px;
   font-size:24px;font-weight:800;color:#6b5d4b}
 .ing{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
@@ -86,8 +98,13 @@ export function codexDetail(type, entry, extra = {}) {
     .filter(Boolean).join(" · ")
 
   const fields = []
+  const seenFields = new Set()
   const push = (k, v) => {
-    if (v !== undefined && v !== null && String(v).trim() !== "" && String(v) !== "null") fields.push([k, String(v)])
+    if (v === undefined || v === null || String(v).trim() === "" || String(v) === "null") return
+    const key = String(k)
+    if (seenFields.has(key)) return
+    seenFields.add(key)
+    fields.push([key, String(v)])
   }
 
   if (type === "creature") {
@@ -123,6 +140,14 @@ export function codexDetail(type, entry, extra = {}) {
           return `<span class="it" style="background:${color}">${esc((i.names || []).join(" / ") || "—")}</span>`
         }).join("")}</div></div>`
     : ""
+  const cropHtml = type === "crop" && Array.isArray(entry.varieties)
+    ? `<div class="panel deco"><div class="sec-title">作物品种</div><div class="ing">${entry.varieties
+        .map((v) => {
+          const q = qualityInfo(v.quality)
+          const style = q ? `background:${q.color};color:${q.fg}` : "background:#9a9a9a;color:#fff"
+          return `<span class="it" style="${style}">${esc(v.name || v.variant || "—")}</span>`
+        }).join("")}</div></div>`
+    : ""
 
   const descHtml = entry.description
     ? `<div class="panel deco"><div class="sec-title">图鉴描述</div><div class="prose">${paragraphs(entry.description)}</div></div>`
@@ -131,6 +156,9 @@ export function codexDetail(type, entry, extra = {}) {
     ? `<div class="panel deco"><div class="sec-title">友邻故事</div><div class="prose">${paragraphs(entry.intro_text)}</div></div>`
     : ""
 
+  const heroRawQ = type === "recipe" ? entry.quality : (entry.quality || (type === "flower" ? entry.grade : null))
+  const heroQ = qualityInfo(heroRawQ)
+
   const body = `
   <div class="main">
     <div class="hero deco">
@@ -138,12 +166,13 @@ export function codexDetail(type, entry, extra = {}) {
         <div class="art">${icon ? `<img src="${icon}" alt="">` : `<span class="ph">${meta.icon}</span>`}</div>
         <div class="txt">
           <span class="kicker">${meta.icon} ${esc(kicker)}</span>
-          <h1>${esc(entry.name)}${entry.quality ? `<span class="qdot" style="background:${QUALITY_COLOR[entry.quality] || qualityInfo(entry.quality)?.color || "#9a9a9a"}"></span>` : ""}</h1>
+          <h1>${esc(entry.name)}${heroQ ? (type === "recipe" ? `<span class="qdot" style="background:${heroQ.color}"></span>` : `<span class="q" style="background:${heroQ.color};color:${heroQ.fg}">${esc(heroQ.label)}</span>`) : ""}</h1>
         </div>
       </div>
     </div>
     ${kvHtml ? `<div class="kvs">${kvHtml}</div>` : ""}
     ${ingHtml}
+    ${cropHtml}
     ${descHtml}
     ${introHtml}
   </div>`
@@ -160,9 +189,10 @@ export function codexList({ title, subtitle = "", items = [], type = "catalog", 
 
   const rows = slice.map((it) => {
     const icon = safeImage(it.icon || it.image || it.avatar)
-    const isRecipe = type === "recipe"
-    const q = isRecipe ? qualityInfo(it.quality) : null
-    const sub = [it.category || it.subcategory || it.creatureType, isRecipe ? "" : it.quality].filter(Boolean).join(" · ")
+    const colorType = type === "recipe" || type === "flower"
+    const qRaw = type === "flower" ? (it.quality || it.grade) : it.quality
+    const q = qualityInfo(qRaw)
+    const sub = [it.category || it.subcategory || it.creatureType, colorType ? "" : it.quality].filter(Boolean).join(" · ")
     const dot = q ? `<span class="qdot" style="background:${q.color}"></span>` : ""
     return `<div class="it">
       <div class="ic">${icon ? `<img src="${icon}" alt="">` : meta.icon}</div>
@@ -184,13 +214,15 @@ export function codexList({ title, subtitle = "", items = [], type = "catalog", 
 /** 纯文本详情（兜底） */
 export function codexText(type, entry) {
   const meta = TYPE_META[type] || TYPE_META.catalog
-  const titleQ = qualityInfo(entry.quality)?.label || entry.quality
+  const rawQ = type === "flower" ? (entry.quality || entry.grade) : entry.quality
+  const qInfo = qualityInfo(rawQ)
+  const titleQ = qInfo ? (type === "recipe" ? `${qInfo.label}品质` : qInfo.label) : rawQ
   const lines = [`【${meta.label}】${entry.name}${titleQ ? ` · ${titleQ}` : ""}`]
   if (type === "recipe" && Array.isArray(entry.ingredients) && entry.ingredients.length) {
     lines.push("", "所需食材：")
     for (const i of entry.ingredients) {
       const q = qualityInfo(i.quality)
-      lines.push(`· ${(i.names || []).join(" / ") || "—"}${q ? `（${q.label}）` : "（不限品质）"}`)
+      lines.push(`· ${(i.names || []).join(" / ") || "—"}${q ? `（${q.label}品质）` : "（不限品质）"}`)
     }
   }
   if (entry.description) lines.push("", entry.description)

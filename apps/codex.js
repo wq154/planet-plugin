@@ -33,6 +33,7 @@ export class Codex extends PlanetApp {
         { reg: rule("(?:友邻|好感)$"), fnc: "neighborHint" },
         { reg: rule("菜谱$"), fnc: "recipeHint" },
         { reg: rule("(?:兑换码|code|cdk)(?:\\s+(\\S+))?$"), fnc: "codes" },
+        { reg: rule("作物\\s+(\\S+)$"), fnc: "crop" },
         { reg: rule("(?:图鉴|物品|生物|服装|作物)\\s+(.+)$"), fnc: "detail" }
       ]
     })
@@ -51,6 +52,16 @@ export class Codex extends PlanetApp {
     return this.sendCard(e, codexDetail(hit.type, hit.entry, extraFields(hit.type, hit.entry)), {
       tag: `codex-${hit.type}`,
       text: codexText(hit.type, hit.entry)
+    })
+  }
+
+  async crop(e) {
+    const q = (this.match(e, rule("作物\\s+(\\S+)$"))?.[1] || "").trim()
+    const hit = crops().find((c) => c.name === q) || crops().find((c) => c.name.includes(q))
+    if (!hit) return this.sendEmpty(e, `没有找到作物「${q}」`, "试试 p作物列表 看全部作物。")
+    return this.sendCard(e, codexDetail("crop", hit, extraFields("crop", hit)), {
+      tag: "codex-crop",
+      text: codexText("crop", hit)
     })
   }
 
@@ -187,6 +198,11 @@ export class Codex extends PlanetApp {
       hit.island.produce ? `产出：${hit.island.produce}` : "",
       hit.island.creatures ? `生物：${hit.island.creatures}` : ""
     ].filter(Boolean)
+    const extra = extraFields("island", { name: hit.island.name }).fields || {}
+    for (const [k, v] of Object.entries(extra)) {
+      if (["区域", "生物", "特产"].includes(k)) continue
+      lines.push(`${k}：${v}`)
+    }
     return e.reply(lines.join("\n"), false, { at: false })
   }
 

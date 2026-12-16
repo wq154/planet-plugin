@@ -4,7 +4,7 @@
 
 支持 **TRSS-Yunzai** 与 **Yunzai-Bot**。纯 JavaScript，无 npm 依赖。
 
-![version](https://img.shields.io/badge/version-2.2.4-6b9f62)
+![version](https://img.shields.io/badge/version-2.3.0-6b9f62)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![node](https://img.shields.io/badge/node-%3E%3D18-2f7d57)
 
@@ -14,7 +14,8 @@
 
 - **图鉴查询**：物品、生物、花卉、菜谱、作物、友邻、服装、发型
 - **卡片输出**：查询结果渲染为图片，渲染失败时回退纯文本
-- **菜谱品质**：每个材料槽用底色标出所需品质（蓝 / 紫 / 金）
+- **品质着色**：物品、生物、花卉、菜谱、作物品种统一按品质着色
+- **MaaPetit 数据补充**：售价、星级、尺寸、出没时段、种子商店、果实阶段、友邻能力/挚友服/偶遇星屿、料理解锁/赠礼反应、星屿等级与同行星友
 - **列表浏览**：所有图鉴都支持整表与分页
 - **星屿查询**：星屿列表、单岛产出、特产反查
 - **市集与社区**：今日菜价、菜价榜、格连商店、寄售、求购、巨物体型排行、社区活动
