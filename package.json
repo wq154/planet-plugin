@@ -18,6 +18,7 @@
   ],
   "license": "MIT",
   "scripts": {
+    "test": "node --test",
     "sync": "node scripts/sync-data.mjs",
     "sync:force": "node scripts/sync-data.mjs --force",
     "sync:dry": "node scripts/sync-data.mjs --dry"
