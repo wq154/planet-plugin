@@ -66,7 +66,7 @@ export function creatures() {
   return load("creatures")?.items || []
 }
 export function recipes() {
-  return load("recipes")?.items || []
+  return (load("recipes")?.items || []).filter((r) => r && typeof r.name === "string" && r.name.trim())
 }
 /** 图鉴菜谱 + MaaPetit 补充菜谱（按归一化名去重） */
 export function allRecipes() {
@@ -91,6 +91,18 @@ export function flowers() {
 }
 export function crossbreed() {
   return load("flowers")?.crossbreed || []
+}
+/** 查某朵花的杂交路线：{ from: 由此配方产出, into: 作为亲本参与 } */
+export function flowerCrossbreeds(name) {
+  const q = norm(name)
+  if (!q) return { from: [], into: [] }
+  const from = []
+  const into = []
+  for (const c of crossbreed()) {
+    if (norm(c.result) === q) from.push(c)
+    if (norm(c.parent1) === q || norm(c.parent2) === q) into.push(c)
+  }
+  return { from, into }
 }
 export function crops() {
   return (load("crops")?.crops || []).map((c) => ({

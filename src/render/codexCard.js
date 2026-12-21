@@ -67,7 +67,15 @@ const DETAIL_CSS = `
   font-size:24px;font-weight:800;color:#6b5d4b}
 .ing{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .ing .it{border-radius:22px;padding:14px 22px;font-size:26px;font-weight:800;color:#fff;
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(79,68,56,.12);display:inline-flex;align-items:center;text-shadow:0 1px 1px rgba(0,0,0,.12)}
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(79,68,56,.12);display:inline-flex;align-items:center}
+.cb-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.cb-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--cream);border-radius:var(--r-md);
+  padding:14px 20px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
+.cb-p{font-size:26px;font-weight:800;color:#4f4438;background:#f3ecd8;border-radius:18px;padding:8px 18px}
+.cb-op{font-size:26px;font-weight:900;color:#8b8069}
+.cb-res{font-size:26px;font-weight:800;border-radius:18px;padding:8px 18px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(79,68,56,.12)}
+.cb-more{margin-top:10px;font-size:22px;font-weight:700;color:#6b5d4b;padding-left:6px}
 `
 
 const LIST_CSS = `
@@ -90,13 +98,11 @@ function safeImage(url) {
   return /^(https?:\/\/|\/|file:\/\/)/i.test(s) ? esc(s) : ""
 }
 
-/** 详情卡 */
-export function codexDetail(type, entry, extra = {}) {
-  const meta = TYPE_META[type] || TYPE_META.catalog
-  const icon = safeImage(entry.icon || entry.image || entry.avatar)
-  const kicker = [meta.label, entry.category || entry.subcategory || entry.creatureType || entry.job]
-    .filter(Boolean).join(" · ")
+function cropPrimaryVariety(entry) {
+  return entry?.varieties?.find((v) => v.variant === "普通") || entry?.varieties?.[0] || null
+}
 
+function collectDetailFields(type, entry, extra = {}) {
   const fields = []
   const seenFields = new Set()
   const push = (k, v) => {
@@ -118,15 +124,52 @@ export function codexDetail(type, entry, extra = {}) {
   } else if (type === "neighbor") {
     push("出身", entry.origin); push("生日", entry.birthday); push("职业", entry.job); push("称号", entry.intro_title)
   } else if (type === "flower") {
-    push("分类", entry.category); push("颜色", entry.color); push("季节", entry.season); push("获取", entry.acquire)
+    push("花系", entry.family || entry.category)
+    push("颜色", Array.isArray(entry.colors) ? entry.colors.join("、") : entry.color)
+    push("区域", entry.area); push("季节", entry.season); push("获取", entry.acquire)
   } else if (type === "crop") {
-    push("分类", entry.kind); push("季节", entry.season); push("生长", entry.growTime)
-    push("产量", entry.yield); push("获取", entry.acquire)
+    const normalVar = cropPrimaryVariety(entry)
+    const vc = entry.variantCount || entry.varieties?.length
+    push("品种数", vc ? `${vc} 种` : "")
+    if (entry.kind && entry.kind !== entry.name) push("分类", entry.kind)
+    push("季节", entry.season)
+    push("生长", entry.growTime || normalVar?.giteeDetail?.time)
+    push("产量", entry.yield)
+    push("获取", entry.acquire || (Array.isArray(normalVar?.giteeDetail?.seeds_way) ? normalVar.giteeDetail.seeds_way.join("、") : ""))
   } else {
     push("分类", entry.category); push("子类", entry.subcategory); push("品质", entry.quality)
   }
   for (const [k, v] of Object.entries(extra.fields || {})) push(k, v)
   for (const f of entry.details?.facts || []) push(f.label, f.value)
+  return fields
+}
+
+function renderCrossbreedRows(list) {
+  return list
+    .map((c) => {
+      const q = qualityInfo(c.grade)
+      const bg = q?.color || "#9a9a9a"
+      const fg = q?.fg || "#fff"
+      return `<div class="cb-row">
+        <span class="cb-p">${esc(c.parent1 || "—")}</span>
+        <span class="cb-op">+</span>
+        <span class="cb-p">${esc(c.parent2 || "—")}</span>
+        <span class="cb-op">→</span>
+        <span class="cb-res" style="background:${bg};color:${fg}">${esc(c.result || "—")}</span>
+      </div>`
+    })
+    .join("")
+}
+
+/** 详情卡 */
+export function codexDetail(type, entry, extra = {}) {
+  const meta = TYPE_META[type] || TYPE_META.catalog
+  const normalVar = type === "crop" ? cropPrimaryVariety(entry) : null
+  const icon = safeImage(entry.icon || entry.image || entry.avatar || normalVar?.icon)
+  const kicker = [meta.label, entry.category || entry.subcategory || entry.creatureType || entry.job || entry.family]
+    .filter(Boolean).join(" · ")
+
+  const fields = collectDetailFields(type, entry, extra)
 
   const kvHtml = fields
     .map(([k, v]) => `<div class="kv"><span class="k">${esc(k)}</span><span class="v">${esc(v).replace(/\n/g, "<br>")}</span></div>`)
@@ -136,8 +179,10 @@ export function codexDetail(type, entry, extra = {}) {
     ? `<div class="panel deco"><div class="sec-title">所需食材</div><div class="ing">${entry.ingredients
         .map((i) => {
           const q = qualityInfo(i.quality)
-          const color = q?.color || "#9a9a9a"
-          return `<span class="it" style="background:${color}">${esc((i.names || []).join(" / ") || "—")}</span>`
+          const bg = q?.color || "#9a9a9a"
+          const fg = q?.fg || "#fff"
+          const shadow = fg === "#fff" ? "text-shadow:0 1px 1px rgba(0,0,0,.12)" : "text-shadow:none"
+          return `<span class="it" style="background:${bg};color:${fg};${shadow}">${esc((i.names || []).join(" / ") || "—")}</span>`
         }).join("")}</div></div>`
     : ""
   const cropHtml = type === "crop" && Array.isArray(entry.varieties)
@@ -149,8 +194,18 @@ export function codexDetail(type, entry, extra = {}) {
         }).join("")}</div></div>`
     : ""
 
-  const descHtml = entry.description
-    ? `<div class="panel deco"><div class="sec-title">图鉴描述</div><div class="prose">${paragraphs(entry.description)}</div></div>`
+  const cbFrom = type === "flower" ? (extra.crossbreeds?.from || []) : []
+  const cbInto = type === "flower" ? (extra.crossbreeds?.into || []) : []
+  const cbFromHtml = cbFrom.length
+    ? `<div class="panel deco"><div class="sec-title">杂交培育</div><div class="cb-list">${renderCrossbreedRows(cbFrom)}</div></div>`
+    : ""
+  const cbIntoHtml = cbInto.length
+    ? `<div class="panel deco"><div class="sec-title">可杂交出</div><div class="cb-list">${renderCrossbreedRows(cbInto.slice(0, 8))}</div>${cbInto.length > 8 ? `<div class="cb-more">等共 ${cbInto.length} 条路线</div>` : ""}</div>`
+    : ""
+
+  const desc = entry.description || normalVar?.description || ""
+  const descHtml = desc
+    ? `<div class="panel deco"><div class="sec-title">图鉴描述</div><div class="prose">${paragraphs(desc)}</div></div>`
     : ""
   const introHtml = entry.intro_text
     ? `<div class="panel deco"><div class="sec-title">友邻故事</div><div class="prose">${paragraphs(entry.intro_text)}</div></div>`
@@ -173,6 +228,8 @@ export function codexDetail(type, entry, extra = {}) {
     ${kvHtml ? `<div class="kvs">${kvHtml}</div>` : ""}
     ${ingHtml}
     ${cropHtml}
+    ${cbFromHtml}
+    ${cbIntoHtml}
     ${descHtml}
     ${introHtml}
   </div>`
@@ -181,43 +238,69 @@ export function codexDetail(type, entry, extra = {}) {
 }
 
 /** 列表卡 */
-export function codexList({ title, subtitle = "", items = [], type = "catalog", page = 1, pageSize = 24 }) {
+export function codexList({ title, subtitle = "", items = [], type = "catalog", page = 1, pageSize = 24, pageCmd = undefined }) {
   const meta = TYPE_META[type] || TYPE_META.catalog
-  const start = (page - 1) * pageSize
-  const slice = items.slice(start, start + pageSize)
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize))
+  const curPage = Math.min(Math.max(1, Math.floor(Number(page) || 1)), totalPages)
+  const start = (curPage - 1) * pageSize
+  const slice = items.slice(start, start + pageSize)
 
   const rows = slice.map((it) => {
-    const icon = safeImage(it.icon || it.image || it.avatar)
-    const colorType = type === "recipe" || type === "flower"
+    const fallbackIcon = type === "crop" ? cropPrimaryVariety(it)?.icon : ""
+    const icon = safeImage(it.icon || it.image || it.avatar || fallbackIcon)
     const qRaw = type === "flower" ? (it.quality || it.grade) : it.quality
     const q = qualityInfo(qRaw)
-    const sub = [it.category || it.subcategory || it.creatureType, colorType ? "" : it.quality].filter(Boolean).join(" · ")
+    let sub = ""
+    if (type === "crop") {
+      const vc = it.variantCount || it.varieties?.length
+      sub = vc ? `${vc} 个品种` : ""
+    } else if (type === "flower") {
+      sub = [it.family, Array.isArray(it.colors) ? it.colors.join("、") : it.color].filter(Boolean).join(" · ")
+    } else if (type === "neighbor") {
+      sub = [it.job, it.origin].filter(Boolean).join(" · ")
+    } else if (type === "recipe") {
+      sub = [it.category].filter(Boolean).join(" · ")
+    } else {
+      sub = [it.category || it.subcategory || it.creatureType, it.quality].filter(Boolean).join(" · ")
+    }
     const dot = q ? `<span class="qdot" style="background:${q.color}"></span>` : ""
+    const subHtml = dot || sub ? `<div class="sub">${dot}${esc(sub)}</div>` : ""
     return `<div class="it">
       <div class="ic">${icon ? `<img src="${icon}" alt="">` : meta.icon}</div>
-      <div class="bd"><div class="nm">${esc(it.name)}</div><div class="sub">${dot}${esc(sub || "—")}</div></div>
+      <div class="bd"><div class="nm">${esc(it.name)}</div>${subHtml}</div>
     </div>`
   }).join("")
+
+  const cmd = pageCmd === undefined ? `p${title}` : pageCmd
+  let pageTip = ""
+  if (totalPages > 1 && cmd) {
+    pageTip = curPage < totalPages
+      ? ` · 发「${cmd} ${curPage + 1}」翻页`
+      : ` · 已是最后一页 · 发「${cmd} 1」回首页`
+  }
 
   const body = `
   <div class="main">
     <h1 class="page-title">${esc(title)}</h1>
-    <p class="page-sub">${esc(subtitle || `共 ${items.length} 条`)}${totalPages > 1 ? ` · 第 ${page}/${totalPages} 页` : ""}</p>
+    <p class="page-sub">${esc(subtitle || `共 ${items.length} 条`)}${totalPages > 1 ? ` · 第 ${curPage}/${totalPages} 页` : ""}</p>
     <div class="grid2">${rows || `<div class="kcard"><div class="n">没有数据</div></div>`}</div>
-    <div class="footnote">共 ${items.length} 条${totalPages > 1 ? ` · 发「p${title} ${page + 1 > totalPages ? totalPages : page + 1}」翻页` : ""}</div>
+    <div class="footnote">共 ${items.length} 条${pageTip}</div>
   </div>`
 
   return shell({ title: "星布谷地", small: meta.label, body, width: 1180, extraCss: LIST_CSS })
 }
 
 /** 纯文本详情（兜底） */
-export function codexText(type, entry) {
+export function codexText(type, entry, extra = {}) {
   const meta = TYPE_META[type] || TYPE_META.catalog
   const rawQ = type === "flower" ? (entry.quality || entry.grade) : entry.quality
   const qInfo = qualityInfo(rawQ)
   const titleQ = qInfo ? (type === "recipe" ? `${qInfo.label}品质` : qInfo.label) : rawQ
   const lines = [`【${meta.label}】${entry.name}${titleQ ? ` · ${titleQ}` : ""}`]
+
+  for (const [k, v] of collectDetailFields(type, entry, extra)) {
+    lines.push(`${k}：${v.replace(/\n/g, " / ")}`)
+  }
   if (type === "recipe" && Array.isArray(entry.ingredients) && entry.ingredients.length) {
     lines.push("", "所需食材：")
     for (const i of entry.ingredients) {
@@ -225,12 +308,24 @@ export function codexText(type, entry) {
       lines.push(`· ${(i.names || []).join(" / ") || "—"}${q ? `（${q.label}品质）` : "（不限品质）"}`)
     }
   }
-  if (entry.description) lines.push("", entry.description)
-  for (const f of entry.details?.facts || []) lines.push(`${f.label}：${f.value}`)
-  if (type === "creature") {
-    for (const k of ["subcategory", "region", "habitat", "season", "time", "weather"]) {
-      if (entry[k]) lines.push(`${k}：${entry[k]}`)
+  if (type === "crop" && Array.isArray(entry.varieties) && entry.varieties.length) {
+    lines.push("", `作物品种：${entry.varieties.map((v) => v.name || v.variant || "—").join("、")}`)
+  }
+  if (type === "flower") {
+    const cbFrom = extra.crossbreeds?.from || []
+    const cbInto = extra.crossbreeds?.into || []
+    if (cbFrom.length) {
+      lines.push("", "杂交培育：")
+      for (const c of cbFrom) lines.push(`· ${c.parent1} + ${c.parent2} → ${c.result}`)
+    }
+    if (cbInto.length) {
+      lines.push("", "可杂交出：")
+      for (const c of cbInto.slice(0, 8)) lines.push(`· ${c.parent1} + ${c.parent2} → ${c.result}`)
+      if (cbInto.length > 8) lines.push(`（等共 ${cbInto.length} 条路线）`)
     }
   }
+  const desc = entry.description || (type === "crop" ? cropPrimaryVariety(entry)?.description : "") || ""
+  if (desc) lines.push("", desc)
+  if (entry.intro_text) lines.push("", entry.intro_text)
   return lines.join("\n")
 }

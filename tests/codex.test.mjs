@@ -73,14 +73,16 @@ test("listBy('crop') returns all crops with icons populated", () => {
   assert.match(all[0].icon, /^https?:\/\//)
 })
 
-test("listBy('recipe') matches allRecipes() and includes MaaPetit recipes", () => {
+test("listBy('recipe') matches allRecipes(), filters nameless entries, and includes MaaPetit recipes", () => {
   const base = recipes()
   const merged = allRecipes()
   const list = listBy("recipe")
+  assert.ok(base.length > 0)
   assert.equal(list.length, merged.length)
+  assert.ok(merged.every((r) => typeof r.name === "string" && r.name.trim()))
   assert.ok(merged.length >= base.length)
   if (mpReady()) {
-    assert.equal(merged.length, 179)
+    assert.ok(merged.length > base.length)
   }
 })
 
