@@ -1,12 +1,13 @@
 // 安装/更新到 Yunzai：把插件目录同步到 <Yunzai>/plugins/planet-plugin
 // 用法：
-//   node scripts/install.mjs --target "C:\...\Yunzai\plugins\planet-plugin"
+//   node scripts/install.mjs --target "/path/to/Yunzai/plugins/planet-plugin"
 //   node scripts/install.mjs --target "..." --dry
 // 行为：目标存在时先整体改名备份为 <target>.bak-<时间戳>，再复制（不覆盖旧备份）。
 import fs from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
-const ROOT = path.resolve(import.meta.dirname, "..")
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const args = process.argv.slice(2)
 const getArg = (name) => {
   const i = args.indexOf(`--${name}`)
@@ -18,7 +19,7 @@ const TARGET = getArg("target")
 const DRY = args.includes("--dry")
 
 if (!TARGET) {
-  console.error("用法：node scripts/install.mjs --target \"C:\\...\\Yunzai\\plugins\\planet-plugin\" [--dry]")
+  console.error("用法：node scripts/install.mjs --target \"/path/to/Yunzai/plugins/planet-plugin\" [--dry]")
   process.exit(1)
 }
 

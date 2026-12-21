@@ -6,8 +6,9 @@
 // 说明：这些接口都带 version 字段，版本没变就跳过，避免无意义写盘。
 import fs from "node:fs/promises"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
-const ROOT = path.resolve(import.meta.dirname, "..")
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const CODEX = path.join(ROOT, "data", "codex")
 const STATE = path.join(CODEX, "sync-state.json")
 const UA = "planet-plugin/0.9 (data sync; low rate)"

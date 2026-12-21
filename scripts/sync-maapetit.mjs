@@ -7,9 +7,9 @@
 import crypto from "node:crypto"
 import fs from "node:fs/promises"
 import path from "node:path"
-import { pathToFileURL } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 
-const ROOT = path.resolve(import.meta.dirname, "..")
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const OUT = path.join(ROOT, "data", "maapetit")
 const STATE = path.join(OUT, "sync-state.json")
 const REPO = "architect9331/MaaPetit"

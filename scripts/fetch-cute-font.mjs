@@ -2,9 +2,9 @@
 // 产物：resources/fonts/cute/*.woff2 + resources/fonts/cute.css
 import fs from "node:fs/promises"
 import path from "node:path"
-import { pathToFileURL } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 
-const ROOT = path.resolve(import.meta.dirname, "..")
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const DIR = path.join(ROOT, "resources", "fonts", "cute")
 const CSS_FILE = path.join(ROOT, "resources", "fonts", "cute.css")
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
