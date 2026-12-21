@@ -185,6 +185,8 @@ const JOBS = [
 const state = await readState()
 const summary = []
 let changed = 0
+let okCount = 0
+let failCount = 0
 
 for (const job of JOBS) {
   try {
@@ -193,6 +195,7 @@ for (const job of JOBS) {
     const prev = state.versions?.[job.key]
     const same = prev != null && prev === mapped.version && !FORCE
     if (same) {
+      okCount++
       log(`= ${job.label} 版本未变（v${mapped.version}），跳过`)
       summary.push(`${job.label} 未变`)
       continue
@@ -200,10 +203,12 @@ for (const job of JOBS) {
     await writeJSON(path.join(CODEX, job.file), mapped)
     state.versions = { ...(state.versions || {}), [job.key]: mapped.version }
     changed++
+    okCount++
     const count = mapped.count ?? mapped.flowerCount ?? (mapped.maps || []).length
     log(`✓ ${job.label} 已更新 v${prev ?? "?"} → v${mapped.version}（${count} 条）`)
     summary.push(`${job.label} 更新到 v${mapped.version}`)
   } catch (err) {
+    failCount++
     log(`✗ ${job.label} 同步失败：${err.message}`)
     summary.push(`${job.label} 失败：${err.message}`)
   }
@@ -220,17 +225,24 @@ try {
     expires: String(c.expiry || "").slice(0, 10),
     note: c.note || ""
   }))
-  await writeJSON(path.join(CODEX, "codes.json"), { count: list.length, items: list, instructions: codes.instructions || [] })
+  const instructions = Array.isArray(codes.instructions)
+    ? codes.instructions.filter(Boolean).join("\n")
+    : String(codes.instructions || "")
+  await writeJSON(path.join(CODEX, "codes.json"), { count: list.length, items: list, instructions })
+  okCount++
   summary.push(`兑换码 xinggu ${list.length} 条`)
 } catch (err) {
+  failCount++
   summary.push(`兑换码 xinggu 失败：${err.message}`)
 }
 
 try {
   const list = await fetchHolyfoxCodes()
   await writeJSON(path.join(CODEX, "codes-holyfox.json"), { count: list.length, items: list })
+  okCount++
   summary.push(`兑换码 holyfox ${list.length} 条`)
 } catch (err) {
+  failCount++
   summary.push(`兑换码 holyfox 失败：${err.message}`)
 }
 
@@ -238,12 +250,14 @@ try {
 try {
   const { syncMaapetit } = await import("./sync-maapetit.mjs")
   const n = await syncMaapetit()
+  okCount++
   summary.push(`MaaPetit ${n} 个文件更新`)
 } catch (err) {
+  failCount++
   summary.push(`MaaPetit 同步失败：${err.message}`)
 }
 
-if (!DRY) {
+if (!DRY && okCount > 0) {
   state.updatedAt = new Date().toISOString()
   state.changed = changed
   await fs.writeFile(STATE, JSON.stringify(state, null, 1), "utf8")
@@ -251,3 +265,6 @@ if (!DRY) {
 
 log(`完成：${changed} 项有更新`)
 console.log(summary.join(" | "))
+if (okCount === 0 && failCount > 0) {
+  process.exitCode = 1
+}

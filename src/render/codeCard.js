@@ -28,7 +28,16 @@ const CSS = `
 `
 
 export function codeCard({ codes = [], instructions = "" } = {}) {
-  const liveCount = codes.filter((c) => c.source === "实时接口").length
+  const bySource = new Map()
+  for (const c of codes) {
+    const src = c.source || "其他"
+    bySource.set(src, (bySource.get(src) || 0) + 1)
+  }
+  const breakdown = [...bySource.entries()].map(([k, v]) => `${k} ${v}`).join(" · ")
+  const sub = breakdown ? `共 ${codes.length} 个（${breakdown}）` : `共 ${codes.length} 个`
+  const instText = Array.isArray(instructions)
+    ? instructions.filter(Boolean).join("\n").trim()
+    : String(instructions || "").trim()
   const rows = codes
     .map(
       (c) => `<div class="code-row">
@@ -44,11 +53,11 @@ export function codeCard({ codes = [], instructions = "" } = {}) {
     <div class="hero">
       <div class="inner">
         <div class="t">兑换码</div>
-        <div class="s">共 ${codes.length} 个（实时 ${liveCount} · 本地快照 ${codes.length - liveCount}）</div>
+        <div class="s">${esc(sub)}</div>
       </div>
     </div>
     ${rows || `<div class="kcard"><div class="n">暂时没有可用的兑换码</div></div>`}
-    ${instructions ? `<div class="tip">${esc(instructions).replace(/\n/g, "<br>")}</div>` : ""}
+    ${instText ? `<div class="tip">${esc(instText).replace(/\n/g, "<br>")}</div>` : ""}
     <div class="note">兑换码随时可能失效，请以游戏内实际兑换结果为准</div>
   </div>`
 
