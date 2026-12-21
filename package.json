@@ -18,7 +18,7 @@
   ],
   "license": "MIT",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test tests/codex.test.mjs tests/codeCard.test.mjs tests/compat.test.mjs",
     "sync": "node scripts/sync-data.mjs",
     "sync:force": "node scripts/sync-data.mjs --force",
     "sync:dry": "node scripts/sync-data.mjs --dry"
