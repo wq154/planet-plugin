@@ -4,8 +4,16 @@ import { codeCard, codeText } from "../src/render/codeCard.js"
 import { extraFields } from "../src/maapetit/store.js"
 import {
   findAny, findByType, findIsland, findIslandsBySpecialty,
-  listBy, allRecipes, neighbors, islandRegions, allCodes, codeInstructions
+  flowerCrossbreeds, listBy, allRecipes, neighbors, islandRegions, allCodes, codeInstructions
 } from "../src/codex/store.js"
+
+function extraFor(type, entry) {
+  const extra = extraFields(type, entry)
+  if (type === "flower" && entry?.name) {
+    return { ...extra, crossbreeds: flowerCrossbreeds(entry.name) }
+  }
+  return extra
+}
 
 /**
  * 图鉴类指令
@@ -56,9 +64,10 @@ export class Codex extends PlanetApp {
     if (!hit) {
       return this.sendEmpty(e, `没有找到「${q}」`, "换个名字试试，或者发 p家具列表 / p生物列表 浏览全部。")
     }
-    return this.sendCard(e, codexDetail(hit.type, hit.entry, extraFields(hit.type, hit.entry)), {
+    const extra = extraFor(hit.type, hit.entry)
+    return this.sendCard(e, codexDetail(hit.type, hit.entry, extra), {
       tag: `codex-${hit.type}`,
-      text: codexText(hit.type, hit.entry)
+      text: codexText(hit.type, hit.entry, extra)
     })
   }
 
@@ -68,9 +77,10 @@ export class Codex extends PlanetApp {
     const q = (this.match(e, rule("物品\\s+(.+)$"))?.[1] || "").trim()
     const hit = findByType("catalog", q)
     if (!hit) return this.sendEmpty(e, `没有找到物品「${q}」`, "试试 p物品列表 / p家具列表 浏览全部。")
-    return this.sendCard(e, codexDetail("catalog", hit.entry, extraFields("catalog", hit.entry)), {
+    const extra = extraFor("catalog", hit.entry)
+    return this.sendCard(e, codexDetail("catalog", hit.entry, extra), {
       tag: "codex-catalog",
-      text: codexText("catalog", hit.entry)
+      text: codexText("catalog", hit.entry, extra)
     })
   }
 
@@ -80,9 +90,10 @@ export class Codex extends PlanetApp {
     const q = (this.match(e, rule("生物\\s+(.+)$"))?.[1] || "").trim()
     const hit = findByType("creature", q)
     if (!hit) return this.sendEmpty(e, `没有找到生物「${q}」`, "试试 p生物列表 / p海洋生物列表 看全部生物。")
-    return this.sendCard(e, codexDetail("creature", hit.entry, extraFields("creature", hit.entry)), {
+    const extra = extraFor("creature", hit.entry)
+    return this.sendCard(e, codexDetail("creature", hit.entry, extra), {
       tag: "codex-creature",
-      text: codexText("creature", hit.entry)
+      text: codexText("creature", hit.entry, extra)
     })
   }
 
@@ -95,9 +106,10 @@ export class Codex extends PlanetApp {
     const categories = kind === "发型" ? ["发型"] : kind === "服饰" ? ["服饰"] : ["服饰", "发型"]
     const hit = findByType("catalog", q, { categories })
     if (!hit) return this.sendEmpty(e, `没有找到${kind}「${q}」`, "试试 p服饰列表 / p发型列表 看全部。")
-    return this.sendCard(e, codexDetail("catalog", hit.entry, extraFields("catalog", hit.entry)), {
+    const extra = extraFor("catalog", hit.entry)
+    return this.sendCard(e, codexDetail("catalog", hit.entry, extra), {
       tag: "codex-catalog",
-      text: codexText("catalog", hit.entry)
+      text: codexText("catalog", hit.entry, extra)
     })
   }
 
@@ -106,9 +118,10 @@ export class Codex extends PlanetApp {
     const q = (this.match(e, rule("作物\\s+(.+)$"))?.[1] || "").trim()
     const hit = findByType("crop", q)
     if (!hit) return this.sendEmpty(e, `没有找到作物「${q}」`, "试试 p作物列表 看全部作物。")
-    return this.sendCard(e, codexDetail("crop", hit.entry, extraFields("crop", hit.entry)), {
+    const extra = extraFor("crop", hit.entry)
+    return this.sendCard(e, codexDetail("crop", hit.entry, extra), {
       tag: "codex-crop",
-      text: codexText("crop", hit.entry)
+      text: codexText("crop", hit.entry, extra)
     })
   }
 
@@ -117,9 +130,10 @@ export class Codex extends PlanetApp {
     const q = (this.match(e, rule("花卉\\s+(.+)$"))?.[1] || "").trim()
     const hit = findByType("flower", q)
     if (!hit) return this.sendEmpty(e, `没有找到花卉「${q}」`, "试试 p花卉列表 看全部花种。")
-    return this.sendCard(e, codexDetail("flower", hit.entry, extraFields("flower", hit.entry)), {
+    const extra = extraFor("flower", hit.entry)
+    return this.sendCard(e, codexDetail("flower", hit.entry, extra), {
       tag: "codex-flower",
-      text: codexText("flower", hit.entry)
+      text: codexText("flower", hit.entry, extra)
     })
   }
 
@@ -128,11 +142,12 @@ export class Codex extends PlanetApp {
     const q = (this.match(e, rule("菜谱\\s+(.+)$"))?.[1] || "").trim()
     const all = allRecipes()
     // 先按菜名，再按食材反查
-    const byName = all.find((r) => r.name === q) || all.find((r) => r.name.includes(q))
+    const byName = all.find((r) => r.name === q) || all.find((r) => String(r.name || "").includes(q))
     if (byName) {
-      return this.sendCard(e, codexDetail("recipe", byName, extraFields("recipe", byName)), {
+      const extra = extraFor("recipe", byName)
+      return this.sendCard(e, codexDetail("recipe", byName, extra), {
         tag: "codex-recipe",
-        text: codexText("recipe", byName)
+        text: codexText("recipe", byName, extra)
       })
     }
     const byIng = all.filter((r) =>
@@ -143,7 +158,7 @@ export class Codex extends PlanetApp {
     }
     return this.sendCard(
       e,
-      codexList({ title: `用到「${q}」的菜谱`, subtitle: `共 ${byIng.length} 道`, items: byIng, type: "recipe" }),
+      codexList({ title: `用到「${q}」的菜谱`, subtitle: `共 ${byIng.length} 道`, items: byIng, type: "recipe", pageSize: Math.max(24, byIng.length), pageCmd: false }),
       {
         tag: "codex-recipe-list",
         text: `用到「${q}」的菜谱共 ${byIng.length} 道：\n` + byIng.slice(0, 12).map((x) => `· ${x.name}`).join("\n")
@@ -166,9 +181,10 @@ export class Codex extends PlanetApp {
     const q = (this.match(e, rule("(?:友邻|好感)\\s+(.+)$"))?.[1] || "").trim()
     const hit = findByType("neighbor", q)
     if (!hit) return this.sendEmpty(e, `没有找到友邻「${q}」`, "试试 p友邻列表 看全部友邻。")
-    return this.sendCard(e, codexDetail("neighbor", hit.entry, extraFields("neighbor", hit.entry)), {
+    const extra = extraFor("neighbor", hit.entry)
+    return this.sendCard(e, codexDetail("neighbor", hit.entry, extra), {
       tag: "codex-neighbor",
-      text: codexText("neighbor", hit.entry)
+      text: codexText("neighbor", hit.entry, extra)
     })
   }
 
