@@ -33,7 +33,7 @@ function saveBind(db) {
  */
 async function genshinPetUid(qq) {
   try {
-    const { default: NoteUser } = await import("../../../genshin/model/mys/NoteUser.js")
+    const { default: NoteUser } = await import("../../genshin/model/mys/NoteUser.js")
     const user = await NoteUser?.create?.(qq)
     if (!user || typeof user.gameKey !== "function") return ""
     if (user.gameKey("pet") !== "pet") return ""
@@ -65,7 +65,7 @@ export class Mys extends PlanetApp {
         { reg: rule("(?:解绑|删除)\\s*(?:ck|cookie)$"), fnc: "unbindCookie" },
         { reg: rule("(?:米游社资料|资料|战绩|名片)(?:\\s+(\\d{6,12}))?$"), fnc: "profile" },
         { reg: rule("(?:一键兑换|全部兑换|兑换全部|兑换码一键(?:使用|兑换)|一键使用兑换码)$"), fnc: "redeemAll" },
-        { reg: rule("(?:兑换码使用|使用兑换码|兑换|cdk-u|cdk)(?:\\s+(\\S+))?$"), fnc: "redeemOne" },
+        { reg: rule("(?:兑换码使用|使用兑换码|兑换|cdk-u)(?:\\s+(\\S+))?$"), fnc: "redeemOne" },
         { reg: rule("(?:米游社)?签到奖励$"), fnc: "signCalendar" },
         { reg: rule("(?:米游社)?签到$"), fnc: "dailySign" }
       ]
@@ -122,6 +122,7 @@ export class Mys extends PlanetApp {
   }
 
   async unbindCookie(e) {
+    if (!this.enabled) return false
     const db = loadBind()
     const k = this.key(e)
     if (!db[k]) return e.reply("你还没绑定 Cookie。", false, { at: false })
@@ -299,7 +300,7 @@ export class Mys extends PlanetApp {
   /** p兑换 <码> */
   async redeemOne(e) {
     if (!this.enabled) return false
-    const m = this.match(e, rule("(?:兑换码使用|使用兑换码|兑换|cdk-u|cdk)(?:\\s+(\\S+))?$"))
+    const m = this.match(e, rule("(?:兑换码使用|使用兑换码|兑换|cdk-u)(?:\\s+(\\S+))?$"))
     const cdkey = (m?.[1] || "").trim()
     if (!cdkey) {
       return e.reply(["用法：p兑换 <兑换码>", "一键兑换全部可用码：p一键兑换"].join("\n"), false, { at: false })

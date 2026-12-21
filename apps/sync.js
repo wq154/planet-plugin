@@ -7,6 +7,7 @@ import { reloadMaapetit } from "../src/maapetit/store.js"
 import { pruneShops } from "../src/site/shops.js"
 
 const SCRIPT = path.join(pluginRoot, "scripts", "sync-data.mjs")
+let syncInflight = null
 
 /**
  * 图鉴数据自动同步
@@ -44,7 +45,8 @@ export class Sync extends PlanetApp {
   }
 
   runSync(verbose = true) {
-    return new Promise((resolve) => {
+    if (syncInflight) return syncInflight
+    syncInflight = new Promise((resolve) => {
       const child = spawn(process.execPath, [SCRIPT], {
         cwd: pluginRoot,
         windowsHide: true,
@@ -63,6 +65,7 @@ export class Sync extends PlanetApp {
       }, 180000)
       child.on("close", (code) => {
         clearTimeout(timer)
+        syncInflight = null
         reload()
         reloadMaapetit()
         if (verbose) globalThis.logger?.mark?.(`[星布谷地] 数据同步完成 code=${code}`)
@@ -70,14 +73,17 @@ export class Sync extends PlanetApp {
       })
       child.on("error", (e) => {
         clearTimeout(timer)
+        syncInflight = null
         resolve({ code: -1, out, err: e.message })
       })
     })
+    return syncInflight
   }
 
   async sync(e) {
     if (!this.enabled) return false
     if (e && !e.isMaster) return e.reply("只有管理员能触发数据同步。", false, { at: false })
+    if (syncInflight) return e.reply("数据同步正在进行中，请稍候。", false, { at: false })
 
     await e.reply("正在同步图鉴数据…", false, { at: false })
     const r = await this.runSync(false)

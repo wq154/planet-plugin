@@ -78,6 +78,8 @@ async function main() {
   await fs.mkdir(OUT, { recursive: true })
 
   let changed = 0
+  let ok = 0
+  let failed = 0
   const summary = []
 
   for (const job of FILES) {
@@ -86,6 +88,7 @@ async function main() {
       const hash = sha256(text)
       const prev = state.files?.[job.file]
       if (!FORCE && prev?.sha256 === hash) {
+        ok++
         log(`= ${job.label} 未变化，跳过`)
         summary.push(`${job.label} 未变`)
         continue
@@ -97,16 +100,18 @@ async function main() {
       }
       state.files = { ...(state.files || {}), [job.file]: { sha256: hash, bytes: text.length } }
       changed++
+      ok++
       log(`✓ ${job.label} 已更新（${(text.length / 1024).toFixed(0)}KB）`)
       summary.push(`${job.label} 更新`)
     } catch (err) {
+      failed++
       log(`✗ ${job.label} 同步失败：${err.message}`)
       summary.push(`${job.label} 失败`)
     }
     await new Promise((r) => setTimeout(r, 300))
   }
 
-  if (!DRY) {
+  if (!DRY && ok > 0) {
     state.updatedAt = new Date().toISOString()
     state.changed = changed
     await fs.writeFile(STATE, JSON.stringify(state, null, 1), "utf8")
@@ -114,11 +119,19 @@ async function main() {
 
   log(`完成：${changed} 个文件有更新`)
   console.log(summary.join(" | "))
+  if (ok === 0 && failed > 0) {
+    throw new Error(`全部 ${failed} 个文件同步失败`)
+  }
   return changed
 }
 
 export { main as syncMaapetit }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  await main()
+  try {
+    await main()
+  } catch (err) {
+    log(`✗ ${err.message}`)
+    process.exitCode = 1
+  }
 }
