@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
+import { pathToFileURL } from "node:url"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot } from "../src/config/config.js"
 import { renderProfileCardHtml } from "../src/render/profileCard.js"
@@ -203,7 +204,7 @@ export class Mys extends PlanetApp {
         const p = await cacheNpcIcon(n.icon, n.id)
         nbList.push({
           name: n.name,
-          image: p ? (p.startsWith("http") ? p : new URL(`file:///${p.replace(/\\/g, "/")}`).href) : "",
+          image: p ? (p.startsWith("http") || p.startsWith("file:") ? p : pathToFileURL(p).href) : "",
           emoji: "🐾",
           favorText: n.favorLevel ? `牵绊 Lv.${n.favorLevel}` : "已入住"
         })
@@ -213,7 +214,7 @@ export class Mys extends PlanetApp {
     let avatar = ""
     if (roleInfo?.avatar) {
       const p = await cacheAvatar(roleInfo.avatar, ctx.uid)
-      avatar = p ? (p.startsWith("http") ? p : new URL(`file:///${p.replace(/\\/g, "/")}`).href) : ""
+      avatar = p ? (p.startsWith("http") || p.startsWith("file:") ? p : pathToFileURL(p).href) : ""
     }
 
     const codex = index?.codex

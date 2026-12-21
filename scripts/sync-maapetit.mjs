@@ -7,6 +7,7 @@
 import crypto from "node:crypto"
 import fs from "node:fs/promises"
 import path from "node:path"
+import { pathToFileURL } from "node:url"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
 const OUT = path.join(ROOT, "data", "maapetit")
@@ -118,6 +119,6 @@ async function main() {
 
 export { main as syncMaapetit }
 
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   await main()
 }
