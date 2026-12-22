@@ -33,6 +33,7 @@ export async function rolesByCookie(ck, { timeout = 15000 } = {}) {
     }
     return (j.data?.list || []).map((g) => ({
       gameName: g.game_name || "",
+      nickname: g.nickname || "",
       biz: g.game_biz || "",
       region: g.region || "",
       regionName: g.region_name || "",

@@ -36,6 +36,12 @@ mys:
   # 或指向一个 cookie 目录（兼容 xiaoyao-cvs-plugin 的 yaml 目录）
   cookieDir: ""
 
+# 查询他人
+query:
+  # 是否允许 p资料 <uid> 查询其他人的账号。
+  # 开启后会逐个使用本机已绑定的他人 Cookie 去匹配该 UID（请求慢，且涉及他人账号隐私），默认关闭。
+  others: false
+
 # 截图识别（p商店 识别）
 # 需要本地装有 Python 与 rapidocr_onnxruntime：
 #   pip install rapidocr_onnxruntime

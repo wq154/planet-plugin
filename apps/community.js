@@ -1,7 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
 import { PlanetApp, rule, PREFIX } from "../src/app/base.js"
-import { pluginRoot } from "../src/config/config.js"
 import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown, shopMarkdown, shopText, shopGalleryCard } from "../src/render/communityCard.js"
 import { marketPriceCard, marketShopCard, marketText, myMarketCard, myMarketText } from "../src/render/marketCard.js"
 import { vegetablePrices, shopItems, rankings, activities, wantedItems, consignmentItems } from "../src/site/api.js"
@@ -20,11 +19,9 @@ import { fillIcons } from "../src/site/icons.js"
 import { getQuotedImageUrl } from "../src/ocr/image.js"
 import { loadSettings, saveSettings } from "../src/site/settings.js"
 import { getHygToken, fetchMarketHome, fetchGoodsList } from "../src/mys/marketApi.js"
-import { resolveHygAccount } from "../src/mys/context.js"
+import { resolveHygAccount, boundRecord } from "../src/mys/context.js"
 import { recognizeShop } from "../src/ocr/ocr.js"
 import os from "node:os"
-
-const BIND_FILE = path.join(pluginRoot, "data", "bind.json")
 
 /**
  * 星谷社区指令
@@ -68,12 +65,7 @@ export class Community extends PlanetApp {
 
   /** 本机 p绑定ck 记录里的角色信息 */
   boundAccount(e) {
-    try {
-      const db = JSON.parse(fs.readFileSync(BIND_FILE, "utf8"))
-      return db[this.qq(e)] || null
-    } catch {
-      return null
-    }
+    return boundRecord(this.qq(e))
   }
 
   /** 发布所需的身份：星空码 + UID + 昵称 */
