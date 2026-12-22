@@ -6,6 +6,7 @@ import { pluginRoot } from "../src/config/config.js"
 import { renderProfileCardHtml } from "../src/render/profileCard.js"
 import { fetchPlanetAll, cacheNpcIcon, cacheAvatar, regionName, exchangeCdkey } from "../src/mys/hygApi.js"
 import { allCodes } from "../src/codex/store.js"
+import { isExpired } from "../src/site/time.js"
 import { rolesByCookie, HYG_BIZ, ltuidOf, localCookies, cookiesForUser } from "../src/mys/account.js"
 
 const BIND_FILE = path.join(pluginRoot, "data", "bind.json")
@@ -328,12 +329,11 @@ export class Mys extends PlanetApp {
     if (!ctx) return e.reply("还没绑定 Cookie，发 p绑定ck <Cookie> 先绑定。", false, { at: false })
 
     const isCn = (ctx.region || "prod_gf_cn") === "prod_gf_cn"
-    const today = new Date().toISOString().slice(0, 10)
     const all = allCodes().filter((c) => c.code)
 
     const usable = all.filter((c) => {
       // 已过期
-      if (c.expires && c.expires < today) return false
+      if (isExpired(c.expires)) return false
       // 国服账号跳过国际服专属码
       const blob = `${c.scope || ""}${c.note || ""}${c.reward || ""}`
       if (isCn && /国际服|global|PTPL1204/i.test(blob) && !/国服/.test(blob)) return false

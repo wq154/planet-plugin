@@ -19,6 +19,11 @@ const norm = (s) =>
     .toLowerCase()
 
 let dict = null
+
+/** 图鉴数据热更新后调用，下次识别时重建词表 */
+export function resetOcrDict() {
+  dict = null
+}
 function getDict() {
   if (dict) return dict
   const list = []

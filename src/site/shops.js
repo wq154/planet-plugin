@@ -1,6 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { pluginRoot } from "../config/config.js"
+import { gameDay } from "./time.js"
 
 /**
  * 本地商店库
@@ -10,7 +11,8 @@ import { pluginRoot } from "../config/config.js"
  */
 const FILE = path.join(pluginRoot, "data", "shops.json")
 
-const today = () => new Date().toISOString().slice(0, 10)
+// 游戏日按北京时间 06:00 切换（不能用 UTC 日期，会在北京时间 08:00 才换天）
+const today = () => gameDay()
 
 export function loadShops() {
   try {
@@ -33,11 +35,11 @@ const norm = (s) =>
 
 /**
  * 写入一次识别结果
- * @returns {{added:number, total:number, replaced:boolean}}
+ * @returns {{added:number, addedItems:Array<{name:string,icon:string}>, total:number, replaced:boolean}}
  */
 export function upsertShop(starCode, { qq = "", nickname = "", items = [], codes = [] } = {}) {
   const code = String(starCode || "").trim().toUpperCase()
-  if (!code) return { added: 0, total: 0, replaced: false }
+  if (!code) return { added: 0, addedItems: [], total: 0, replaced: false }
 
   const db = loadShops()
   const day = today()
@@ -48,7 +50,7 @@ export function upsertShop(starCode, { qq = "", nickname = "", items = [], codes
   const base = fresh ? [] : prev.items || []
   const seen = new Set(base.map((i) => norm(i.name)))
   const merged = [...base]
-  let added = 0
+  const addedItems = []
 
   for (const it of items) {
     const name = String(it?.name || "").trim()
@@ -56,8 +58,9 @@ export function upsertShop(starCode, { qq = "", nickname = "", items = [], codes
     const k = norm(name)
     if (seen.has(k)) continue
     seen.add(k)
-    merged.push({ name, icon: it.icon || "" })
-    added++
+    const rec = { name, icon: it.icon || "" }
+    merged.push(rec)
+    addedItems.push(rec)
   }
 
   db[code] = {
@@ -70,7 +73,7 @@ export function upsertShop(starCode, { qq = "", nickname = "", items = [], codes
     codes: [...new Set([...(fresh ? [] : prev?.codes || []), ...codes])].slice(0, 20)
   }
   saveShops(db)
-  return { added, total: merged.length, replaced: fresh }
+  return { added: addedItems.length, addedItems, total: merged.length, replaced: fresh }
 }
 
 /** 取所有本地识别记录 */
