@@ -8,8 +8,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
 test("mys.js redeemOne rule does not conflict with pcdk and uses valid genshin path", () => {
   const mysSrc = fs.readFileSync(path.join(ROOT, "apps", "mys.js"), "utf8")
-  assert.match(mysSrc, /import\("\.\.\/\.\.\/genshin\/model\/mys\/NoteUser\.js"\)/)
-  assert.doesNotMatch(mysSrc, /\.\.\/\.\.\/\.\.\/genshin/)
+  const ctxSrc = fs.readFileSync(path.join(ROOT, "src", "mys", "context.js"), "utf8")
+  // genshin 插件与本插件同级：从 src/mys/context.js 出发需要上三层
+  assert.match(ctxSrc, /import\("\.\.\/\.\.\/\.\.\/genshin\/model\/mys\/NoteUser\.js"\)/)
+  assert.doesNotMatch(mysSrc, /genshin\/model/)
 
   const ruleMatch = mysSrc.match(/rule\("([^"]+)"\),\s*fnc:\s*"redeemOne"/)
   assert.ok(ruleMatch, "redeemOne rule should exist")

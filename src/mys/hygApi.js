@@ -2,6 +2,8 @@ import fs from "node:fs"
 import path from "node:path"
 import crypto from "node:crypto"
 import { pluginRoot } from "../config/config.js"
+import { APP_VERSION, UA_MOBILE } from "./constants.js"
+import { ltuidOf } from "./account.js"
 
 /**
  * 星布谷地米游社接口（2026-12-05 实测可用）
@@ -21,8 +23,7 @@ import { pluginRoot } from "../config/config.js"
 const OLD_URL = "https://api-takumi.mihoyo.com"
 const SIGN_ACT_ID = "e202611241658231"
 const SALT = "xV8v4Qu54lUKrEYFZkJhB8cuOh9Asafs"
-const APP_VERSION = "2.118.1"
-const UA = `Mozilla/5.0 (Linux; Android 13; XQ-BC52 Build/61.2.A.0.472A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/111.0.5563.116 Mobile Safari/537.36 miHoYoBBS/${APP_VERSION}`
+const UA = UA_MOBILE
 const RECORD_HOST = "https://api-takumi-record.mihoyo.com"
 const HYG_BASE = "https://api-takumi.mihoyo.com/event/game_record_hyg/api/hyg"
 const HYG_GAME_ID = 10
@@ -52,6 +53,15 @@ function createDS(query = "") {
   return `${t},${r},${md5(`salt=${SALT}&t=${t}&r=${r}&q=${query}`)}`
 }
 
+/**
+ * 按账号生成稳定的设备 ID（同一账号每次相同，不同账号互不相同），
+ * 避免所有用户共用一个写死的 device_id。
+ */
+export function deviceIdOf(cookie) {
+  const h = md5(`planet-plugin:${ltuidOf(cookie) || cookie}`)
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`
+}
+
 function buildHeaders(cookie, query = "") {
   return {
     Cookie: cookie,
@@ -62,7 +72,7 @@ function buildHeaders(cookie, query = "") {
     "x-rpc-language": "zh-cn",
     "x-rpc-app_version": APP_VERSION,
     "x-rpc-client_type": "5",
-    "x-rpc-device_id": "cb1987c5-e39a-ede3-8138-fe3f50cbb8c3",
+    "x-rpc-device_id": deviceIdOf(cookie),
     "x-rpc-device_model": "XQ-BC52",
     "x-rpc-device_name": "Sony XQ-BC52",
     "x-rpc-sys_version": "13",
@@ -181,15 +191,25 @@ export async function fetchHygIndex(cookie, uid, region = "prod_gf_cn") {
 
 /** 一次性拉齐三份数据 */
 export async function fetchPlanetAll(cookie, uid, region = "prod_gf_cn", ltuid = "") {
-  const [index, roleInfo] = await Promise.all([
-    fetchHygIndex(cookie, uid, region).catch(() => null),
-    fetchRoleInfo(cookie, uid, region).catch(() => null)
-  ])
+  const errors = []
+  const soft = (p) =>
+    p.catch((err) => {
+      errors.push(err)
+      return null
+    })
+  const [index, roleInfo] = await Promise.all([soft(fetchHygIndex(cookie, uid, region)), soft(fetchRoleInfo(cookie, uid, region))])
   let card = null
   if (ltuid) {
-    card = await fetchPlanetCard(cookie, ltuid).catch(() => null)
+    card = await soft(fetchPlanetCard(cookie, ltuid))
   }
-  return { index, roleInfo, card }
+  return {
+    index,
+    roleInfo,
+    card,
+    errors,
+    /** 是否因 Cookie 失效导致取数失败 */
+    loginExpired: errors.some((e) => e?.login)
+  }
 }
 
 /** 远程图缓存到本地（失败则原样返回远程 URL） */
@@ -249,15 +269,19 @@ export async function signHome(cookie) {
 }
 /** CDK 兑换（不需要 DS 签名） */
 const CDK_HOST = "https://hyg-sdk.mihoyo.com/common/apicdkey/api"
-const GAME_BIZ_CN = "hyg_cn"
 
-function cdkHeaders() {
+/** 按区服取 game_biz：国服（官服 / B 服）为 hyg_cn，其余为国际服 hyg_global */
+export function bizOfRegion(region) {
+  return /_cn$/.test(String(region || "prod_gf_cn")) ? "hyg_cn" : "hyg_global"
+}
+
+function cdkHeaders(biz) {
   return {
     Accept: "application/json",
     "Content-Type": "application/json",
     "x-rpc-app_id": "bll8iq97cem8",
     "x-rpc-client_type": "5",
-    "x-rpc-game_biz": GAME_BIZ_CN,
+    "x-rpc-game_biz": biz,
     "User-Agent": UA,
     Referer: "https://act.mihoyo.com/"
   }
@@ -282,9 +306,10 @@ export function classifyCdkError(retcode, message = "") {
  * @returns {Promise<{ok:boolean, kind:string, label:string, detail:string, retcode:number}>}
  */
 export async function exchangeCdkey(cookie, uid, region, cdkey) {
+  const biz = bizOfRegion(region)
   const body = JSON.stringify({
     cdkey: String(cdkey || "").trim(),
-    game_biz: GAME_BIZ_CN,
+    game_biz: biz,
     region: region || "prod_gf_cn",
     uid: String(uid),
     lang: "zh-cn"
@@ -294,7 +319,7 @@ export async function exchangeCdkey(cookie, uid, region, cdkey) {
   try {
     let r = await fetch(`${CDK_HOST}/webExchangeCdkeyRisk`, {
       method: "POST",
-      headers: { ...cdkHeaders(), Cookie: cookie },
+      headers: { ...cdkHeaders(biz), Cookie: cookie },
       body,
       signal: ac.signal
     })
@@ -303,7 +328,7 @@ export async function exchangeCdkey(cookie, uid, region, cdkey) {
     if (!j || (j.retcode !== 0 && j.retcode !== -2017 && j.retcode !== -2018 && j.retcode !== -2001 && j.retcode !== -2003 && j.retcode !== -2004)) {
       const r2 = await fetch(`${CDK_HOST}/webExchangeCdkey`, {
         method: "POST",
-        headers: { ...cdkHeaders(), Cookie: cookie },
+        headers: { ...cdkHeaders(biz), Cookie: cookie },
         body,
         signal: ac.signal
       })

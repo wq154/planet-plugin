@@ -12,12 +12,12 @@
  *   - 市集请求不带 DS、不带 x-rpc-device_id / device_fp，带上会判 -100
  *   - badge 登录太频繁会让新 token 立刻失效，必须缓存并限流
  */
+import { APP_VERSION, UA_MOBILE } from "./constants.js"
+
 const BADGE_URL = "https://api-takumi.mihoyo.com/common/badge/v1/login/account"
 const MARKET_BASE = "https://api-takumi.mihoyo.com/event/hyg_wet_market"
 const GAME_BIZ = "hyg_cn"
 
-const UA_MOBILE =
-  "Mozilla/5.0 (Linux; Android 13; XQ-BC52 Build/61.2.A.0.472A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/111.0.5563.116 Mobile Safari/537.36 miHoYoBBS/2.120.0"
 
 /** e_hyg_token 缓存：ltuid:region:uid -> { token, at } */
 const tokenCache = new Map()
@@ -90,7 +90,7 @@ export async function getHygToken(cookie, uid, region = "prod_gf_cn") {
         headers: {
           "Content-Type": "application/json",
           Cookie: stripHygToken(cookie),
-          "x-rpc-app_version": "2.118.1",
+          "x-rpc-app_version": APP_VERSION,
           "x-rpc-client_type": "2",
           "x-rpc-app_id": "bll8iq97cem8",
           "User-Agent": UA_MOBILE,
@@ -129,7 +129,7 @@ async function marketGet(token, path, { timeout = 15000 } = {}) {
       headers: {
         Cookie: `e_hyg_token=${token}`,
         "User-Agent": UA_MOBILE,
-        "x-rpc-app_version": "2.118.1",
+        "x-rpc-app_version": APP_VERSION,
         "x-rpc-client_type": "2",
         "x-rpc-app_id": "bll8iq97cem8",
         Referer: "https://act.mihoyo.com/",

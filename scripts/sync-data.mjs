@@ -7,6 +7,7 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { cstDate } from "../src/site/time.js"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const CODEX = path.join(ROOT, "data", "codex")
@@ -154,7 +155,7 @@ async function fetchHolyfoxCodes() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`)
     const j = await r.json()
     const rows = Array.isArray(j?.codes) ? j.codes : []
-    const today = new Date().toISOString().slice(0, 10)
+    const today = cstDate()
     return rows
       .map((raw) => {
         const code = String(raw?.code || "").trim()

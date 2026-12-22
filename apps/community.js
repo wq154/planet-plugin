@@ -1,7 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
 import { PlanetApp, rule, PREFIX } from "../src/app/base.js"
-import { pluginRoot } from "../src/config/config.js"
 import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown, shopMarkdown, shopText, shopGalleryCard } from "../src/render/communityCard.js"
 import { marketPriceCard, marketShopCard, marketText, myMarketCard, myMarketText } from "../src/render/marketCard.js"
 import { vegetablePrices, shopItems, rankings, activities, wantedItems, consignmentItems } from "../src/site/api.js"
@@ -15,14 +14,14 @@ import {
 } from "../src/site/publish.js"
 import { getStarCode, setStarCode, removeStarCode, isValidStarCode } from "../src/site/starcode.js"
 import { upsertShop, localGroups, pruneShops, listShops } from "../src/site/shops.js"
+import { parseShopArgs, parseTeamArgs, filterGroupsByKeyword } from "../src/site/query.js"
+import { fillIcons } from "../src/site/icons.js"
+import { getQuotedImageUrl } from "../src/ocr/image.js"
 import { loadSettings, saveSettings } from "../src/site/settings.js"
 import { getHygToken, fetchMarketHome, fetchGoodsList } from "../src/mys/marketApi.js"
-import { resolveHygAccount } from "../src/mys/context.js"
-import { catalogItems, crops } from "../src/codex/store.js"
+import { resolveHygAccount, boundRecord } from "../src/mys/context.js"
 import { recognizeShop } from "../src/ocr/ocr.js"
 import os from "node:os"
-
-const BIND_FILE = path.join(pluginRoot, "data", "bind.json")
 
 /**
  * 星谷社区指令
@@ -66,12 +65,7 @@ export class Community extends PlanetApp {
 
   /** 本机 p绑定ck 记录里的角色信息 */
   boundAccount(e) {
-    try {
-      const db = JSON.parse(fs.readFileSync(BIND_FILE, "utf8"))
-      return db[this.qq(e)] || null
-    } catch {
-      return null
-    }
+    return boundRecord(this.qq(e))
   }
 
   /** 发布所需的身份：星空码 + UID + 昵称 */
@@ -400,17 +394,8 @@ export class Community extends PlanetApp {
   async recognizeShopShot(e) {
     if (!this.enabled) return false
 
-    // 取被引用的图片
-    let source = e.source
-    if (!source && typeof e.getReply === "function") {
-      try {
-        source = (await e.getReply())?.message
-      } catch {
-        /* 忽略 */
-      }
-    }
-    const seg = (Array.isArray(source) ? source : []).find((s) => s?.type === "image")
-    const url = seg?.url || seg?.file
+    // 取被引用的图片（兼容 e.source 为数组 / 对象 / getReply 三种形态）
+    const url = await getQuotedImageUrl(e)
     if (!url) {
       return e.reply("发一张商店截图并引用它，再发 p商店 识别。", false, { at: false })
     }
@@ -421,7 +406,7 @@ export class Community extends PlanetApp {
 
     await e.reply("正在识别截图…", false, { at: false })
 
-    const tmp = path.join(os.tmpdir(), `planet-shop-${Date.now()}.png`)
+    const tmp = path.join(os.tmpdir(), `planet-shop-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`)
     try {
       const r = await fetch(url, { signal: AbortSignal.timeout(30000) })
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
@@ -456,8 +441,7 @@ export class Community extends PlanetApp {
 
     // 开了自动上传的话，把这次新增的商品传到公开站（后台跑，不挡回复）
     if (saved.added > 0 && loadSettings().upload) {
-      const fresh = res.items.slice(0, saved.added)
-      this.uploadInBackground(idt, fresh, e)
+      this.uploadInBackground(idt, saved.addedItems, e)
     }
 
     const note = [
@@ -534,10 +518,10 @@ export class Community extends PlanetApp {
         [
           `本地数据上传：${db.upload ? "已开启" : "已关闭"}`,
           "",
-          "开启后，识别到的新商店数据会尝试上传到公开站点（含种子 / 上架 / 格连商店）。",
+          "开启后，p商店 识别 新增的商品会自动提交到公开站点（审核后公开，单次最多 40 件）。",
           "用法：p上传数据 开 / p上传数据 关",
           "",
-          "说明：公开站点没有格连商店的写入接口，目前只有菜价 / 寄售 / 求购 / 组队 / 邀请码能上传。"
+          "需要已绑定星空码；菜价 / 寄售 / 求购 / 组队 / 邀请码仍需手动发布。"
         ].join("\n"),
         false,
         { at: false }
@@ -554,10 +538,8 @@ export class Community extends PlanetApp {
     if (!this.enabled) return false
     const m = this.match(e, rule("商店(?:\\s+(.+))?$"))
     const arg = (m?.[1] || "").trim()
-    // 支持「p商店 2」和「p商店 2 关键词」
-    const pm = /^(\d+)(?:\s+(.+))?$/.exec(arg)
-    const pageNo = pm ? Number(pm[1]) : 1
-    const kw = (pm ? pm[2] || "" : arg).trim()
+    // 支持「p商店 2」「p商店 2 关键词」「p商店 关键词 2」
+    const { page: pageNo, kw } = parseShopArgs(arg)
 
     // 优先读官方市集；官方为空时回退社区数据
     const home = await this.marketHome(e)
@@ -594,7 +576,7 @@ export class Community extends PlanetApp {
     const remote = dedupeShopGroups(all)
 
     // 本地识别过的星空码置顶，可信度更高
-    const local = localGroups()
+    const local = filterGroupsByKeyword(localGroups(), kw)
     const localCodes = new Set(local.map((g) => g.code))
     const groups = [...local, ...remote.filter((g) => !localCodes.has(g.code))]
 
@@ -607,15 +589,14 @@ export class Community extends PlanetApp {
     const pageGroups = pages[page - 1]
     const pageTotal = pageGroups.reduce((n, g) => n + g.items.length, 0)
     const total = groups.reduce((n, g) => n + g.items.length, 0)
-    const pageHint = pages.length > 1 ? `第 ${page}/${pages.length} 页　翻页：p商店 <页码>` : ""
-    const cmdPrefix = `p商店${kw ? ` ${kw}` : ""}`
+    const pageHint = pages.length > 1 ? `第 ${page}/${pages.length} 页　翻页：p商店 <页码>${kw ? ` ${kw}` : ""}` : ""
 
     // 官方 QQBot 出图，其余发合并转发文本
     if (isQBot(e)) {
       const card = shopGalleryCard(pageGroups, {
         total,
         pageTotal,
-        pageHint: pages.length > 1 ? `第 ${page}/${pages.length} 页 · 翻页：${cmdPrefix} <页码>` : ""
+        pageHint
       })
       const cfg = this.conf?.render || {}
       if (cfg.enabled !== false) {
@@ -792,17 +773,11 @@ export class Community extends PlanetApp {
 
     const m = this.match(e, rule("组队\\s*发布\\s+(.+)$"))
     const raw = (m?.[1] || "").trim()
-    const parts = raw.split(/\s+/).filter(Boolean)
-    if (parts.length < 4) {
+    const team = parseTeamArgs(raw)
+    if (!team) {
       return e.reply("用法：p组队 发布 <标题> <玩法> <人数> <开始时间>\n例如：p组队 发布 浇水互助 浇水互助 4 12-20 20:00", false, { at: false })
     }
-    const startAt = parts.pop()
-    const maxPlayers = Number(parts.pop())
-    const game = parts.pop()
-    const title = parts.join(" ")
-    if (!title || !game || !Number.isFinite(maxPlayers)) {
-      return e.reply("参数不完整。用法：p组队 发布 <标题> <玩法> <人数> <开始时间>", false, { at: false })
-    }
+    const { title, game, maxPlayers, startAt } = team
 
     try {
       await publishTeam(idt, { title, game, maxPlayers, startAt })
@@ -916,40 +891,6 @@ function groupShopByCode(items) {
     g.items.push({ name: it.item_name || "?", count: Number(it.item_count) || 1 })
   }
   return [...map.values()].sort((a, b) => b.items.length - a.items.length)
-}
-/** 用本地图鉴给商品补图标，没有图的按分类给个 emoji */
-let iconIndex = null
-function fillIcons(groups) {
-  if (!iconIndex) {
-    iconIndex = new Map()
-    const put = (name, icon) => {
-      const k = String(name || "").trim()
-      if (k && icon && !iconIndex.has(k)) iconIndex.set(k, icon)
-    }
-    for (const c of catalogItems()) put(c.name, c.icon)
-    for (const c of crops()) {
-      for (const v of c.varieties || []) put(v.name, v.icon)
-      put(c.kind, c.varieties?.[0]?.icon)
-    }
-  }
-  for (const g of groups) {
-    for (const i of g.items) {
-      const name = String(i.name || "").trim()
-      i.icon = iconIndex.get(name) || ""
-      if (!i.icon) i.emoji = emojiOf(name)
-    }
-  }
-}
-
-/** 没有图时按名字猜个分类图标 */
-function emojiOf(name) {
-  if (/种子|苗/.test(name)) return "🌱"
-  if (/鱼|虾|蟹|贝/.test(name)) return "🐟"
-  if (/花|草|树|叶/.test(name)) return "🌸"
-  if (/衣|裤|裙|鞋|帽|发|眼|耳|项/.test(name)) return "👕"
-  if (/桌|椅|柜|床|架|台|灯|毯|墙|门|窗|栏|柜/.test(name)) return "🪑"
-  if (/食|菜|果|茶|汤|饭|饼|糕/.test(name)) return "🍲"
-  return "📦"
 }
 /**
  * 商店去重：同名商品全局只保留第一次出现。

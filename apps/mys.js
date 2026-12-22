@@ -6,47 +6,14 @@ import { pluginRoot } from "../src/config/config.js"
 import { renderProfileCardHtml } from "../src/render/profileCard.js"
 import { fetchPlanetAll, cacheNpcIcon, cacheAvatar, regionName, exchangeCdkey } from "../src/mys/hygApi.js"
 import { allCodes } from "../src/codex/store.js"
-import { rolesByCookie, HYG_BIZ, ltuidOf, localCookies, cookiesForUser } from "../src/mys/account.js"
-
-const BIND_FILE = path.join(pluginRoot, "data", "bind.json")
+import { isExpired } from "../src/site/time.js"
+import { rolesByCookie, HYG_BIZ } from "../src/mys/account.js"
+import { resolveHygAccount, setBoundRecord, removeBoundRecord, findAccountByUid } from "../src/mys/context.js"
 
 /** 万象收藏分类图标/配色 */
 const CAT_ICON = { 1: "🐾", 2: "🌱", 3: "🍲", 4: "🪑", 5: "👕", 6: "🧳" }
 const CAT_COLOR = { 1: "#4FAE8B", 2: "#79A83F", 3: "#C98E2C", 4: "#B27433", 5: "#B87E5C", 6: "#6D83A3" }
 
-function loadBind() {
-  try {
-    return JSON.parse(fs.readFileSync(BIND_FILE, "utf8"))
-  } catch {
-    return {}
-  }
-}
-function saveBind(db) {
-  fs.mkdirSync(path.dirname(BIND_FILE), { recursive: true })
-  fs.writeFileSync(BIND_FILE, JSON.stringify(db, null, 2), "utf8")
-}
-
-/**
- * 读 genshin 插件里已选的星布谷地角色 UID
- * genshin 的 mys 体系用 gameKey = "pet" 表示星布谷地。
- * 本地 genshin 若还没支持 pet，gameKey("pet") 不等于 "pet"，直接返回 null。
- */
-async function genshinPetUid(qq) {
-  try {
-    const { default: NoteUser } = await import("../../genshin/model/mys/NoteUser.js")
-    const user = await NoteUser?.create?.(qq)
-    if (!user || typeof user.gameKey !== "function") return ""
-    if (user.gameKey("pet") !== "pet") return ""
-    const uid = String(user.getGameDs?.("pet")?.uid ?? user.getUid?.("pet") ?? "").trim()
-    return /^\d+$/.test(uid) && !/^0+$/.test(uid) ? uid : ""
-  } catch {
-    return ""
-  }
-}
-/** 从 cookie 里取 ltuid */
-function ltuidOfCookie(ck) {
-  return ltuidOf(ck) || ""
-}
 
 /**
  * 米游社指令
@@ -98,17 +65,7 @@ export class Mys extends PlanetApp {
       return e.reply("这个账号没有绑定星布谷地角色，换一个号试试。", false, { at: false })
     }
 
-    const db = loadBind()
-    db[this.key(e)] = {
-      ck,
-      ltuid: ltuidOfCookie(ck),
-      uid: hyg[0].uid,
-      region: hyg[0].region,
-      regionName: hyg[0].regionName,
-      nickname: hyg[0].nickname || "",
-      boundAt: new Date().toISOString()
-    }
-    saveBind(db)
+    setBoundRecord(this.key(e), { ck, role: hyg[0] })
     return e.reply(
       [
         "Cookie 绑定成功！",
@@ -123,11 +80,7 @@ export class Mys extends PlanetApp {
 
   async unbindCookie(e) {
     if (!this.enabled) return false
-    const db = loadBind()
-    const k = this.key(e)
-    if (!db[k]) return e.reply("你还没绑定 Cookie。", false, { at: false })
-    delete db[k]
-    saveBind(db)
+    if (!removeBoundRecord(this.key(e))) return e.reply("你还没绑定 Cookie。", false, { at: false })
     return e.reply("已解绑 Cookie。", false, { at: false })
   }
 
@@ -138,29 +91,7 @@ export class Mys extends PlanetApp {
    *   3. 本机 Yunzai 已绑定账号里第一个星布谷地角色
    */
   async resolveCookie(e) {
-    const rec = loadBind()[this.key(e)]
-    if (rec?.ck) return { ck: rec.ck, ltuid: rec.ltuid, uid: rec.uid, region: rec.region }
-
-    const own = cookiesForUser(this.key(e))
-    if (!own.length) return null
-
-    const preferred = await genshinPetUid(this.key(e))
-    let fallback = null
-
-    for (const c of own) {
-      try {
-        const roles = await rolesByCookie(c.ck)
-        const hyg = roles.filter((r) => HYG_BIZ.has(r.biz))
-        if (!hyg.length) continue
-        const hit = preferred ? hyg.find((r) => r.uid === preferred) : null
-        if (hit) return { ck: c.ck, ltuid: c.ltuid, uid: hit.uid, region: hit.region }
-        if (!fallback) fallback = { ck: c.ck, ltuid: c.ltuid, uid: hyg[0].uid, region: hyg[0].region }
-      } catch {
-        /* 换下一个 */
-      }
-    }
-
-    return fallback
+    return resolveHygAccount(this.key(e))
   }
 
   /** p资料 / p名片 */
@@ -170,19 +101,15 @@ export class Mys extends PlanetApp {
 
     let ctx = await this.resolveCookie(e)
     if (uidArg && (!ctx || ctx.uid !== uidArg)) {
-      // 指定 uid：在全部本机 cookie 里找
-      for (const c of localCookies(this.conf, { max: 40 })) {
-        try {
-          const roles = await rolesByCookie(c.ck)
-          const hit = roles.filter((r) => HYG_BIZ.has(r.biz)).find((r) => r.uid === uidArg)
-          if (hit) {
-            ctx = { ck: c.ck, ltuid: c.ltuid, uid: hit.uid, region: hit.region }
-            break
-          }
-        } catch {
-          /* 继续 */
-        }
+      // 查他人 UID 需要拿本机其他人的 Cookie 发请求，默认关闭（配置 query.others 开启）
+      if (!this.conf?.query?.others) {
+        return e.reply(
+          ["只能查询自己绑定的账号。", "查询他人 UID 需要管理员在 config/config.yaml 中开启 query.others。"].join("\n"),
+          false,
+          { at: false }
+        )
       }
+      ctx = (await findAccountByUid(this.conf, uidArg)) || ctx
     }
     if (!ctx) {
       return e.reply(
@@ -196,7 +123,16 @@ export class Mys extends PlanetApp {
       )
     }
 
-    const { index, roleInfo, card } = await fetchPlanetAll(ctx.ck, ctx.uid, ctx.region || "prod_gf_cn", ctx.ltuid)
+    const { index, roleInfo, card, loginExpired } = await fetchPlanetAll(ctx.ck, ctx.uid, ctx.region || "prod_gf_cn", ctx.ltuid)
+    if (!index && !roleInfo && !card) {
+      return e.reply(
+        loginExpired
+          ? "Cookie 已失效，请重新发 p绑定ck <Cookie> 绑定。"
+          : "米游社暂时没有返回数据，请稍后再试（如一直失败可尝试重新 p绑定ck）。",
+        false,
+        { at: false }
+      )
+    }
 
     // 友邻
     let nbList = []
@@ -328,12 +264,11 @@ export class Mys extends PlanetApp {
     if (!ctx) return e.reply("还没绑定 Cookie，发 p绑定ck <Cookie> 先绑定。", false, { at: false })
 
     const isCn = (ctx.region || "prod_gf_cn") === "prod_gf_cn"
-    const today = new Date().toISOString().slice(0, 10)
     const all = allCodes().filter((c) => c.code)
 
     const usable = all.filter((c) => {
       // 已过期
-      if (c.expires && c.expires < today) return false
+      if (isExpired(c.expires)) return false
       // 国服账号跳过国际服专属码
       const blob = `${c.scope || ""}${c.note || ""}${c.reward || ""}`
       if (isCn && /国际服|global|PTPL1204/i.test(blob) && !/国服/.test(blob)) return false
