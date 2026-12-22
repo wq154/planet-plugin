@@ -4,7 +4,8 @@
  * 可能是消息段数组、带 message 字段的对象，或 CQ 码字符串，这里都兼容。
  */
 
-const CQ_IMAGE = /\[CQ:image,[^\]]*?\b(?:url|file)=([^,\]]+)/
+const CQ_URL = /\[CQ:image,[^\]]*?\burl=([^,\]]+)/
+const CQ_FILE = /\[CQ:image,[^\]]*?\bfile=([^,\]]+)/
 
 function segUrl(s) {
   return s?.url || s?.data?.url || s?.file || s?.data?.file || ""
@@ -13,7 +14,11 @@ function segUrl(s) {
 /** 从任意形态的消息体里找第一张图片的地址，找不到返回 "" */
 export function pickImageUrl(msg, depth = 0) {
   if (!msg || depth > 3) return ""
-  if (typeof msg === "string") return CQ_IMAGE.exec(msg)?.[1] || ""
+  if (typeof msg === "string") {
+    const url = CQ_URL.exec(msg)?.[1]
+    if (url) return url.replace(/&amp;/g, "&")
+    return CQ_FILE.exec(msg)?.[1] || ""
+  }
   if (Array.isArray(msg)) {
     for (const s of msg) {
       if (s?.type === "image") {
