@@ -3,93 +3,234 @@ import { shell, esc, paragraphs } from "./theme.js"
 /** 图鉴卡片。支持物品 / 生物 / 菜谱 / 友邻 / 花卉 / 作物。 */
 
 const TYPE_META = {
-  catalog: { label: "物品图鉴", icon: "📦" },
-  creature: { label: "生物图鉴", icon: "🐟" },
-  recipe: { label: "料理图鉴", icon: "🍲" },
-  neighbor: { label: "友邻档案", icon: "🌱" },
-  flower: { label: "花卉图鉴", icon: "🌸" },
-  crop: { label: "作物图鉴", icon: "🌾" }
+  catalog: { label: "物品图鉴", icon: "📦", scene: "codex" },
+  creature: { label: "生物图鉴", icon: "🐟", scene: "codex" },
+  recipe: { label: "料理图鉴", icon: "🍲", scene: "codex" },
+  neighbor: { label: "友邻档案", icon: "🌱", scene: "forest" },
+  flower: { label: "花卉图鉴", icon: "🌸", scene: "forest" },
+  crop: { label: "作物图鉴", icon: "🌾", scene: "forest" }
 }
 
+/** 实测低饱和莫兰迪品质色体系（参考实机 #08/#18/#23/#34/#42） */
 const QUALITY_STYLES = {
-  C: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
-  common: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
-  normal: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
-  white: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
-  白色: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
-  普通: { label: "白色", color: "#d8d2c0", fg: "#4f4438" },
-  B: { label: "蓝色", color: "#4f86c6", fg: "#fff" },
-  blue: { label: "蓝色", color: "#4f86c6", fg: "#fff" },
-  蓝色: { label: "蓝色", color: "#4f86c6", fg: "#fff" },
-  A: { label: "紫色", color: "#8a6fc7", fg: "#fff" },
-  purple: { label: "紫色", color: "#8a6fc7", fg: "#fff" },
-  紫色: { label: "紫色", color: "#8a6fc7", fg: "#fff" },
-  S: { label: "金色", color: "#d9a441", fg: "#fff" },
-  gold: { label: "金色", color: "#d9a441", fg: "#fff" },
-  金色: { label: "金色", color: "#d9a441", fg: "#fff" },
-  幻彩: { label: "幻彩", color: "#c76fb0", fg: "#fff" },
-  绿色: { label: "绿色", color: "#5a9e5a", fg: "#fff" },
-  灰色: { label: "灰色", color: "#9a9a9a", fg: "#fff" }
+  C: { label: "白色", color: "#d1cfc2", slot: "#e5e2d3", fg: "#5a4732" },
+  common: { label: "白色", color: "#d1cfc2", slot: "#e5e2d3", fg: "#5a4732" },
+  normal: { label: "白色", color: "#d1cfc2", slot: "#e5e2d3", fg: "#5a4732" },
+  white: { label: "白色", color: "#d1cfc2", slot: "#e5e2d3", fg: "#5a4732" },
+  白色: { label: "白色", color: "#d1cfc2", slot: "#e5e2d3", fg: "#5a4732" },
+  普通: { label: "白色", color: "#d1cfc2", slot: "#e5e2d3", fg: "#5a4732" },
+  B: { label: "蓝色", color: "#83b4ba", slot: "#c9dee0", fg: "#faf8ea" },
+  blue: { label: "蓝色", color: "#83b4ba", slot: "#c9dee0", fg: "#faf8ea" },
+  蓝色: { label: "蓝色", color: "#83b4ba", slot: "#c9dee0", fg: "#faf8ea" },
+  A: { label: "紫色", color: "#9f84a6", slot: "#d5c6da", fg: "#faf8ea" },
+  purple: { label: "紫色", color: "#9f84a6", slot: "#d5c6da", fg: "#faf8ea" },
+  紫色: { label: "紫色", color: "#9f84a6", slot: "#d5c6da", fg: "#faf8ea" },
+  S: { label: "金色", color: "#d3a63c", slot: "#f4e5b5", fg: "#faf8ea" },
+  gold: { label: "金色", color: "#d3a63c", slot: "#f4e5b5", fg: "#faf8ea" },
+  金色: { label: "金色", color: "#d3a63c", slot: "#f4e5b5", fg: "#faf8ea" },
+  幻彩: { label: "幻彩", color: "#b986a8", slot: "#e8d2e1", fg: "#faf8ea" },
+  绿色: { label: "绿色", color: "#5cad91", slot: "#cde0d5", fg: "#faf8ea" },
+  灰色: { label: "灰色", color: "#908d80", slot: "#d8d5c9", fg: "#faf8ea" }
 }
 
 function qualityInfo(q) {
   return QUALITY_STYLES[String(q || "").trim()] || null
 }
 
-const QUALITY_COLOR = {
-  幻彩: "#c76fb0", 金色: "#d9a441", 紫色: "#8a6fc7",
-  蓝色: "#4f86c6", 绿色: "#5a9e5a", 灰色: "#9a9a9a", 白色: "#d8d2c0"
-}
-
 const DETAIL_CSS = `
-.hero{border-radius:var(--r-xl);background:linear-gradient(145deg,var(--panel-1) 0%,var(--panel-2) 100%);
-  padding:26px 24px 22px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.12);position:relative;overflow:hidden;
-  margin-bottom:24px}
-.hero:before{content:"";position:absolute;inset:18px;border-radius:calc(var(--r-xl) - 20px);
-  background:rgba(255,249,211,.19);pointer-events:none}
-.hero:after{content:"";position:absolute;right:-24px;top:-28px;width:340px;height:300px;
-  background:radial-gradient(ellipse at center,rgba(255,255,255,.26),transparent 68%);
-  transform:rotate(-18deg);pointer-events:none}
-.hero .inner{border-radius:var(--r-lg);background:linear-gradient(100deg,#e7dfad 0%,#e9e1b2 70%,#d9d69c 100%);
-  position:relative;overflow:hidden;padding:26px 30px;display:flex;gap:30px;align-items:center}
-.hero .inner:after{content:"";position:absolute;right:-14px;top:-16px;width:300px;height:270px;
-  background:radial-gradient(ellipse at center,rgba(255,255,255,.23),transparent 68%);transform:rotate(-18deg)}
-.hero .art{width:200px;height:200px;flex:none;border-radius:44px;background:#f5d7b0;overflow:hidden;
-  display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,245,217,.9);position:relative;z-index:1}
-.hero .art img{width:100%;height:100%;object-fit:contain}
-.hero .art .ph{font-size:80px;line-height:1}
-.hero .txt{flex:1;min-width:0;position:relative;z-index:1}
-.hero h1{margin:10px 0 0;font-size:58px;font-weight:900;line-height:1.2;color:#4f4438;
-  display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.hero h1 .qdot{width:34px;height:34px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 3px rgba(255,255,255,.42),0 2px 6px rgba(79,68,56,.18);vertical-align:middle}
-.hero h1 .q{font-size:24px;font-weight:800;padding:6px 18px;border-radius:20px}
-.kicker{display:inline-block;background:rgba(255,250,224,.62);border-radius:22px;padding:8px 20px;
-  font-size:24px;font-weight:800;color:#6b5d4b}
-.ing{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
-.ing .it{border-radius:22px;padding:14px 22px;font-size:26px;font-weight:800;color:#fff;
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(79,68,56,.12);display:inline-flex;align-items:center}
-.cb-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
-.cb-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--cream);border-radius:var(--r-md);
-  padding:14px 20px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
-.cb-p{font-size:26px;font-weight:800;color:#4f4438;background:#f3ecd8;border-radius:18px;padding:8px 18px}
-.cb-op{font-size:26px;font-weight:900;color:#8b8069}
-.cb-res{font-size:26px;font-weight:800;border-radius:18px;padding:8px 18px;
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(79,68,56,.12)}
-.cb-more{margin-top:10px;font-size:22px;font-weight:700;color:#6b5d4b;padding-left:6px}
+.codex-hero .art-frame{
+  flex:none;
+  padding:10px;
+  border-radius:36px;
+  background:var(--pp-paper-cream);
+  box-shadow:0 6px 18px rgba(53,46,42,.09), inset 0 0 0 2px rgba(244,200,93,.42);
+}
+.codex-hero .art{
+  width:208px;
+  height:208px;
+  border-radius:26px;
+  background:var(--slot-bg, #e5e2d3);
+  background-image:radial-gradient(circle at 50% 45%, rgba(255,255,255,.56) 0%, transparent 68%);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  padding:8px;
+}
+.codex-hero .art img{width:100%;height:100%;object-fit:contain}
+.codex-hero .art .ph{font-size:88px;line-height:1}
+.codex-hero .txt{flex:1;min-width:0}
+.codex-hero .meta-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--pp-paper-base);
+  border-radius:var(--pp-r-pill);
+  padding:8px 18px;
+  font-size:24px;
+  font-weight:700;
+  color:var(--pp-ink-2);
+}
+.codex-hero .qbadge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 18px;
+  border-radius:var(--pp-r-pill);
+  font-size:23px;
+  font-weight:700;
+}
+.codex-hero .qbadge .dot{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:currentColor;
+  opacity:.85;
+}
+.codex-hero h1{
+  margin:16px 0 0;
+  font-size:48px;
+  font-weight:800;
+  line-height:1.2;
+  color:var(--pp-ink-1);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.ing{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+.ing .it{
+  border-radius:var(--pp-r-pill);
+  padding:12px 26px;
+  font-size:28px;
+  font-weight:700;
+  color:var(--pp-ink-on-dark);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.26), 0 2px 6px rgba(53,46,42,.08);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.ing .it .qpip{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:currentColor;
+  opacity:.78;
+}
+.cb-list{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.cb-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  background:var(--pp-paper-base);
+  border-radius:18px;
+  padding:14px 20px;
+}
+.cb-p{
+  font-size:26px;
+  font-weight:700;
+  color:var(--pp-ink-1);
+  background:var(--pp-paper-pure);
+  border-radius:var(--pp-r-pill);
+  padding:7px 18px;
+}
+.cb-op{font-size:26px;font-weight:800;color:var(--pp-ink-3)}
+.cb-res{
+  font-size:26px;
+  font-weight:700;
+  border-radius:var(--pp-r-pill);
+  padding:7px 18px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+}
+.cb-more{margin-top:12px;font-size:22px;font-weight:600;color:var(--pp-ink-3);padding-left:6px}
 `
 
 const LIST_CSS = `
-.it{display:flex;gap:20px;align-items:center;background:var(--cream);border-radius:var(--r-md);
-  padding:16px 20px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
-.it .ic{width:88px;height:88px;flex:none;border-radius:22px;background:#f1edda;display:grid;
-  place-items:center;overflow:hidden;font-size:40px}
+.it{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  background:var(--pp-paper-pure);
+  border-radius:24px;
+  padding:14px 18px;
+  box-shadow:var(--pp-shadow-card), inset 0 0 0 2px rgba(255,250,217,.85);
+}
+.it .ic-frame{
+  flex:none;
+  padding:6px;
+  border-radius:20px;
+  background:var(--pp-paper-cream);
+  box-shadow:inset 0 0 0 1px rgba(185,174,134,.22);
+}
+.it .ic{
+  width:88px;
+  height:88px;
+  border-radius:15px;
+  background:var(--slot-bg, var(--pp-paper-base));
+  background-image:radial-gradient(circle at 50% 45%, rgba(255,255,255,.48) 0%, transparent 68%);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:4px;
+  font-size:40px;
+}
 .it .ic img{width:100%;height:100%;object-fit:contain}
 .it .bd{flex:1;min-width:0}
-.it .nm{font-size:30px;font-weight:900;color:#4f4438;line-height:1.3;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
-.it .sub{font-size:22px;font-weight:700;color:#8b8069;line-height:1.45;margin-top:4px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
-.it .qdot{width:20px;height:20px;flex:none;border-radius:50%;display:inline-block}
+.it .nm{
+  font-size:31px;
+  font-weight:700;
+  color:var(--pp-ink-1);
+  line-height:1.3;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.it .sub{
+  font-size:24px;
+  font-weight:600;
+  color:var(--pp-ink-3);
+  line-height:1.4;
+  margin-top:6px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.it .qdot{
+  width:16px;
+  height:16px;
+  flex:none;
+  border-radius:50%;
+  display:inline-block;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.45);
+}
+.list-pager{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 22px;
+  border-radius:var(--pp-r-pill);
+  background:var(--pp-paper-base);
+  color:var(--pp-ink-2);
+  font-size:23px;
+  font-weight:700;
+}
+.list-pager .cmd{
+  padding:4px 16px;
+  border-radius:var(--pp-r-pill);
+  background:var(--pp-charcoal);
+  color:var(--pp-gold);
+  font-size:22px;
+  font-weight:700;
+}
 `
 
 function safeImage(url) {
@@ -148,8 +289,8 @@ function renderCrossbreedRows(list) {
   return list
     .map((c) => {
       const q = qualityInfo(c.grade)
-      const bg = q?.color || "#9a9a9a"
-      const fg = q?.fg || "#fff"
+      const bg = q?.color || "#908d80"
+      const fg = q?.fg || "#faf8ea"
       return `<div class="cb-row">
         <span class="cb-p">${esc(c.parent1 || "—")}</span>
         <span class="cb-op">+</span>
@@ -176,52 +317,58 @@ export function codexDetail(type, entry, extra = {}) {
     .join("")
 
   const ingHtml = type === "recipe" && Array.isArray(entry.ingredients)
-    ? `<div class="panel deco"><div class="sec-title">所需食材</div><div class="ing">${entry.ingredients
+    ? `<div class="panel"><div class="sec-title">所需食材</div><div class="ing">${entry.ingredients
         .map((i) => {
           const q = qualityInfo(i.quality)
-          const bg = q?.color || "#9a9a9a"
-          const fg = q?.fg || "#fff"
-          const shadow = fg === "#fff" ? "text-shadow:0 1px 1px rgba(0,0,0,.12)" : "text-shadow:none"
-          return `<span class="it" style="background:${bg};color:${fg};${shadow}">${esc((i.names || []).join(" / ") || "—")}</span>`
+          const bg = q?.color || "#908d80"
+          const fg = q?.fg || "#faf8ea"
+          const shadow = fg === "#faf8ea" ? "text-shadow:0 1px 1px rgba(53,46,42,.14)" : "text-shadow:none"
+          return `<span class="it" style="background:${bg};color:${fg};${shadow}"><span class="qpip"></span>${esc((i.names || []).join(" / ") || "—")}</span>`
         }).join("")}</div></div>`
     : ""
   const cropHtml = type === "crop" && Array.isArray(entry.varieties)
-    ? `<div class="panel deco"><div class="sec-title">作物品种</div><div class="ing">${entry.varieties
+    ? `<div class="panel"><div class="sec-title">作物品种</div><div class="ing">${entry.varieties
         .map((v) => {
           const q = qualityInfo(v.quality)
-          const style = q ? `background:${q.color};color:${q.fg}` : "background:#9a9a9a;color:#fff"
-          return `<span class="it" style="${style}">${esc(v.name || v.variant || "—")}</span>`
+          const style = q ? `background:${q.color};color:${q.fg}` : "background:#908d80;color:#faf8ea"
+          return `<span class="it" style="${style}"><span class="qpip"></span>${esc(v.name || v.variant || "—")}</span>`
         }).join("")}</div></div>`
     : ""
 
   const cbFrom = type === "flower" ? (extra.crossbreeds?.from || []) : []
   const cbInto = type === "flower" ? (extra.crossbreeds?.into || []) : []
   const cbFromHtml = cbFrom.length
-    ? `<div class="panel deco"><div class="sec-title">杂交培育</div><div class="cb-list">${renderCrossbreedRows(cbFrom)}</div></div>`
+    ? `<div class="panel"><div class="sec-title">杂交培育</div><div class="cb-list">${renderCrossbreedRows(cbFrom)}</div></div>`
     : ""
   const cbIntoHtml = cbInto.length
-    ? `<div class="panel deco"><div class="sec-title">可杂交出</div><div class="cb-list">${renderCrossbreedRows(cbInto.slice(0, 8))}</div>${cbInto.length > 8 ? `<div class="cb-more">等共 ${cbInto.length} 条路线</div>` : ""}</div>`
+    ? `<div class="panel"><div class="sec-title">可杂交出</div><div class="cb-list">${renderCrossbreedRows(cbInto.slice(0, 8))}</div>${cbInto.length > 8 ? `<div class="cb-more">等共 ${cbInto.length} 条路线</div>` : ""}</div>`
     : ""
 
   const desc = entry.description || normalVar?.description || ""
   const descHtml = desc
-    ? `<div class="panel deco"><div class="sec-title">图鉴描述</div><div class="prose">${paragraphs(desc)}</div></div>`
+    ? `<div class="panel"><div class="sec-title">图鉴描述</div><div class="prose">${paragraphs(desc)}</div></div>`
     : ""
   const introHtml = entry.intro_text
-    ? `<div class="panel deco"><div class="sec-title">友邻故事</div><div class="prose">${paragraphs(entry.intro_text)}</div></div>`
+    ? `<div class="panel"><div class="sec-title">友邻故事</div><div class="prose">${paragraphs(entry.intro_text)}</div></div>`
     : ""
 
   const heroRawQ = type === "recipe" ? entry.quality : (entry.quality || (type === "flower" ? entry.grade : null))
   const heroQ = qualityInfo(heroRawQ)
+  const slotBg = heroQ?.slot || "#e5e2d3"
 
   const body = `
   <div class="main">
-    <div class="hero deco">
-      <div class="inner deco">
-        <div class="art">${icon ? `<img src="${icon}" alt="">` : `<span class="ph">${meta.icon}</span>`}</div>
+    <div class="hero codex-hero">
+      <div class="inner">
+        <div class="art-frame" style="--slot-bg:${slotBg}">
+          <div class="art">${icon ? `<img src="${icon}" alt="">` : `<span class="ph">${meta.icon}</span>`}</div>
+        </div>
         <div class="txt">
-          <span class="kicker">${meta.icon} ${esc(kicker)}</span>
-          <h1>${esc(entry.name)}${heroQ ? (type === "recipe" ? `<span class="qdot" style="background:${heroQ.color}"></span>` : `<span class="q" style="background:${heroQ.color};color:${heroQ.fg}">${esc(heroQ.label)}</span>`) : ""}</h1>
+          <div class="meta-row">
+            <span class="kicker">${meta.icon} ${esc(kicker)}</span>
+            ${heroQ ? `<span class="qbadge" style="background:${heroQ.color};color:${heroQ.fg}"><span class="dot"></span>${esc(heroQ.label)}品质</span>` : ""}
+          </div>
+          <h1>${esc(entry.name)}</h1>
         </div>
       </div>
     </div>
@@ -234,7 +381,15 @@ export function codexDetail(type, entry, extra = {}) {
     ${introHtml}
   </div>`
 
-  return shell({ title: "星布谷地", small: meta.label, body, width: 1180, extraCss: DETAIL_CSS })
+  return shell({
+    title: "星布谷地",
+    small: meta.label,
+    side: heroQ ? `${heroQ.label}品质` : "",
+    scene: meta.scene,
+    body,
+    width: 1180,
+    extraCss: DETAIL_CSS
+  })
 }
 
 /** 列表卡 */
@@ -250,6 +405,7 @@ export function codexList({ title, subtitle = "", items = [], type = "catalog", 
     const icon = safeImage(it.icon || it.image || it.avatar || fallbackIcon)
     const qRaw = type === "flower" ? (it.quality || it.grade) : it.quality
     const q = qualityInfo(qRaw)
+    const slotBg = q?.slot || "#e5e2d3"
     let sub = ""
     if (type === "crop") {
       const vc = it.variantCount || it.varieties?.length
@@ -266,28 +422,42 @@ export function codexList({ title, subtitle = "", items = [], type = "catalog", 
     const dot = q ? `<span class="qdot" style="background:${q.color}"></span>` : ""
     const subHtml = dot || sub ? `<div class="sub">${dot}${esc(sub)}</div>` : ""
     return `<div class="it">
-      <div class="ic">${icon ? `<img src="${icon}" alt="">` : meta.icon}</div>
+      <div class="ic-frame" style="--slot-bg:${slotBg}"><div class="ic">${icon ? `<img src="${icon}" alt="">` : meta.icon}</div></div>
       <div class="bd"><div class="nm">${esc(it.name)}</div>${subHtml}</div>
     </div>`
   }).join("")
 
   const cmd = pageCmd === undefined ? `p${title}` : pageCmd
-  let pageTip = ""
+  let footerHtml = `共 ${items.length} 条`
   if (totalPages > 1 && cmd) {
-    pageTip = curPage < totalPages
-      ? ` · 发「${cmd} ${curPage + 1}」翻页`
-      : ` · 已是最后一页 · 发「${cmd} 1」回首页`
+    footerHtml = curPage < totalPages
+      ? `<span class="list-pager"><span>共 ${items.length} 条</span><span>·</span><span class="cmd">发「${esc(cmd)} ${curPage + 1}」翻页</span></span>`
+      : `<span class="list-pager"><span>共 ${items.length} 条</span><span>·</span><span class="cmd">已是最后一页 · 发「${esc(cmd)} 1」回首页</span></span>`
   }
+
+  const sideText = totalPages > 1 ? `第 ${curPage}/${totalPages} 页` : `共 ${items.length} 条`
 
   const body = `
   <div class="main">
-    <h1 class="page-title">${esc(title)}</h1>
-    <p class="page-sub">${esc(subtitle || `共 ${items.length} 条`)}${totalPages > 1 ? ` · 第 ${curPage}/${totalPages} 页` : ""}</p>
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">${esc(title)}</h1>
+        <p class="page-sub">${esc(subtitle || `共 ${items.length} 条`)}${totalPages > 1 ? ` · 第 ${curPage}/${totalPages} 页` : ""}</p>
+      </div>
+    </div>
     <div class="grid2">${rows || `<div class="kcard"><div class="n">没有数据</div></div>`}</div>
-    <div class="footnote">共 ${items.length} 条${pageTip}</div>
+    <div class="footnote">${footerHtml}</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: meta.label, body, width: 1180, extraCss: LIST_CSS })
+  return shell({
+    title: "星布谷地",
+    small: meta.label,
+    side: sideText,
+    scene: meta.scene,
+    body,
+    width: 1180,
+    extraCss: LIST_CSS
+  })
 }
 
 /** 纯文本详情（兜底） */

@@ -1,4 +1,5 @@
 import { esc } from "./theme.js"
+import { pluginFooter } from "./footer.js"
 
 /** 星球名片。522 宽，游戏内个人名片版式。 */
 
@@ -102,7 +103,8 @@ body{width:522px}
 .category-count .owned{color:var(--accent)}
 .progress-track{height:6px;background:#eee9d8;border-radius:9px;margin-top:9px;overflow:hidden}
 .progress-fill{height:100%;width:var(--progress);background:var(--accent);border-radius:9px;min-width:3px}
-.data-note{text-align:center;color:#9a9077;font-size:12px;font-weight:700;margin:26px 0 18px}
+.data-note{text-align:center;color:#9a9077;font-size:12px;font-weight:700;margin:22px 0 8px}
+.pp-profile-footer{margin:6px 8px 10px;padding-top:8px;border-top:1px dotted rgba(185,174,134,.45);text-align:center;font-size:11px;font-weight:600;color:#aba087;letter-spacing:.2px}
 @media (max-width:522px){body,.profile-page{width:522px}}
 `
 
@@ -200,6 +202,7 @@ export function renderProfileCardHtml(input = {}) {
     </section>
 
     <div class="data-note">图鉴数据可能存在更新延迟，请以游戏内实际显示为准哦~</div>
+    <div class="pp-profile-footer">✦ ${esc(pluginFooter())} ✦</div>
   </main>
 </div>
 </div></body></html>`
