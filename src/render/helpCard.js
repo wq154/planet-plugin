@@ -189,7 +189,7 @@ export function helpCardHtml({ sections = [], version = "0.0.0", statsRow = "", 
       </div>
     </div>
     <div class="help-grid">${secHtml}</div>
-    <div class="note">数据来自社区整理与米游社实时接口 · 发对应列表指令可翻页浏览全集</div>
+    <div class="note">数据来自社区整理与米游社接口</div>
   </div>`
 
   return shell({
