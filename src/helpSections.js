@@ -6,8 +6,9 @@ export const HELP_SECTIONS = [
     items: [
       { cmd: "p图鉴 <名>", desc: "跨图鉴查找" },
       { cmd: "p生物 <名>", desc: "栖息地 / 季节 / 天气" },
-      { cmd: "p物品 <名>", desc: "品质 / 获取方式" },
+      { cmd: "p物品 / p服饰 <名>", desc: "品质 / 穿搭 / 获取方式" },
       { cmd: "p花卉 <名>", desc: "杂交路线" },
+      { cmd: "p作物 <名>", desc: "品种 / 生长 / 种子获取" },
       { cmd: "p菜谱 <名>", desc: "详情 / 食材反查" },
       { cmd: "p友邻 <名>", desc: "档案 / 礼物 / 故事" }
     ]
@@ -43,6 +44,7 @@ export const HELP_SECTIONS = [
       { cmd: "p商店 [页码] [关键词]", desc: "全服商店 / 去重分页" },
       { cmd: "p我的商店", desc: "自己的市集数据" },
       { cmd: "p商店 识别", desc: "引用截图识别商品" },
+      { cmd: "p寄售 / p求购 [物品]", desc: "查看全服寄售 / 求购" },
       { cmd: "p排行", desc: "巨物体型排行；p社区活动 看活动" }
     ]
   },
@@ -51,7 +53,7 @@ export const HELP_SECTIONS = [
     icon: "📝",
     items: [
       { cmd: "p我的星空码", desc: "查看 / 获取访问码" },
-      { cmd: "p绑定星空码 <码>", desc: "手动绑定" },
+      { cmd: "p绑定 / p解绑星空码", desc: "手动绑定或解绑访问码" },
       { cmd: "p菜价 发布 ...", desc: "提交菜价，可一次多条" },
       { cmd: "p商店 发布 ...", desc: "提交商店商品" },
       { cmd: "p寄售 / p求购 发布", desc: "寄售 / 求购信息" },
