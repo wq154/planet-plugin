@@ -38,16 +38,17 @@ const CSS = `
 /* 双层奶油商店卡网格 */
 .shop-grid{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
 }
 .shop-item{
   position:relative;
+  min-width:0;
   display:flex;
   align-items:center;
-  gap:16px;
-  padding:16px 20px;
-  border-radius:24px;
+  gap:14px;
+  padding:14px 16px;
+  border-radius:22px;
   background:var(--pp-paper-pure);
   box-shadow:var(--pp-shadow-card), inset 0 0 0 2px rgba(255,250,217,.9);
 }
@@ -69,21 +70,21 @@ const CSS = `
 }
 .shop-item .ic-frame{
   flex:none;
-  padding:6px;
-  border-radius:20px;
+  padding:5px;
+  border-radius:18px;
   background:var(--pp-paper-cream);
   box-shadow:inset 0 0 0 1px rgba(185,174,134,.22);
 }
 .shop-item .ic{
-  width:82px;
-  height:82px;
-  border-radius:14px;
+  width:74px;
+  height:74px;
+  border-radius:13px;
   background:var(--pp-paper-base);
   display:grid;
   place-items:center;
   overflow:hidden;
-  padding:5px;
-  font-size:38px;
+  padding:4px;
+  font-size:34px;
 }
 .shop-item.is-top .ic{
   background:var(--pp-rarity-gold-bg);
@@ -91,45 +92,47 @@ const CSS = `
 .shop-item .ic img{width:100%;height:100%;object-fit:contain}
 .shop-item .bd{flex:1;min-width:0}
 .shop-item .nm{
-  font-size:30px;
+  font-size:27px;
   font-weight:700;
   color:var(--pp-ink-1);
-  white-space:nowrap;
+  line-height:1.28;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
   overflow:hidden;
-  text-overflow:ellipsis;
 }
 .shop-item .meta{
-  margin-top:6px;
+  margin-top:5px;
   display:flex;
   align-items:center;
   gap:8px;
 }
 .shop-item .cnt-tag{
   display:inline-block;
-  font-size:21px;
+  font-size:20px;
   font-weight:700;
   color:var(--pp-ink-2);
   background:var(--pp-paper-base);
   border-radius:var(--pp-r-pill);
-  padding:4px 13px;
+  padding:3px 12px;
   font-variant-numeric:tabular-nums;
 }
 .price-bar{
   flex:none;
   display:inline-flex;
   align-items:center;
-  gap:9px;
-  padding:10px 20px;
+  gap:8px;
+  padding:9px 18px;
   border-radius:var(--pp-r-pill);
   background:var(--pp-charcoal);
   color:var(--pp-ink-on-dark);
-  font-size:29px;
+  font-size:27px;
   font-weight:800;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
 .price-bar small{
-  font-size:19px;
+  font-size:18px;
   font-weight:600;
   color:rgba(250,248,234,.75);
   margin-left:1px;
@@ -175,7 +178,7 @@ function renderShopItems(list, { highlightTop = false, unit = "碎钱", fallback
           <div class="nm">${esc(item.name)}</div>
           ${item.count != null && item.count > 0 ? `<div class="meta"><span class="cnt-tag">×${esc(String(item.count))}</span></div>` : ""}
         </div>
-        <div class="price-bar">${suiqianIcon("30px")}<span>${esc(String(item.price))}</span><small>${esc(unit)}</small></div>
+        <div class="price-bar">${suiqianIcon("28px")}<span>${esc(String(item.price))}</span></div>
       </div>`
     })
     .join("")

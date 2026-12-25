@@ -455,7 +455,7 @@ body{letter-spacing:.2px}
 .row .sub{font-size:24px;font-weight:500;color:var(--pp-ink-3);line-height:1.45;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ── 网格 ── */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 
 /* ── 页标题 / 脚注 / 统一署名 ── */
 .page-head{
