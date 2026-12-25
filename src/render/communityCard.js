@@ -1,53 +1,113 @@
-import { shell, esc } from "./theme.js"
+import { shell, esc, suiqianIcon } from "./theme.js"
 import { siteUrl } from "../site/api.js"
 
-/** 星谷社区卡片：菜价 / 商店 / 排行 / 活动 */
+/** 星谷社区卡片：菜价 / 商店 / 排行 / 活动（基于新设计语言统一换装） */
 
 const CSS = `
-.hero{border-radius:var(--r-xl);background:linear-gradient(145deg,var(--panel-1) 0%,var(--panel-2) 100%);
-  padding:26px 24px 22px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.12);position:relative;overflow:hidden;
-  margin-bottom:24px}
-.hero:before{content:"";position:absolute;inset:18px;border-radius:calc(var(--r-xl) - 20px);
-  background:rgba(255,249,211,.19);pointer-events:none}
-.hero:after{content:"";position:absolute;right:-24px;top:-28px;width:320px;height:280px;
-  background:radial-gradient(ellipse at center,rgba(255,255,255,.26),transparent 68%);
-  transform:rotate(-18deg);pointer-events:none}
-.hero .inner{border-radius:var(--r-lg);background:linear-gradient(100deg,#e7dfad 0%,#e9e1b2 70%,#d9d69c 100%);
-  position:relative;overflow:hidden;padding:24px 28px}
-.hero .inner:after{content:"";position:absolute;right:-14px;top:-16px;width:280px;height:250px;
-  background:radial-gradient(ellipse at center,rgba(255,255,255,.23),transparent 68%);transform:rotate(-18deg)}
-.hero .t{font-size:46px;font-weight:900;color:#4f4438;position:relative;z-index:1;line-height:1.25}
-.hero .s{font-size:24px;font-weight:700;color:#6b5d4b;margin-top:10px;position:relative;z-index:1;line-height:1.6}
-
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.pcell{background:var(--cream);border-radius:var(--r-md);padding:20px 22px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
-.pcell .nm{font-size:32px;font-weight:900;color:#4f4438;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pcell .vl{font-size:44px;font-weight:900;color:#c6a12f;line-height:1.15;margin-top:6px}
-.pcell .vl small{font-size:22px;color:#8b8069;font-weight:700;margin-left:4px}
-.pcell .sub{font-size:20px;font-weight:700;color:#9a9077;margin-top:6px}
+.pcell{
+  background:var(--pp-paper-pure);
+  border-radius:var(--pp-r-md);
+  padding:20px 22px;
+  box-shadow:var(--pp-shadow-card), inset 0 0 0 2px rgba(255,250,217,.88);
+}
+.pcell .nm{
+  font-size:30px;
+  font-weight:700;
+  color:var(--pp-ink-1);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pcell .vl{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:12px;
+  padding:8px 18px;
+  border-radius:var(--pp-r-pill);
+  background:var(--pp-charcoal);
+  color:var(--pp-ink-on-dark);
+  font-size:30px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  line-height:1.15;
+}
+.pcell .vl .coin{color:var(--pp-gold);font-size:21px}
+.pcell .vl small{font-size:18px;color:rgba(250,248,234,.75);font-weight:600;margin-left:2px}
+.pcell .sub{font-size:20px;font-weight:600;color:var(--pp-ink-3);margin-top:10px;font-variant-numeric:tabular-nums}
 
-.row{display:flex;gap:20px;align-items:center;background:var(--cream);border-radius:var(--r-md);
-  padding:18px 22px;margin-bottom:14px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
-.row .code{flex:0 0 220px;font-size:28px;font-weight:900;color:#3f5a2c;background:#eef2da;
-  border-radius:18px;padding:10px 16px;letter-spacing:1px;text-align:center;white-space:nowrap;overflow:hidden}
-.row .bd{flex:1;min-width:0}
-.row .nm{font-size:30px;font-weight:900;color:#4f4438;line-height:1.35}
-.row .sub{font-size:22px;font-weight:700;color:#8b8069;margin-top:4px;line-height:1.5}
-.row .side{flex:none;font-size:24px;font-weight:900;color:#c6a12f;text-align:right;white-space:nowrap}
+.crow-item{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  background:var(--pp-paper-pure);
+  border-radius:var(--pp-r-md);
+  padding:18px 22px;
+  margin-bottom:14px;
+  box-shadow:var(--pp-shadow-card), inset 0 0 0 2px rgba(255,250,217,.85);
+}
+.crow-item .code{
+  flex:0 0 240px;
+  font-size:27px;
+  font-weight:800;
+  color:var(--pp-gold);
+  background:var(--pp-charcoal);
+  border-radius:16px;
+  padding:10px 16px;
+  letter-spacing:1.2px;
+  text-align:center;
+  white-space:nowrap;
+  overflow:hidden;
+  font-variant-numeric:tabular-nums;
+}
+.crow-item .bd{flex:1;min-width:0}
+.crow-item .nm{font-size:29px;font-weight:700;color:var(--pp-ink-1);line-height:1.35}
+.crow-item .sub{font-size:23px;font-weight:500;color:var(--pp-ink-3);margin-top:6px;line-height:1.5}
 
-.rankline{display:flex;gap:18px;align-items:baseline;padding:16px 0;
-  border-bottom:2px dotted rgba(185,174,134,.32);font-size:26px}
+.rankline{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  padding:16px 0;
+  border-bottom:2px dotted var(--pp-divider-dot);
+  font-size:28px;
+}
 .rankline:last-child{border-bottom:none}
-.rankline .no{flex:0 0 56px;font-size:28px;font-weight:900;color:#c6a12f}
-.rankline .nm{flex:1;font-weight:800;color:#4f4438}
-.rankline .vl{flex:none;font-weight:900;color:#3f5a2c}
-.rankline .who{flex:0 0 160px;text-align:right;font-size:21px;color:#9a9077;font-weight:700}
+.rankline .no{
+  width:44px;
+  height:44px;
+  flex:none;
+  border-radius:50%;
+  background:var(--pp-paper-base);
+  color:var(--pp-ink-2);
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.rankline.top1 .no{background:var(--pp-gold);color:var(--pp-ink-1)}
+.rankline.top2 .no{background:var(--pp-charcoal);color:var(--pp-gold)}
+.rankline .nm{flex:1;font-weight:700;color:var(--pp-ink-1)}
+.rankline .vl{
+  flex:none;
+  font-weight:800;
+  color:var(--pp-ink-1);
+  background:var(--pp-paper-base);
+  padding:6px 16px;
+  border-radius:var(--pp-r-pill);
+  font-variant-numeric:tabular-nums;
+}
+.rankline .who{flex:0 0 180px;text-align:right;font-size:22px;color:var(--pp-ink-3);font-weight:600}
 `
 
 function hero(title, sub) {
-  return `<div class="hero deco"><div class="inner deco">
-    <div class="t">${esc(title)}</div>
-    <div class="s">${esc(sub)}</div>
+  return `<div class="hero"><div class="inner">
+    <div>
+      <div class="t">${esc(title)}</div>
+      <div class="s">${esc(sub)}</div>
+    </div>
   </div></div>`
 }
 
@@ -87,7 +147,7 @@ export function priceCard(items = []) {
     .map(
       (r) => `<div class="pcell">
       <div class="nm">${esc(r.name)}</div>
-      <div class="vl">${r.val}<small>星币</small></div>
+      <div class="vl">${suiqianIcon("30px")}<span>${r.val}</span><small>碎钱</small></div>
       <div class="sub">${esc(fmtTime(r.at)) || "—"}</div>
     </div>`
     )
@@ -100,7 +160,15 @@ export function priceCard(items = []) {
     <div class="footnote">菜价由玩家手动提交，实际价格以游戏内为准</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: "菜价", body, width: 1180, extraCss: CSS })
+  return shell({
+    title: "星布谷地",
+    small: "菜价",
+    side: `共 ${rows.length} 种`,
+    scene: "market",
+    body,
+    width: 1180,
+    extraCss: CSS
+  })
 }
 
 /** 商店：按星空码分组 */
@@ -122,7 +190,7 @@ export function shopCard(items = []) {
         })
         .join("、")
       const kinds = [...new Set(g.items.map((i) => i.catalog_category).filter(Boolean))].join("/")
-      return `<div class="row">
+      return `<div class="crow-item">
       <div class="code">${esc(g.code)}</div>
       <div class="bd">
         <div class="nm">${names}</div>
@@ -139,7 +207,15 @@ export function shopCard(items = []) {
     <div class="footnote">商品由玩家发布，交易请在游戏内完成</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: "商店", body, width: 1180, extraCss: CSS })
+  return shell({
+    title: "星布谷地",
+    small: "商店",
+    side: `${groups.size} 个星空码`,
+    scene: "market",
+    body,
+    width: 1180,
+    extraCss: CSS
+  })
 }
 
 /** 巨物排行 */
@@ -152,7 +228,8 @@ export function rankCard(groups = []) {
         .slice(0, 5)
         .map((it, i) => {
           const unit = it.unit || ""
-          return `<div class="rankline">
+          const cls = i === 0 ? " top1" : i === 1 ? " top2" : ""
+          return `<div class="rankline${cls}">
           <span class="no">${i + 1}</span>
           <span class="nm">${esc(it.related_name || it.title || "?")}</span>
           <span class="vl">${esc(String(it.related_value ?? "—"))}${esc(unit)}</span>
@@ -160,7 +237,7 @@ export function rankCard(groups = []) {
         </div>`
         })
         .join("")
-      return `<div class="panel deco"><div class="sec-title">${esc(g.category || "排行")}</div>${lines}</div>`
+      return `<div class="panel"><div class="sec-title">${esc(g.category || "排行")}</div>${lines}</div>`
     })
     .filter(Boolean)
     .join("")
@@ -171,14 +248,21 @@ export function rankCard(groups = []) {
     ${blocks || `<div class="kcard"><div class="n">暂时没有排行数据</div></div>`}
   </div>`
 
-  return shell({ title: "星布谷地", small: "排行", body, width: 1180, extraCss: CSS })
+  return shell({
+    title: "星布谷地",
+    small: "排行",
+    scene: "forest",
+    body,
+    width: 1180,
+    extraCss: CSS
+  })
 }
 
 /** 社区活动 */
 export function activityCard(items = []) {
   const rows = items
     .map(
-      (it) => `<div class="row">
+      (it) => `<div class="crow-item">
       <div class="bd">
         <div class="nm">${esc(it.title || "未命名活动")}</div>
         <div class="sub">${esc(it.start_time || "")}${it.end_time ? ` ~ ${esc(it.end_time)}` : ""}${it.organizer ? ` · 主办 ${esc(it.organizer)}` : ""}</div>
@@ -195,14 +279,22 @@ export function activityCard(items = []) {
     <div class="footnote">活动由玩家或社群组织，与官方无关</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: "活动", body, width: 1180, extraCss: CSS })
+  return shell({
+    title: "星布谷地",
+    small: "活动",
+    side: `共 ${items.length} 项`,
+    scene: "order",
+    body,
+    width: 1180,
+    extraCss: CSS
+  })
 }
 
 /** 纯文本兜底 */
 export function communityText(kind, data) {
   if (kind === "price") {
     const lines = ["【今日菜价】"]
-    for (const it of data) lines.push(`${it.name}　${it.val} 星币`)
+    for (const it of data) lines.push(`${it.name}　${it.val} 碎钱`)
     return lines.join("\n")
   }
   if (kind === "shop") {
@@ -226,7 +318,6 @@ export function communityText(kind, data) {
 
 export { siteUrl }
 
-
 /** 各作物最高价前 N 的星空码（表格，星空码可长按复制） */
 export function priceRankCard(groups = [], topN = 5) {
   const blocks = groups
@@ -234,16 +325,19 @@ export function priceRankCard(groups = [], topN = 5) {
       const rows = g.rows
         .slice(0, topN)
         .map(
-          (r, i) => `<div class="crow">
+          (r, i) => `<div class="crow${i === 0 ? " is-first" : ""}">
         <span class="no">${i + 1}</span>
         <span class="code">${esc(r.starCode)}</span>
-        <span class="pr">${r.price}<small>星币</small></span>
+        <span class="pr">${suiqianIcon("28px")}<span>${r.price}</span><small>碎钱</small></span>
       </div>`
         )
         .join("")
-      const tie = g.maxCount > 1 ? `　${g.maxCount} 人并列，取最新` : ""
+      const tie = g.maxCount > 1 ? ` · ${g.maxCount} 人并列，取最新` : ""
       return `<div class="pcard">
-      <div class="phead">${esc(g.crop)}<span class="pmeta">最高 ${g.maxPrice} 星币${esc(tie)}</span></div>
+      <div class="phead">
+        <span>${esc(g.crop)}</span>
+        <span class="pmeta">最高 ${g.maxPrice} 碎钱${esc(tie)}</span>
+      </div>
       ${rows}
     </div>`
     })
@@ -257,30 +351,88 @@ export function priceRankCard(groups = [], topN = 5) {
     <div class="footnote">数据来自星谷社区玩家提交，价格以游戏内为准</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: "菜价榜", body, width: 1180, extraCss: CSS + RANK_CSS })
+  return shell({
+    title: "星布谷地",
+    small: "菜价榜",
+    side: `共 ${groups.length} 种`,
+    scene: "market",
+    body,
+    width: 1180,
+    extraCss: CSS + RANK_CSS
+  })
 }
 
 const RANK_CSS = `
-.pcard{background:var(--cream);border-radius:var(--r-md);padding:12px 22px 4px;
-  box-shadow:0 3px 10px rgba(112,94,53,.05);margin-bottom:10px}
-.phead{display:flex;align-items:baseline;gap:14px;font-size:28px;font-weight:900;color:#4f4438;
-  padding-bottom:6px;border-bottom:3px dotted rgba(185,174,134,.35)}
-.pmeta{font-size:18px;font-weight:700;color:#9a9077}
-.crow{display:flex;gap:16px;align-items:center;padding:4px 0;
-  border-bottom:2px dotted rgba(185,174,134,.2)}
+.pcard{
+  background:var(--pp-paper-pure);
+  border-radius:var(--pp-r-lg);
+  padding:16px 24px 10px;
+  box-shadow:var(--pp-shadow-card);
+  margin-bottom:14px;
+}
+.phead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  font-size:30px;
+  font-weight:700;
+  color:var(--pp-ink-1);
+  padding:10px 18px;
+  border-radius:16px;
+  background:var(--pp-group-tan);
+  margin-bottom:8px;
+}
+.pmeta{font-size:21px;font-weight:600;color:var(--pp-ink-2);font-variant-numeric:tabular-nums}
+.crow{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  padding:10px 4px;
+  border-bottom:2px dotted var(--pp-divider-dot);
+}
 .crow:last-child{border-bottom:none}
-.crow .no{flex:0 0 38px;font-size:21px;font-weight:900;color:#c6a12f}
-.crow .code{flex:0 0 296px;font-size:27px;font-weight:900;color:#3f5a2c;background:#eef2da;
-  border-radius:14px;padding:4px 16px;letter-spacing:2px;text-align:center;white-space:nowrap}
-.crow .pr{flex:1;font-size:28px;font-weight:900;color:#4f4438;text-align:right;white-space:nowrap}
-.crow .pr small{font-size:17px;color:#8b8069;font-weight:700;margin-left:4px}
-.topbar{height:112px}
-.brand{font-size:36px}
-.hero{margin-bottom:14px;padding:16px 20px 12px}
-.hero .inner{padding:14px 22px}
-.hero .t{font-size:34px}
-.hero .s{font-size:20px;margin-top:4px}
-.main{padding:28px 34px 0}
+.crow .no{
+  width:38px;
+  height:38px;
+  flex:none;
+  border-radius:50%;
+  background:var(--pp-paper-base);
+  color:var(--pp-ink-2);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.crow.is-first .no{background:var(--pp-gold);color:var(--pp-ink-1)}
+.crow .code{
+  flex:0 0 320px;
+  font-size:27px;
+  font-weight:800;
+  color:var(--pp-gold);
+  background:var(--pp-charcoal);
+  border-radius:14px;
+  padding:6px 16px;
+  letter-spacing:2px;
+  text-align:center;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.crow .pr{
+  flex:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  font-size:30px;
+  font-weight:800;
+  color:var(--pp-ink-1);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.crow .pr .coin{color:var(--pp-ink-coin);font-size:22px}
+.crow .pr small{font-size:20px;color:var(--pp-ink-3);font-weight:600;margin-left:2px}
 `
 
 /** 商店 markdown，给官方 QQBot 用：星空码单独一格，商品列在下面 */
@@ -301,7 +453,7 @@ export function shopMarkdown(groups = [], maxCode = 8, maxItem = 8) {
   return md
 }
 
-/** 商店图片卡：顶部星空码表格，下面是带图标的商品 */
+/** 商店图片卡：左侧星空码，右侧带图标的商品网格 */
 export function shopGalleryCard(groups = [], { total = 0, pageTotal = 0, pageHint = "" } = {}) {
   const rows = groups
     .map((g) => {
@@ -313,12 +465,11 @@ export function shopGalleryCard(groups = [], { total = 0, pageTotal = 0, pageHin
       </div>`
         )
         .join("")
-      const more = ""
       return `<div class="srow">
       <div class="left">
         <div class="code">${esc(g.code)}</div>
         <div class="who">${esc(g.author || "匿名")}</div>
-        <div class="cnt">${g.items.length} 件</div>
+        <div class="cnt">${g.items.length} 件在售</div>
       </div>
       <div class="prods">${items}</div>
     </div>`
@@ -332,27 +483,87 @@ export function shopGalleryCard(groups = [], { total = 0, pageTotal = 0, pageHin
     <div class="footnote">${esc(pageHint || "数据来自星谷社区玩家提交，交易请在游戏内完成")}</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: "商店", body, width: 1180, extraCss: CSS + GALLERY_CSS })
+  return shell({
+    title: "星布谷地",
+    small: "商店",
+    side: `${total} 件在售`,
+    scene: "market",
+    body,
+    width: 1180,
+    extraCss: CSS + GALLERY_CSS
+  })
 }
 
 const GALLERY_CSS = `
-.srow{display:flex;gap:20px;align-items:flex-start;background:var(--cream);border-radius:var(--r-md);
-  padding:16px 20px;margin-bottom:14px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
-.srow .left{flex:0 0 210px;min-width:0;padding-top:4px}
-.srow .code{font-size:25px;font-weight:900;color:#3f5a2c;background:#eef2da;border-radius:14px;
-  padding:7px 12px;letter-spacing:2px;text-align:center;white-space:nowrap}
-.srow .who{font-size:22px;font-weight:800;color:#6b5d4b;margin-top:9px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.srow .cnt{font-size:20px;font-weight:700;color:#9a9077;margin-top:3px}
-.prods{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.srow{
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+  background:var(--pp-paper-pure);
+  border-radius:var(--pp-r-lg);
+  padding:18px 22px;
+  margin-bottom:14px;
+  box-shadow:var(--pp-shadow-card), inset 0 0 0 2px rgba(255,250,217,.85);
+}
+.srow .left{flex:0 0 220px;min-width:0;padding-top:2px}
+.srow .code{
+  font-size:25px;
+  font-weight:800;
+  color:var(--pp-gold);
+  background:var(--pp-charcoal);
+  border-radius:14px;
+  padding:9px 12px;
+  letter-spacing:1.8px;
+  text-align:center;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.srow .who{
+  font-size:23px;
+  font-weight:700;
+  color:var(--pp-ink-1);
+  margin-top:10px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.srow .cnt{
+  display:inline-block;
+  margin-top:6px;
+  padding:3px 12px;
+  border-radius:var(--pp-r-pill);
+  background:var(--pp-paper-base);
+  font-size:19px;
+  font-weight:600;
+  color:var(--pp-ink-2);
+}
+.prods{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
 .item{text-align:center}
-.item .ic{width:100%;aspect-ratio:1;border-radius:16px;background:#f1edda;display:grid;
-  place-items:center;overflow:hidden;font-size:34px;box-shadow:inset 0 0 0 2px rgba(185,174,134,.25)}
+.item .ic{
+  width:100%;
+  aspect-ratio:1;
+  border-radius:16px;
+  background:var(--pp-paper-base);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:5px;
+  font-size:36px;
+  box-shadow:inset 0 0 0 2px rgba(255,250,217,.9), 0 1px 4px rgba(53,46,42,.06);
+}
 .item .ic img{width:100%;height:100%;object-fit:contain}
-.item .nm{font-size:15px;font-weight:800;color:#4f4438;line-height:1.24;margin-top:4px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.item .ct{display:inline-block;margin-left:3px;font-size:17px;color:#9a9077}
-.more{margin-top:8px;font-size:18px;font-weight:700;color:#b9ae86}
+.item .nm{
+  font-size:18px;
+  font-weight:700;
+  color:var(--pp-ink-1);
+  line-height:1.28;
+  margin-top:5px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.item .ct{display:inline-block;margin-left:3px;font-size:17px;color:var(--pp-ink-3)}
 `
 
 /** 商店纯文本，星空码独占一行 */
@@ -365,15 +576,16 @@ export function shopText(groups = []) {
   lines.push("", "数据来自星谷社区玩家提交，交易请在游戏内完成")
   return lines.join("\n")
 }
+
 /** 菜价榜纯文本，星空码独占一行 */
 export function priceRankText(groups = [], topN = 5) {
   const lines = ["【菜价榜】各作物报价最高的星空码", ""]
   for (const g of groups) {
     const tie = g.maxCount > 1 ? `（${g.maxCount} 人并列，取最新）` : ""
-    lines.push(`${g.crop}　最高 ${g.maxPrice} 星币${tie}`)
+    lines.push(`${g.crop}　最高 ${g.maxPrice} 碎钱${tie}`)
     g.rows.slice(0, topN).forEach((r, i) => {
       lines.push(`${i + 1}. ${r.starCode}`)
-      lines.push(`   ${r.price} 星币`)
+      lines.push(`   ${r.price} 碎钱`)
     })
     lines.push("")
   }
@@ -388,7 +600,7 @@ export function priceRankMarkdown(groups = [], topN = 5) {
   md += "# 各作物报价最高的星空码\n\n"
   for (const g of groups) {
     const tie = g.maxCount > 1 ? `（${g.maxCount} 人并列，取最新）` : ""
-    md += `**${g.crop}**　${g.maxPrice} 星币${tie}\n\n`
+    md += `**${g.crop}**　${g.maxPrice} 碎钱${tie}\n\n`
     for (const [i, r] of g.rows.slice(0, topN).entries()) {
       md += `${BT}${g.crop}${i + 1}\n${r.starCode}\n${BT}\n\n`
     }

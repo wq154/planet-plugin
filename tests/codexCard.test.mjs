@@ -8,6 +8,8 @@ import {
 } from "../src/codex/store.js"
 import { extraFields, mpReady } from "../src/maapetit/store.js"
 import { codexDetail, codexList, codexText } from "../src/render/codexCard.js"
+import { renderProfileCardHtml } from "../src/render/profileCard.js"
+import { pluginFooter } from "../src/render/footer.js"
 
 test("flower detail renders family, colors, area, and crossbreed routes", () => {
   const hit = findByType("flower", "奶桃冰凌花")
@@ -78,7 +80,7 @@ test("recipe detail uses readable dark foreground on white-quality ingredients",
   const hit = findByType("recipe", "天然沙拉")
   assert.ok(hit)
   const html = codexDetail("recipe", hit.entry, extraFields("recipe", hit.entry))
-  assert.match(html, /background:#d8d2c0;color:#4f4438;text-shadow:none/)
+  assert.match(html, /background:#d1cfc2;color:#5a4732;text-shadow:none/)
 })
 
 test("codexText uses Chinese labels, MaaPetit extra fields, and crossbreed routes", () => {
@@ -129,4 +131,14 @@ test("recipe search handles nameless entries safely for both name and ingredient
   })
   assert.equal((html.match(/class="it"/g) || []).length, byIng.length)
   assert.doesNotMatch(html, /翻页/)
+})
+
+test("all rendered cards include unified plugin footer", () => {
+  const footer = pluginFooter()
+  assert.match(footer, /^Created By .+ & planet-plugin v\d+\.\d+\.\d+/)
+  const escapedFooter = footer.replace(/&/g, "&amp;")
+  const listHtml = codexList({ title: "作物列表", items: listBy("crop"), type: "crop" })
+  assert.ok(listHtml.includes(escapedFooter))
+  const profileHtml = renderProfileCardHtml({ playerName: "测试玩家", uid: "12345" })
+  assert.ok(profileHtml.includes(escapedFooter))
 })

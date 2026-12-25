@@ -1,44 +1,146 @@
-import { shell, esc } from "./theme.js"
+import { shell, esc, suiqianIcon } from "./theme.js"
 
 /**
  * 官方市集卡片
- * 表格样式，与兑换码卡一致：左侧名称，右侧数值。
  */
 
 const CSS = `
-.hero{border-radius:var(--r-xl);background:linear-gradient(145deg,var(--panel-1) 0%,var(--panel-2) 100%);
-  padding:26px 24px 22px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.12);position:relative;overflow:hidden;
-  margin-bottom:24px}
-.hero:before{content:"";position:absolute;inset:18px;border-radius:calc(var(--r-xl) - 20px);
-  background:rgba(255,249,211,.19);pointer-events:none}
-.hero:after{content:"";position:absolute;right:-24px;top:-28px;width:320px;height:280px;
-  background:radial-gradient(ellipse at center,rgba(255,255,255,.26),transparent 68%);
-  transform:rotate(-18deg);pointer-events:none}
-.hero .inner{border-radius:var(--r-lg);background:linear-gradient(100deg,#e7dfad 0%,#e9e1b2 70%,#d9d69c 100%);
-  position:relative;overflow:hidden;padding:24px 28px;display:flex;gap:24px;align-items:center}
-.hero .inner:after{content:"";position:absolute;right:-14px;top:-16px;width:280px;height:250px;
-  background:radial-gradient(ellipse at center,rgba(255,255,255,.23),transparent 68%);transform:rotate(-18deg)}
-.hero .ava{width:110px;height:110px;flex:none;border-radius:50%;overflow:hidden;background:#f5d7b0;
-  box-shadow:0 0 0 5px rgba(255,245,217,.9);position:relative;z-index:1}
-.hero .ava img{width:100%;height:100%;object-fit:cover}
-.hero .txt{flex:1;min-width:0;position:relative;z-index:1}
-.hero .t{font-size:46px;font-weight:900;color:#4f4438;line-height:1.25}
-.hero .s{font-size:24px;font-weight:700;color:#6b5d4b;margin-top:8px;line-height:1.6}
+.mk-hero .ava{
+  width:96px;
+  height:96px;
+  flex:none;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--pp-rarity-gold-bg);
+  box-shadow:0 0 0 4px var(--pp-gold);
+}
+.mk-hero .ava img{width:100%;height:100%;object-fit:cover}
+.mk-hero .txt{flex:1;min-width:0}
+.mk-hero .code-pill{
+  flex:none;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-end;
+  padding:14px 22px;
+  border-radius:20px;
+  background:var(--pp-charcoal);
+  color:var(--pp-ink-on-dark);
+}
+.mk-hero .code-lbl{font-size:18px;font-weight:600;color:var(--pp-gold)}
+.mk-hero .code-val{
+  margin-top:4px;
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:1px;
+  font-variant-numeric:tabular-nums;
+}
 
-.tbl{background:var(--cream);border-radius:var(--r-lg);padding:10px 30px;
-  box-shadow:0 3px 10px rgba(112,94,53,.05)}
-.trow{display:flex;gap:24px;align-items:center;padding:20px 0;
-  border-bottom:2px dotted rgba(185,174,134,.32)}
-.trow:last-child{border-bottom:none}
-.trow .ic{width:64px;height:64px;flex:none;border-radius:16px;background:#f1edda;display:grid;
-  place-items:center;overflow:hidden;font-size:30px}
-.trow .ic img{width:100%;height:100%;object-fit:contain}
-.trow .nm{flex:1;font-size:32px;font-weight:900;color:#4f4438;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
-.trow .vl{flex:none;font-size:36px;font-weight:900;color:#c6a12f;text-align:right;white-space:nowrap}
-.trow .vl small{font-size:22px;color:#8b8069;font-weight:700;margin-left:4px}
-.trow .tag{flex:none;font-size:22px;font-weight:800;color:#8b8069;background:var(--cream-2);
-  border-radius:16px;padding:6px 14px}
+/* 双层奶油商店卡网格 */
+.shop-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.shop-item{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px 20px;
+  border-radius:24px;
+  background:var(--pp-paper-pure);
+  box-shadow:var(--pp-shadow-card), inset 0 0 0 2px rgba(255,250,217,.9);
+}
+.shop-item.is-top{
+  background:linear-gradient(135deg, #fffdf0 0%, #fff6d2 100%);
+  box-shadow:0 6px 20px rgba(211,166,60,.16), 0 0 0 3px var(--pp-gold);
+}
+.shop-item .top-tag{
+  position:absolute;
+  top:-13px;
+  right:18px;
+  padding:4px 14px;
+  border-radius:var(--pp-r-pill);
+  background:var(--pp-gold);
+  color:var(--pp-ink-1);
+  font-size:19px;
+  font-weight:800;
+  box-shadow:0 2px 6px rgba(53,46,42,.1);
+}
+.shop-item .ic-frame{
+  flex:none;
+  padding:6px;
+  border-radius:20px;
+  background:var(--pp-paper-cream);
+  box-shadow:inset 0 0 0 1px rgba(185,174,134,.22);
+}
+.shop-item .ic{
+  width:82px;
+  height:82px;
+  border-radius:14px;
+  background:var(--pp-paper-base);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:5px;
+  font-size:38px;
+}
+.shop-item.is-top .ic{
+  background:var(--pp-rarity-gold-bg);
+}
+.shop-item .ic img{width:100%;height:100%;object-fit:contain}
+.shop-item .bd{flex:1;min-width:0}
+.shop-item .nm{
+  font-size:30px;
+  font-weight:700;
+  color:var(--pp-ink-1);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.shop-item .meta{
+  margin-top:6px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.shop-item .cnt-tag{
+  display:inline-block;
+  font-size:21px;
+  font-weight:700;
+  color:var(--pp-ink-2);
+  background:var(--pp-paper-base);
+  border-radius:var(--pp-r-pill);
+  padding:4px 13px;
+  font-variant-numeric:tabular-nums;
+}
+.price-bar{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 20px;
+  border-radius:var(--pp-r-pill);
+  background:var(--pp-charcoal);
+  color:var(--pp-ink-on-dark);
+  font-size:29px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.price-bar small{
+  font-size:19px;
+  font-weight:600;
+  color:rgba(250,248,234,.75);
+  margin-left:1px;
+}
+.shop-item.is-top .price-bar{
+  box-shadow:0 3px 10px rgba(53,46,42,.18);
+}
+
+.mk-section{
+  margin-top:22px;
+}
 `
 
 const fmtRemain = (sec) => {
@@ -49,81 +151,87 @@ const fmtRemain = (sec) => {
   return h > 0 ? `${h} 小时 ${m} 分后刷新` : `${m} 分钟后刷新`
 }
 
-function hero(avatar, title, sub) {
-  return `<div class="hero deco"><div class="inner deco">
+function hero(avatar, title, sub, visitCode = "") {
+  return `<div class="hero mk-hero"><div class="inner">
     ${avatar ? `<div class="ava"><img src="${esc(avatar)}" alt=""></div>` : ""}
     <div class="txt">
       <div class="t">${esc(title)}</div>
       <div class="s">${esc(sub)}</div>
     </div>
+    ${visitCode ? `<div class="code-pill"><span class="code-lbl">星空访问码</span><span class="code-val">${esc(visitCode)}</span></div>` : ""}
   </div></div>`
 }
 
 const safeImg = (u) => (/^(https?:\/\/|file:\/\/)/i.test(String(u || "")) ? esc(u) : "")
 
-/** 官方菜价（表格） */
-export function marketPriceCard(home) {
-  const { player, crops = [], countdown = {}, visitCode = "" } = home
-  const rows = crops
-    .slice()
-    .sort((a, b) => b.price - a.price)
-    .map(
-      (c) => `<div class="trow">
-      <div class="ic">${safeImg(c.icon) ? `<img src="${safeImg(c.icon)}" alt="">` : "🌾"}</div>
-      <div class="nm">${esc(c.name)}</div>
-      <div class="vl">${c.price}<small>星币</small></div>
-    </div>`
-    )
+function renderShopItems(list, { highlightTop = false, unit = "碎钱", fallbackIcon = "🌾" } = {}) {
+  return list
+    .map((item, idx) => {
+      const isTop = highlightTop && idx === 0 && list.length > 1
+      return `<div class="shop-item${isTop ? " is-top" : ""}">
+        ${isTop ? `<span class="top-tag">✦ 今日最高</span>` : ""}
+        <div class="ic-frame"><div class="ic">${safeImg(item.icon) ? `<img src="${safeImg(item.icon)}" alt="">` : fallbackIcon}</div></div>
+        <div class="bd">
+          <div class="nm">${esc(item.name)}</div>
+          ${item.count != null && item.count > 0 ? `<div class="meta"><span class="cnt-tag">×${esc(String(item.count))}</span></div>` : ""}
+        </div>
+        <div class="price-bar">${suiqianIcon("30px")}<span>${esc(String(item.price))}</span><small>${esc(unit)}</small></div>
+      </div>`
+    })
     .join("")
-
-  const sub = [
-    "官方市集实时数据",
-    fmtRemain(countdown.crop),
-    visitCode ? `访问码 ${visitCode}` : ""
-  ]
-    .filter(Boolean)
-    .join(" · ")
-
-  const body = `
-  <div class="main">
-    ${hero(player?.avatar_url, "今日菜价", sub)}
-    <div class="tbl">${rows || `<div class="trow"><div class="nm">今天还没上架作物</div></div>`}</div>
-    <div class="footnote">数据来自游戏内好星友市集，与游戏实时一致</div>
-  </div>`
-
-  return shell({ title: "星布谷地", small: "菜价", body, width: 1180, extraCss: CSS })
 }
 
-/** 官方商店（表格） */
-export function marketShopCard(home) {
-  const { player, goods = [], countdown = {}, visitCode = "" } = home
-  const rows = goods
-    .map(
-      (g) => `<div class="trow">
-      <div class="ic">${safeImg(g.icon) ? `<img src="${safeImg(g.icon)}" alt="">` : "📦"}</div>
-      <div class="nm">${esc(g.name)}</div>
-      ${g.count != null ? `<div class="tag">×${esc(String(g.count))}</div>` : ""}
-      <div class="vl">${g.price}<small>星币</small></div>
-    </div>`
-    )
-    .join("")
-
-  const sub = [
-    "官方市集实时数据",
-    fmtRemain(countdown.goods),
-    visitCode ? `访问码 ${visitCode}` : ""
-  ]
+/** 官方菜价 */
+export function marketPriceCard(home) {
+  const { player, crops = [], countdown = {}, visitCode = "" } = home
+  const sorted = crops.slice().sort((a, b) => b.price - a.price)
+  const remainText = fmtRemain(countdown.crop)
+  const sub = ["官方好星友市集实时菜价", player?.nickname ? `星球：${player.nickname}` : ""]
     .filter(Boolean)
     .join(" · ")
 
   const body = `
   <div class="main">
-    ${hero(player?.avatar_url, "格连商店", sub)}
-    <div class="tbl">${rows || `<div class="trow"><div class="nm">商店暂时没有商品</div></div>`}</div>
+    ${hero(player?.avatar_url, "今日菜价", sub, visitCode)}
+    ${sorted.length ? `<div class="shop-grid">${renderShopItems(sorted, { highlightTop: true, fallbackIcon: "🌾" })}</div>` : `<div class="kcard"><div class="n">今天还没上架作物</div></div>`}
     <div class="footnote">数据来自游戏内好星友市集，与游戏实时一致</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: "商店", body, width: 1180, extraCss: CSS })
+  return shell({
+    title: "星布谷地",
+    small: "菜价",
+    side: remainText || (visitCode ? `访问码 ${visitCode}` : ""),
+    scene: "market",
+    body,
+    width: 1180,
+    extraCss: CSS
+  })
+}
+
+/** 官方商店 */
+export function marketShopCard(home) {
+  const { player, goods = [], countdown = {}, visitCode = "" } = home
+  const remainText = fmtRemain(countdown.goods)
+  const sub = ["官方好星友市集实时库存", player?.nickname ? `星球：${player.nickname}` : ""]
+    .filter(Boolean)
+    .join(" · ")
+
+  const body = `
+  <div class="main">
+    ${hero(player?.avatar_url, "格连商店", sub, visitCode)}
+    ${goods.length ? `<div class="shop-grid">${renderShopItems(goods, { fallbackIcon: "📦" })}</div>` : `<div class="kcard"><div class="n">商店暂时没有商品</div></div>`}
+    <div class="footnote">数据来自游戏内好星友市集，与游戏实时一致</div>
+  </div>`
+
+  return shell({
+    title: "星布谷地",
+    small: "商店",
+    side: remainText || (visitCode ? `访问码 ${visitCode}` : ""),
+    scene: "market",
+    body,
+    width: 1180,
+    extraCss: CSS
+  })
 }
 
 /** 我自己的市集：访问码 + 菜价 / 种子 / 商品 */
@@ -137,30 +245,30 @@ export function myMarketCard(home) {
     return h > 0 ? `${h} 小时 ${m} 分` : `${m} 分钟`
   }
 
-  const block = (title, list, unit, tip) => {
-    const rows = list
-      .map(
-        (i) => `<div class="trow">
-      <div class="ic">${safeImg(i.icon) ? `<img src="${safeImg(i.icon)}" alt="">` : "🌾"}</div>
-      <div class="nm">${esc(i.name)}${i.count > 1 ? `<span class="tag">×${i.count}</span>` : ""}</div>
-      <div class="vl">${i.price}<small>${unit}</small></div>
+  const block = (title, list, unit, tip, opts = {}) => `
+    <div class="panel mk-section">
+      <div class="sec-title">${esc(title)}</div>
+      ${list.length ? `<div class="shop-grid">${renderShopItems(list, { unit, ...opts })}</div>` : `<div class="n" style="color:var(--pp-ink-3);font-size:24px;padding:8px 4px">${esc(tip)}</div>`}
     </div>`
-      )
-      .join("")
-    return `<div class="sec-title" style="margin-top:22px">${esc(title)}</div>
-    <div class="tbl">${rows || `<div class="trow"><div class="nm">${esc(tip)}</div></div>`}</div>`
-  }
 
   const body = `
   <div class="main">
-    ${hero(player?.avatar_url, player?.nickname || "我的市集", `访问码 ${visitCode || "—"}　UID ${player?.uid || "—"}`)}
-    ${block("菜价", crops, "星币", "今天还没上架作物")}
-    ${block("种子", seeds, "星币", "种子铺今天没货")}
-    ${block("商品", goods, "星币", "商品柜今天没货")}
-    <div class="footnote">菜价刷新倒计时 ${esc(remain(countdown.crop) || "—")}　商品 ${esc(remain(countdown.goods) || "—")}</div>
+    ${hero(player?.avatar_url, player?.nickname || "我的市集", `UID ${player?.uid || "—"} · 官方市集实时同步`, visitCode)}
+    ${block("菜价", crops.slice().sort((a, b) => b.price - a.price), "碎钱", "今天还没上架作物", { highlightTop: true, fallbackIcon: "🌾" })}
+    ${block("种子", seeds, "碎钱", "种子铺今天没货", { fallbackIcon: "🌱" })}
+    ${block("商品", goods, "碎钱", "商品柜今天没货", { fallbackIcon: "📦" })}
+    <div class="footnote">菜价刷新倒计时 ${esc(remain(countdown.crop) || "—")}　·　商品刷新 ${esc(remain(countdown.goods) || "—")}</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: "我的商店", body, width: 1180, extraCss: CSS })
+  return shell({
+    title: "星布谷地",
+    small: "我的商店",
+    side: remain(countdown.crop) ? `${remain(countdown.crop)}后刷新` : "",
+    scene: "market",
+    body,
+    width: 1180,
+    extraCss: CSS
+  })
 }
 
 /** 我的市集纯文本 */
@@ -170,7 +278,7 @@ export function myMarketText(home) {
   const put = (title, list, tip) => {
     lines.push(`${title}（${list.length}）`)
     if (!list.length) lines.push(`  ${tip}`)
-    for (const i of list) lines.push(`  ${i.name}　${i.price} 星币${i.count > 1 ? ` ×${i.count}` : ""}`)
+    for (const i of list) lines.push(`  ${i.name}　${i.price} 碎钱${i.count > 1 ? ` ×${i.count}` : ""}`)
     lines.push("")
   }
   put("菜价", crops, "今天还没上架作物")
@@ -190,7 +298,7 @@ export function marketText(home, kind = "price") {
   const list = kind === "shop" ? home.goods || [] : home.crops || []
   const head = kind === "shop" ? "【格连商店】" : "【今日菜价】"
   const lines = [head, home.visitCode ? `访问码：${home.visitCode}` : ""]
-  for (const it of list) lines.push(`${it.name}　${it.price} 星币${it.count != null ? `　×${it.count}` : ""}`)
+  for (const it of list) lines.push(`${it.name}　${it.price} 碎钱${it.count != null ? `　×${it.count}` : ""}`)
   if (list.length === 0) lines.push(kind === "shop" ? "商店暂时没有商品" : "今天还没上架作物")
   return lines.filter(Boolean).join("\n")
 }

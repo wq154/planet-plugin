@@ -248,7 +248,7 @@ export class Community extends PlanetApp {
     for (const g of groups) {
       const tie = g.maxCount > 1 ? `（${g.maxCount} 人并列，取最新）` : ""
       // 价格作标题，下面只放星空码
-      nodes.push(`${g.crop}　${g.maxPrice} 星币${tie}`)
+      nodes.push(`${g.crop}　${g.maxPrice} 碎钱${tie}`)
       g.rows.slice(0, topN).forEach((r) => nodes.push(r.starCode))
     }
     nodes.push("数据来自星谷社区玩家提交，价格以游戏内为准")
@@ -365,7 +365,7 @@ export class Community extends PlanetApp {
       for (const g of groups) {
         lines.push(`${g.code}${g.author ? `　${g.author}` : ""}`)
         for (const i of g.items) {
-          lines.push(`  ${i.name}${i.count > 1 ? ` ×${i.count}` : ""}${i.price ? `　${i.price} 星币` : ""}`)
+          lines.push(`  ${i.name}${i.count > 1 ? ` ×${i.count}` : ""}${i.price ? `　${i.price} 碎钱` : ""}`)
         }
         lines.push("")
       }
@@ -376,7 +376,7 @@ export class Community extends PlanetApp {
     for (const g of groups) {
       nodes.push(`${g.code}${g.author ? `　${g.author}` : ""}　${g.items.length} 件`)
       for (const i of g.items) {
-        nodes.push(`${i.name}${i.count > 1 ? ` ×${i.count}` : ""}${i.price ? `　${i.price} 星币` : ""}`)
+        nodes.push(`${i.name}${i.count > 1 ? ` ×${i.count}` : ""}${i.price ? `　${i.price} 碎钱` : ""}`)
       }
     }
     nodes.push(`数据来自星谷社区玩家提交，交易请在游戏内完成`)
@@ -732,7 +732,7 @@ export class Community extends PlanetApp {
     try {
       await publishConsignment(idt, itemName, price, count)
       return e.reply(
-        `已提交寄售：${itemName}${Number.isFinite(price) ? `　${price} 星币` : ""}${Number.isFinite(count) ? ` ×${count}` : ""}\n星空码 ${idt.starCode}　审核后公开。`,
+        `已提交寄售：${itemName}${Number.isFinite(price) ? `　${price} 碎钱` : ""}${Number.isFinite(count) ? ` ×${count}` : ""}\n星空码 ${idt.starCode}　审核后公开。`,
         false,
         { at: false }
       )
