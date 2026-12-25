@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { pluginRoot, getCfg } from "../config/config.js"
+import { localizeHtmlImages } from "./imageCache.js"
 
 const TEMP_DIR = path.join(process.cwd(), "temp", "planet-plugin-src")
 let rendererPromise = null
@@ -69,7 +70,17 @@ export async function shoot(html, opts = {}) {
 
   const tmpFile = path.join(TEMP_DIR, `${saveId}.html`)
   try {
-    fs.writeFileSync(tmpFile, html, "utf8")
+    let finalHtml = html
+    if (cfg.imageCache !== false && opts.imageCache !== false) {
+      try {
+        finalHtml = await localizeHtmlImages(html, {
+          timeoutMs: Number(cfg.imageCacheTimeout || 3000)
+        })
+      } catch (err) {
+        log("warn", `图标缓存跳过(${tag})：${err.message}`)
+      }
+    }
+    fs.writeFileSync(tmpFile, finalHtml, "utf8")
     const timeout = Number(opts.timeout || cfg.timeout || 15000)
     // 注意：宿主 lib/puppeteer/puppeteer.js 的 screenshot() 会把结果包成 segment，
     // 这里要的是原始 Buffer，所以走渲染器实例的 render()（= Puppeteer.screenshot）。

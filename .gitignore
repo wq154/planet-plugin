@@ -11,6 +11,7 @@ data/bind.json
 data/starcode.json
 data/shops.json
 data/maapetit/
+data/img-cache/
 data/settings.json
 data/feedback.jsonl
 resources/img/official/npc/*
