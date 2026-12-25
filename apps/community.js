@@ -15,6 +15,7 @@ import {
 import { getStarCode, setStarCode, removeStarCode, isValidStarCode } from "../src/site/starcode.js"
 import { upsertShop, localGroups, pruneShops, listShops } from "../src/site/shops.js"
 import { parseShopArgs, parseTeamArgs, filterGroupsByKeyword } from "../src/site/query.js"
+import { collectPrices, groupPricesByCrop, groupShopByCode, dedupeShopGroups, paginateGroups } from "../src/site/transform.js"
 import { fillIcons } from "../src/site/icons.js"
 import { getQuotedImageUrl } from "../src/ocr/image.js"
 import { loadSettings, saveSettings } from "../src/site/settings.js"
@@ -448,24 +449,9 @@ export class Community extends PlanetApp {
       }
     ]
 
-    if (isQBot(e)) {
-      const cfg = this.conf?.render || {}
-      if (cfg.enabled !== false) {
-        try {
-          const { shoot } = await import("../src/render/shoot.js")
-          const card = shopGalleryCard(groups, { total: res.items.length, pageHint: note })
-          const r = await shoot(card, { tag: "shop-ocr", timeout: cfg.timeout, scale: cfg.scale })
-          if (r.ok && globalThis.segment?.image) {
-            return await e.reply(globalThis.segment.image(r.buffer), false)
-          }
-        } catch (err) {
-          globalThis.logger?.error?.(`[星布谷地] 识别出图失败：${err?.message || err}`)
-        }
-      }
-    }
-
+    const card = shopGalleryCard(groups, { total: res.items.length, pageHint: note })
     const lines = [note, "", ...res.items.map((i) => `· ${i.name}`)]
-    return e.reply(lines.join("\n"), false, { at: false })
+    return this.sendCard(e, card, { tag: "shop-ocr", text: lines.join("\n") })
   }
 
   /** 后台把新增商品上传到公开站（p上传数据 开启时） */
@@ -584,19 +570,7 @@ export class Community extends PlanetApp {
         pageTotal,
         pageHint
       })
-      const cfg = this.conf?.render || {}
-      if (cfg.enabled !== false) {
-        try {
-          const { shoot } = await import("../src/render/shoot.js")
-          const r = await shoot(card, { tag: "shop-gallery", timeout: cfg.timeout, scale: cfg.scale })
-          if (r.ok && globalThis.segment?.image) {
-            return await e.reply(globalThis.segment.image(r.buffer), false)
-          }
-        } catch (err) {
-          globalThis.logger?.error?.(`[星布谷地] 商店出图失败：${err?.message || err}`)
-        }
-      }
-      return e.reply(shopText(pageGroups, pageHint), false, { at: false })
+      return this.sendCard(e, card, { tag: "shop-gallery", text: shopText(pageGroups, pageHint) })
     }
 
     const nodes = []
@@ -790,125 +764,10 @@ export class Community extends PlanetApp {
   }
 }
 
-/** 菜价聚合（文本兜底用） */
-function collectPrices(items) {
-  const map = new Map()
-  for (const it of items) {
-    const pairs = String(it.crops_data || "").split(/[;；,，]/)
-    let recorded = false
-    for (const p of pairs) {
-      const m = p.match(/^\s*([^:：]+)[:：]\s*(\d+(?:\.\d+)?)\s*$/)
-      if (!m) continue
-      recorded = true
-      const name = m[1].trim()
-      const val = Number(m[2])
-      const prev = map.get(name)
-      if (!prev || val > prev.val) map.set(name, { name, val })
-    }
-    if (!recorded && it.related_name && it.related_value != null) {
-      const name = String(it.related_name).trim()
-      const val = Number(it.related_value)
-      if (!map.has(name)) map.set(name, { name, val })
-    }
-  }
-  return [...map.values()].sort((a, b) => b.val - a.val)
-}
-
-
 /** 判断是否官方 QQBot 适配器 */
 function isQBot(e) {
   const adapter = e?.bot?.adapter || e?.adapter || e?.group?.bot?.adapter
   const name = String(adapter?.name || "")
   const id = String(adapter?.id || "")
   return name === "QQBot" || id === "QQBot"
-}
-
-/** 按作物分组，组内按价格降序、星空码去重取最高 */
-function groupPricesByCrop(items) {
-  const byCrop = new Map()
-  for (const it of items) {
-    const code = String(it.star_code || "").trim().toUpperCase()
-    if (!code) continue
-    const at = it.published_at || it.created_at || ""
-
-    // 一条记录可能带多个「作物:价格」
-    const pairs = []
-    for (const seg of String(it.crops_data || "").split(/[;；,，]/)) {
-      const m = seg.match(/^\s*([^:：]+)[:：]\s*(\d+(?:\.\d+)?)\s*$/)
-      if (m) pairs.push({ crop: m[1].trim(), price: Number(m[2]) })
-    }
-    if (!pairs.length && it.related_name && it.related_value != null) {
-      pairs.push({ crop: String(it.related_name).trim(), price: Number(it.related_value) })
-    }
-
-    for (const p of pairs) {
-      if (!p.crop || !Number.isFinite(p.price)) continue
-      if (!byCrop.has(p.crop)) byCrop.set(p.crop, new Map())
-      const m = byCrop.get(p.crop)
-      const prev = m.get(code)
-      if (!prev || p.price > prev.price || (p.price === prev.price && at > prev.at)) {
-        m.set(code, { starCode: code, price: p.price, author: it.author_name || "", at })
-      }
-    }
-  }
-
-  return [...byCrop.entries()]
-    .map(([crop, map]) => {
-      // 同价时按提交时间倒序，最新的排前面
-      const rows = [...map.values()].sort(
-        (a, b) => b.price - a.price || String(b.at).localeCompare(String(a.at))
-      )
-      const maxPrice = rows[0]?.price ?? 0
-      const maxCount = rows.filter((r) => r.price === maxPrice).length
-      return { crop, rows, maxPrice, maxCount, total: rows.length }
-    })
-    .sort((a, b) => b.maxPrice - a.maxPrice || b.maxCount - a.maxCount)
-}
-
-/** 商店按星空码分组 */
-function groupShopByCode(items) {
-  const map = new Map()
-  for (const it of items) {
-    const code = String(it.star_code || "").trim().toUpperCase()
-    if (!code) continue
-    if (!map.has(code)) map.set(code, { code, author: it.author_name || "", items: [] })
-    const g = map.get(code)
-    if (!g.author && it.author_name) g.author = it.author_name
-    g.items.push({ name: it.item_name || "?", count: Number(it.item_count) || 1 })
-  }
-  return [...map.values()].sort((a, b) => b.items.length - a.items.length)
-}
-/**
- * 商店去重：同名商品全局只保留第一次出现。
- * 商品被全部去掉的星空码不显示。
- */
-function dedupeShopGroups(groups) {
-  const seen = new Set()
-  const out = []
-  for (const g of groups) {
-    const kept = []
-    for (const it of g.items) {
-      const name = String(it.name || "").trim()
-      if (!name || seen.has(name)) continue
-      seen.add(name)
-      kept.push(it)
-    }
-    if (kept.length) out.push({ ...g, items: kept })
-  }
-  return out
-}
-
-/** 按件数分页，不拆散同一个星空码 */
-function paginateGroups(groups, pageSize) {
-  const pages = [[]]
-  let count = 0
-  for (const g of groups) {
-    if (count > 0 && count + g.items.length > pageSize) {
-      pages.push([])
-      count = 0
-    }
-    pages[pages.length - 1].push(g)
-    count += g.items.length
-  }
-  return pages.filter((p) => p.length)
 }
