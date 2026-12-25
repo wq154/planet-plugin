@@ -13,6 +13,7 @@ data/shops.json
 data/maapetit/
 data/img-cache/
 data/settings.json
+data/daily.json
 data/feedback.jsonl
 resources/img/official/npc/*
 resources/img/official/player/*

@@ -243,19 +243,29 @@ export function cacheAvatar(url, uid) {
   return cacheImage(url, AVATAR_DIR, `player-${uid}`, 3)
 }
 
-/** 签到：先查状态，未签则签 */
-export async function signHyg(cookie, uid, region = "prod_gf_cn") {
+/** 只读查询今日签到状态（不触发签到动作） */
+export async function fetchSignInfo(cookie, uid, region = "prod_gf_cn") {
   const info = await getJSON(`${OLD_URL}/event/luna/info?lang=zh-cn&region=${region}&act_id=${SIGN_ACT_ID}&uid=${uid}`, cookie)
   checkRetcode(info)
   const d = info?.data || {}
-  if (d.is_sign) return { already: true, day: Number(d.total_sign_day || 0), reward: "" }
+  return {
+    isSign: Boolean(d.is_sign),
+    totalSignDay: Number(d.total_sign_day || 0),
+    today: d.today || ""
+  }
+}
+
+/** 签到：先查状态，未签则签 */
+export async function signHyg(cookie, uid, region = "prod_gf_cn") {
+  const d = await fetchSignInfo(cookie, uid, region)
+  if (d.isSign) return { already: true, day: d.totalSignDay, reward: "" }
 
   const body = JSON.stringify({ lang: "zh-cn", act_id: SIGN_ACT_ID, region, uid })
   const j = await getJSON(`${OLD_URL}/event/luna/sign`, cookie, { method: "POST", body })
   checkRetcode(j)
 
-  const after = await getJSON(`${OLD_URL}/event/luna/info?lang=zh-cn&region=${region}&act_id=${SIGN_ACT_ID}&uid=${uid}`, cookie).catch(() => null)
-  const day = Number(after?.data?.total_sign_day || d.total_sign_day + 1)
+  const after = await fetchSignInfo(cookie, uid, region).catch(() => null)
+  const day = after?.totalSignDay || d.totalSignDay + 1
   const awards = await signHome(cookie).catch(() => [])
   const reward = awards[day - 1] ? `${awards[day - 1].name} ×${awards[day - 1].cnt}` : ""
   return { already: false, day, reward }

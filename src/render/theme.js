@@ -164,6 +164,11 @@ body{letter-spacing:.2px}
     linear-gradient(180deg, rgba(161,199,159,.34) 0%, rgba(207,213,105,.16) 150px, rgba(238,236,212,0) 320px),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 18 L64 28 L75 29 L67 36 L69 47 L60 41 L51 47 L53 36 L45 29 L56 28 Z' fill='%237e8f50' fill-opacity='.075'/%3E%3Ccircle cx='18' cy='86' r='3' fill='%237e8f50' fill-opacity='.09'/%3E%3C/svg%3E");
 }
+.page.scene-daily{
+  background-image:
+    linear-gradient(180deg, rgba(132,178,175,.38) 0%, rgba(178,207,214,.18) 170px, rgba(238,236,212,0) 340px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 18 L64 28 L75 29 L67 36 L69 47 L60 41 L51 47 L53 36 L45 29 L56 28 Z' fill='%23455c5c' fill-opacity='.075'/%3E%3Ccircle cx='18' cy='86' r='3' fill='%23455c5c' fill-opacity='.09'/%3E%3C/svg%3E");
+}
 
 /* ── 轻量悬浮顶栏（参考游戏 #30 炭黑双 Tab + 状态胶囊） ── */
 .topbar{
@@ -502,7 +507,7 @@ export function shell({
   scene = "paper",
   footer = true
 }) {
-  const safeScene = ["paper", "codex", "market", "order", "forest"].includes(scene) ? scene : "paper"
+  const safeScene = ["paper", "codex", "market", "order", "forest", "daily"].includes(scene) ? scene : "paper"
   const footerText = footer === false ? "" : (typeof footer === "string" ? footer : pluginFooter())
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=${width}, initial-scale=1">

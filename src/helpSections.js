@@ -67,6 +67,7 @@ export const HELP_SECTIONS = [
       { cmd: "p绑定ck <Cookie>", desc: "绑定米游社账号" },
       { cmd: "p名片 / p资料", desc: "星球名片 / 资料" },
       { cmd: "p签到 / p签到奖励", desc: "每日签到 / 日历" },
+      { cmd: "p日常 [完成/忽略]", desc: "每日打卡清单（早 6 点重置）" },
       { cmd: "p兑换码", desc: "可用兑换码" },
       { cmd: "p兑换 <码> / p一键兑换", desc: "兑换单个 / 全部" },
       { cmd: "p解绑ck", desc: "解绑账号" }
