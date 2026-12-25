@@ -305,22 +305,8 @@ export class Community extends PlanetApp {
       return e.reply("取不到市集数据。可能是 Cookie 失效或米游社接口异常，稍后再试。", false, { at: false })
     }
 
-    const e2 = { ...e, bot: e.bot }
-    if (isQBot(e2)) {
-      const cfg = this.conf?.render || {}
-      if (cfg.enabled !== false) {
-        try {
-          const { shoot } = await import("../src/render/shoot.js")
-          const r = await shoot(myMarketCard(home), { tag: "my-market", timeout: cfg.timeout, scale: cfg.scale })
-          if (r.ok && globalThis.segment?.image) {
-            return await e.reply(globalThis.segment.image(r.buffer), false)
-          }
-        } catch (err) {
-          globalThis.logger?.error?.(`[星布谷地] 我的商店出图失败：${err?.message || err}`)
-        }
-      }
-    }
-    return e.reply(myMarketText(home), false, { at: false })
+    // 所有适配器统一出卡片图（原来只在官方 QQBot 渲染，NapCat 只回纯文本）
+    return this.sendCard(e, myMarketCard(home), { tag: "my-market", text: myMarketText(home) })
   }
 
   /** p寄售 / p求购 [物品] —— 看别人挂的寄售或求购 */
