@@ -34,11 +34,14 @@ const DAILY_CSS = `
   font-weight:700;
   font-variant-numeric:tabular-nums;
 }
+.daily-hero .sync-row{
+  margin-top:10px;
+}
 .daily-hero .sync-pill{
   display:inline-flex;
   align-items:center;
   gap:6px;
-  padding:6px 15px;
+  padding:6px 16px;
   border-radius:var(--pp-r-pill);
   background:var(--pp-rarity-green-bg);
   color:#356956;
@@ -413,7 +416,9 @@ export function dailyCard(view, { playerName = "", mysBound = false } = {}) {
           <div class="title-row">
             <div class="t">${esc(title)}</div>
             <span class="day-pill">${esc(view.day)}</span>
-            <span class="sync-pill${mysBound ? "" : " is-idle"}">${mysBound ? "✦ 已联米游社" : "未绑米游社"}</span>
+          </div>
+          <div class="sync-row">
+            <span class="sync-pill${mysBound ? "" : " is-idle"}">${mysBound ? "✦ 部分项目自动标记完成" : "未绑定ck · 绑定后部分项目可自动标记完成"}</span>
           </div>
           <div class="prog-meta${view.allDone ? " is-done" : ""}">
             <span>今日进度</span>

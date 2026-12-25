@@ -31,10 +31,10 @@ test("daily checklist resets naturally at 06:00 Beijing time while preserving lo
     const ig = store.setTasksIgnored("u1", ["养花", "堆肥"], true, { now: before6 })
     assert.deepEqual(ig.updated, ["养花", "堆肥"])
 
-    const r1 = store.setTasksDone("u1", ["种田", "砍树", "转盘"], true, { now: before6 })
-    assert.deepEqual(r1.updated, ["种田", "砍树", "免费转盘卡"])
+    const r1 = store.setTasksDone("u1", ["种田", "砍树", "转盘", "每日交游", "挖土堆", "洛米"], true, { now: before6 })
+    assert.deepEqual(r1.updated, ["种田", "砍树", "免费魔术券", "每日交游", "土堆", "电视购"])
     assert.equal(r1.view.day, "2026-12-25")
-    assert.equal(r1.view.doneCount, 3)
+    assert.equal(r1.view.doneCount, 6)
     assert.equal(r1.view.ignoredTasks.length, 2)
 
     // 06:00 自动切入新游戏日 2026-12-26：打卡清零，长期忽略依然生效

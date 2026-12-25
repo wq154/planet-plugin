@@ -26,17 +26,18 @@ export const DEFAULT_TASKS = [
   { id: "compost", name: "堆肥", group: "farming", aliases: ["肥料", "堆肥箱"] },
   { id: "chop", name: "砍树", group: "farming", aliases: ["伐木", "木头"] },
   { id: "mine", name: "挖矿", group: "farming", aliases: ["采矿", "敲矿", "矿石"] },
-  { id: "mound", name: "挖土堆", group: "farming", aliases: ["土堆", "刨土"] },
-  { id: "snow", name: "铲雪堆", group: "farming", aliases: ["雪堆", "铲雪"] },
+  { id: "mound", name: "土堆", group: "farming", aliases: ["挖土堆", "刨土"] },
+  { id: "snow", name: "雪堆", group: "farming", aliases: ["铲雪堆", "铲雪"] },
 
   { id: "gold_fish_fresh", name: "淡水金鱼影", group: "explore", aliases: ["淡水金鱼", "淡水鱼", "淡水金色鱼影"] },
   { id: "gold_fish_sea", name: "海水金鱼影", group: "explore", aliases: ["海水金鱼", "海水鱼", "海水金色鱼影"] },
   { id: "starsea", name: "星海探索", group: "explore", aliases: ["星海", "探索", "出海"] },
   { id: "museum_quiz", name: "万象馆答题", group: "explore", aliases: ["答题", "万象馆", "问答"] },
 
+  { id: "daily_social", name: "每日交游", group: "market", aliases: ["交游", "星空街市", "街市交游"] },
   { id: "jelly", name: "街市果冻", group: "market", aliases: ["果冻", "街乐果冻"] },
-  { id: "luomi_tv", name: "洛米电视购", group: "market", aliases: ["电视购", "洛米"] },
-  { id: "wheel", name: "免费转盘卡", group: "market", aliases: ["转盘", "转盘卡", "大转盘"] },
+  { id: "luomi_tv", name: "电视购", group: "market", aliases: ["洛米电视购", "洛米"] },
+  { id: "wheel", name: "免费魔术券", group: "market", aliases: ["礼帽魔术券", "魔术券", "转盘", "转盘卡", "免费转盘卡", "大转盘"] },
   { id: "aqibao", name: "赛季阿奇宝", group: "market", aliases: ["阿奇宝", "赛季"] },
   { id: "glenn_shop", name: "格连商店", group: "market", aliases: ["商店", "逛商店", "格连"] },
 
