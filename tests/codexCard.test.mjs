@@ -80,7 +80,7 @@ test("recipe detail uses readable dark foreground on white-quality ingredients",
   const hit = findByType("recipe", "天然沙拉")
   assert.ok(hit)
   const html = codexDetail("recipe", hit.entry, extraFields("recipe", hit.entry))
-  assert.match(html, /background:#d1cfc2;color:#5a4732;text-shadow:none/)
+  assert.match(html, /background:#d8d2c0;color:#4f4438;text-shadow:none/)
 })
 
 test("codexText uses Chinese labels, MaaPetit extra fields, and crossbreed routes", () => {
