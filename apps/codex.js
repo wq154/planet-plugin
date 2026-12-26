@@ -2,6 +2,7 @@ import { PlanetApp, rule } from "../src/app/base.js"
 import { codexDetail, codexList, codexText, flowerChartCard, flowerChartText } from "../src/render/codexCard.js"
 import { codeCard, codeText } from "../src/render/codeCard.js"
 import { extraFields } from "../src/maapetit/store.js"
+import { buildFlowerTree } from "../src/codex/flowerTree.js"
 import { isExpired } from "../src/site/time.js"
 import {
   findAny, findByType, findIsland, findIslandsBySpecialty,
@@ -11,7 +12,15 @@ import {
 function extraFor(type, entry) {
   const extra = extraFields(type, entry)
   if (type === "flower" && entry?.name) {
-    return { ...extra, crossbreeds: flowerCrossbreeds(entry.name) }
+    const family = String(entry.family || "").trim()
+    const group = family ? buildFlowerChart(family).find((g) => g.family === family) : null
+    return {
+      ...extra,
+      crossbreeds: flowerCrossbreeds(entry.name),
+      tree: group ? buildFlowerTree(group.recipes) : null,
+      meta: group?.meta || {},
+      focus: entry.name
+    }
   }
   return extra
 }

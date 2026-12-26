@@ -1,6 +1,8 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { flowerChart } from "../src/codex/store.js"
+import { buildFlowerTree } from "../src/codex/flowerTree.js"
+import { flowerChartCard } from "../src/render/codexCard.js"
 
 test("flowerChart returns all families and keeps recipes", () => {
   const all = flowerChart()
@@ -21,4 +23,31 @@ test("flowerChart filters by family and includes color names", () => {
 
 test("flowerChart returns empty for unknown family", () => {
   assert.deepEqual(flowerChart("完全不存在的花系"), [])
+})
+
+
+test("flowerChart groups include flower icons and grades", () => {
+  const list = flowerChart("冰凌花")
+  const meta = list[0].meta
+  assert.ok(meta["白冰凌花"])
+  assert.match(meta["白冰凌花"].icon, /^https?:\/\//)
+  assert.equal(meta["白冰凌花"].grade, "C")
+})
+
+test("buildFlowerTree keeps parents left of children and connects every recipe", () => {
+  const family = flowerChart("冰凌花")[0]
+  const tree = buildFlowerTree(family.recipes)
+  assert.ok(tree.nodes.length >= family.recipes.length)
+  assert.equal(tree.edges.length, family.recipes.length * 2)
+  assert.ok(tree.edges.every((e) => e.from.col < e.to.col))
+  assert.ok(tree.nodes.some((n) => n.color === "白冰凌花"))
+  assert.ok(tree.nodes.some((n) => n.color === "奶桃冰凌花"))
+})
+
+test("flowerChartCard renders a tree with flower icons", () => {
+  const html = flowerChartCard(flowerChart("冰凌花"))
+  assert.match(html, /class="ft-node/)
+  assert.match(html, /class="ft-ic"><img src="https?:\/\//)
+  assert.match(html, /<svg class="ft-lines"/)
+  assert.match(html, /class="ft-legend"/)
 })

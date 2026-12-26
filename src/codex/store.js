@@ -117,6 +117,10 @@ export function flowerChart(familyQuery = "") {
     if (!map.has(family)) map.set(family, { family, flowers: new Set(), recipes: [] })
     map.get(family).recipes.push({ ...c })
   }
+  const meta = new Map()
+  for (const f of flowers()) {
+    if (f.name) meta.set(f.name, { icon: f.icon || "", grade: f.grade || "" })
+  }
   for (const f of flowers()) {
     const family = String(f.family || "").trim()
     if (!family || !map.has(family)) continue
@@ -126,6 +130,7 @@ export function flowerChart(familyQuery = "") {
     .map((g) => ({
       family: g.family,
       flowers: [...g.flowers].sort((a, b) => a.localeCompare(b, "zh-CN")),
+      meta: Object.fromEntries([...g.flowers].map((name) => [name, meta.get(name) || { icon: "", grade: "" }])),
       recipes: g.recipes.sort((a, b) => {
         const grade = String(a.grade || "").localeCompare(String(b.grade || ""))
         return grade || String(a.result || "").localeCompare(String(b.result || ""), "zh-CN")

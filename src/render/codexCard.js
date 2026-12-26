@@ -1,4 +1,5 @@
 import { shell, esc, paragraphs } from "./theme.js"
+import { buildFlowerTree } from "../codex/flowerTree.js"
 
 /** 图鉴卡片。支持物品 / 生物 / 菜谱 / 友邻 / 花卉 / 作物。 */
 
@@ -76,6 +77,23 @@ const DETAIL_CSS = `
 .cb-res{font-size:26px;font-weight:800;border-radius:18px;padding:8px 18px;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(79,68,56,.12)}
 .cb-more{margin-top:10px;font-size:22px;font-weight:700;color:#6b5d4b;padding-left:6px}
+
+.ft-wrap{margin-top:8px;overflow:hidden}
+.ft-canvas{position:relative;margin:0 auto}
+.ft-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.ft-node{position:absolute;display:flex;align-items:center;gap:7px;padding:0 11px;border-radius:19px;
+  background:var(--cream);border:2px solid rgba(185,174,134,.38);box-shadow:0 2px 6px rgba(112,94,53,.06);
+  box-sizing:border-box;font-size:17px;font-weight:800;color:var(--ink);white-space:nowrap}
+.ft-node.is-focus{border-color:#d6ad35;background:#fff5cf;box-shadow:0 0 0 3px rgba(214,173,53,.16),0 2px 6px rgba(112,94,53,.08)}
+.ft-node.is-stub{border-style:dashed;opacity:.82}
+.ft-ic{width:27px;height:27px;border-radius:50%;background:#f1edda;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;padding:3px;font-size:16px}
+.ft-ic img{width:100%;height:100%;object-fit:contain}
+.ft-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.ft-nm{overflow:hidden;text-overflow:ellipsis}
+.ft-legend{display:flex;flex-wrap:wrap;gap:12px;margin:2px 0 8px;font-size:17px;font-weight:700;color:#8b8069}
+.ft-legend .lg{display:inline-flex;align-items:center;gap:6px}
+.ft-legend .ln{display:inline-block;width:22px;height:4px;border-radius:4px}
+
 `
 
 const LIST_CSS = `
@@ -144,6 +162,115 @@ function collectDetailFields(type, entry, extra = {}) {
   return fields
 }
 
+
+const TREE_LINE_COLOR = {
+  C: "#9a9077", common: "#9a9077", normal: "#9a9077", white: "#9a9077", 白色: "#9a9077", 普通: "#9a9077",
+  B: "#4f86c6", blue: "#4f86c6", 蓝色: "#4f86c6",
+  A: "#8a6fc7", purple: "#8a6fc7", 紫色: "#8a6fc7",
+  S: "#d9a441", gold: "#d9a441", 金色: "#d9a441",
+  幻彩: "#c76fb0"
+}
+const TREE_LEGEND = { C: "白色", B: "蓝色", A: "紫色", S: "金色" }
+
+function treeTextWidth(text, fontSize = 17) {
+  let w = 0
+  for (const ch of String(text || "")) w += ch.charCodeAt(0) > 0xff ? fontSize : fontSize * 0.58
+  return w
+}
+
+function treeLineColor(grade) {
+  return TREE_LINE_COLOR[String(grade || "").trim()] || "#9a9077"
+}
+
+/** 把花系杂交树排成带图标的节点 + SVG 折线 */
+export function renderFlowerTree(tree, meta = {}, { focus = "" } = {}) {
+  const nodes = tree?.nodes || []
+  const edges = tree?.edges || []
+  if (!nodes.length) return ""
+  const NODE_H = 38
+  const COL_GAP = 50
+  const ROW = 56
+  const PAD_X = 12
+  const PAD_Y = 12
+  const sizes = new Map()
+  for (const n of nodes) {
+    const w = Math.max(104, 70 + treeTextWidth(n.color, 17))
+    sizes.set(n.key, { w, h: NODE_H })
+  }
+  const colCount = Math.max(...nodes.map((n) => n.col)) + 1
+  const colWidth = Array.from({ length: colCount }, (_, c) =>
+    Math.max(0, ...nodes.filter((n) => n.col === c).map((n) => sizes.get(n.key).w))
+  )
+  const colLeft = []
+  let x = PAD_X
+  for (let c = 0; c < colCount; c++) {
+    colLeft.push(x)
+    x += colWidth[c] + COL_GAP
+  }
+  const width = Math.max(0, x - COL_GAP + PAD_X)
+  const placed = nodes.map((n) => {
+    const s = sizes.get(n.key)
+    const cx = colLeft[n.col] + colWidth[n.col] / 2
+    const cy = PAD_Y + NODE_H / 2 + n.row * ROW
+    return { node: n, w: s.w, h: s.h, cx, cy, left: cx - s.w / 2, right: cx + s.w / 2 }
+  })
+  const byKey = new Map(placed.map((p) => [p.node.key, p]))
+  const maxBottom = Math.max(...placed.map((p) => p.cy + p.h / 2))
+  const height = Math.ceil(maxBottom + PAD_Y)
+  const byRecipe = new Map()
+  for (const e of edges) {
+    const key = e.recipe?.id ?? `${e.recipe?.parent1}|${e.recipe?.parent2}|${e.recipe?.result}`
+    if (!byRecipe.has(key)) byRecipe.set(key, [])
+    byRecipe.get(key).push(e)
+  }
+  const segments = []
+  for (const group of byRecipe.values()) {
+    const to = byKey.get(group[0].to.key)
+    const froms = group.map((e) => byKey.get(e.from.key)).filter(Boolean)
+    const rail = Math.min(to.left - 8, Math.max(...froms.map((f) => f.right + 14)))
+    for (const e of group) {
+      const from = byKey.get(e.from.key)
+      segments.push({
+        d: `M ${from.right} ${from.cy} H ${rail} V ${to.cy}`,
+        color: treeLineColor(meta[e.from.color]?.grade)
+      })
+    }
+    segments.push({
+      d: `M ${rail} ${to.cy} H ${to.left}`,
+      color: treeLineColor(group[0].recipe?.grade || meta[group[0].recipe?.result]?.grade)
+    })
+  }
+  const defs = segments.map((seg) => `<path d="${seg.d}" stroke="${seg.color}" stroke-width="3" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>`).join("")
+  const chips = placed
+    .map(({ node: n, left, cy }) => {
+      const info = meta[n.color] || {}
+      const icon = safeImage(info.icon)
+      const qColor = TREE_LINE_COLOR[String(info.grade || "").trim()] || "#9a9077"
+      const cls = ["ft-node", n.kind === "stub" ? "is-stub" : "", focus && normName(n.color) === normName(focus) ? "is-focus" : ""]
+        .filter(Boolean)
+        .join(" ")
+      return `<div class="${cls}" style="left:${left.toFixed(1)}px;top:${(cy - NODE_H / 2).toFixed(1)}px">
+        <span class="ft-ic">${icon ? `<img src="${icon}" alt="">` : "🌸"}</span>
+        <span class="ft-dot" style="background:${qColor}"></span>
+        <span class="ft-nm">${esc(n.color)}</span>
+      </div>`
+    })
+    .join("")
+  return `<div class="ft-wrap">
+    <div class="ft-legend">${Object.entries(TREE_LEGEND)
+      .map(([g, label]) => `<span class="lg"><i class="ln" style="background:${TREE_LINE_COLOR[g]}"></i>${label}</span>`)
+      .join("")}</div>
+    <div class="ft-canvas" style="width:${Math.ceil(width)}px;height:${height}px">
+      <svg class="ft-lines" width="${Math.ceil(width)}" height="${height}" viewBox="0 0 ${Math.ceil(width)} ${height}">${defs}</svg>
+      ${chips}
+    </div>
+  </div>`
+}
+
+function normName(s) {
+  return String(s || "").trim().toLowerCase()
+}
+
 function renderCrossbreedRows(list) {
   return list
     .map((c) => {
@@ -194,8 +321,12 @@ export function codexDetail(type, entry, extra = {}) {
         }).join("")}</div></div>`
     : ""
 
-  const cbFrom = type === "flower" ? (extra.crossbreeds?.from || []) : []
-  const cbInto = type === "flower" ? (extra.crossbreeds?.into || []) : []
+  const flowerTree = type === "flower" && extra.tree ? extra.tree : null
+  const flowerTreeHtml = flowerTree
+    ? `<div class="panel deco"><div class="sec-title">杂交树</div>${renderFlowerTree(flowerTree, extra.meta || {}, { focus: entry.name })}</div>`
+    : ""
+  const cbFrom = type === "flower" && !flowerTree ? (extra.crossbreeds?.from || []) : []
+  const cbInto = type === "flower" && !flowerTree ? (extra.crossbreeds?.into || []) : []
   const cbFromHtml = cbFrom.length
     ? `<div class="panel deco"><div class="sec-title">杂交培育</div><div class="cb-list">${renderCrossbreedRows(cbFrom)}</div></div>`
     : ""
@@ -228,6 +359,7 @@ export function codexDetail(type, entry, extra = {}) {
     ${kvHtml ? `<div class="kvs">${kvHtml}</div>` : ""}
     ${ingHtml}
     ${cropHtml}
+    ${flowerTreeHtml}
     ${cbFromHtml}
     ${cbIntoHtml}
     ${descHtml}
@@ -331,9 +463,10 @@ export function codexText(type, entry, extra = {}) {
 }
 
 const CHART_CSS = `
-.chart-grid{column-count:2;column-gap:18px}
-.chart-family{break-inside:avoid;display:inline-block;width:100%;background:var(--cream);border-radius:var(--r-md);
-  padding:18px 22px 8px;margin-bottom:16px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
+.chart-grid{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.chart-family{flex:1 1 560px;min-width:0;background:var(--cream);border-radius:var(--r-md);
+  padding:18px 22px 14px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
+.chart-family.is-wide{flex-basis:100%}
 .chart-family-title{display:flex;align-items:baseline;gap:12px;font-size:30px;font-weight:900;color:#4f4438;
   padding-bottom:8px;border-bottom:3px dotted rgba(185,174,134,.35)}
 .chart-family-title .cnt{font-size:19px;font-weight:700;color:#9a9077}
@@ -349,13 +482,13 @@ export function flowerChartCard(groups = [], { title = "花卉杂交图", subtit
   const total = groups.reduce((n, g) => n + (g.recipes?.length || 0), 0)
   const blocks = groups
     .map((g) => {
-      const flowers = (g.flowers || []).length
-        ? `<div class="chart-flowers">花色：${esc(g.flowers.join("、"))}</div>`
-        : ""
-      return `<div class="chart-family">
+      const tree = buildFlowerTree(g.recipes || [])
+      const treeHtml = renderFlowerTree(tree, g.meta || {})
+      const widthMatch = /class="ft-canvas" style="width:(\d+)px/.exec(treeHtml)
+      const wide = widthMatch ? Number(widthMatch[1]) > 640 : false
+      return `<div class="chart-family${wide ? " is-wide" : ""}">
         <div class="chart-family-title">${esc(g.family)}<span class="cnt">${g.recipes?.length || 0} 条路线</span></div>
-        ${flowers}
-        <div class="cb-list">${renderCrossbreedRows(g.recipes || [])}</div>
+        ${treeHtml || `<div class="cb-list">${renderCrossbreedRows(g.recipes || [])}</div>`}
       </div>`
     })
     .join("")
@@ -364,7 +497,7 @@ export function flowerChartCard(groups = [], { title = "花卉杂交图", subtit
     <h1 class="page-title">${esc(title)}</h1>
     <p class="page-sub">${esc(subtitle || `共 ${groups.length} 个花系 · ${total} 条杂交路线`)}</p>
     <div class="chart-grid">${blocks || `<div class="kcard"><div class="n">暂时没有杂交配方</div></div>`}</div>
-    <div class="footnote">亲本 + 亲本 → 结果；将同花系花株相邻种植并每天浇水，概率出新色花株</div>
+    <div class="footnote">亲本在左、子代在右；将同花系花株相邻种植并每天浇水，概率出新色花株</div>
   </div>`
   return shell({ title: "星布谷地", small: "花卉杂交", body, width: 1380, extraCss: DETAIL_CSS + CHART_CSS })
 }
