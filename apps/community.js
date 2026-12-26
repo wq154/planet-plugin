@@ -3,7 +3,11 @@ import path from "node:path"
 import { PlanetApp, rule, PREFIX } from "../src/app/base.js"
 import { priceCard, shopCard, rankCard, activityCard, communityText, priceRankCard, priceRankText, priceRankMarkdown, shopMarkdown, shopText, shopGalleryCard } from "../src/render/communityCard.js"
 import { marketPriceCard, marketShopCard, marketText, myMarketCard, myMarketText } from "../src/render/marketCard.js"
-import { vegetablePrices, shopItems, rankings, activities, wantedItems, consignmentItems } from "../src/site/api.js"
+import { linkListCard, linkListText } from "../src/render/linkCard.js"
+import {
+  vegetablePrices, shopItems, rankings, activities, wantedItems, consignmentItems,
+  teamUp, invites, planetShare, habitats, siteUrl
+} from "../src/site/api.js"
 import {
   publishPrice,
   publishShopItem,
@@ -14,7 +18,7 @@ import {
 } from "../src/site/publish.js"
 import { getStarCode, setStarCode, removeStarCode, isValidStarCode } from "../src/site/starcode.js"
 import { upsertShop, localGroups, pruneShops, listShops } from "../src/site/shops.js"
-import { parseShopArgs, parseTeamArgs, filterGroupsByKeyword } from "../src/site/query.js"
+import { parseShopArgs, parseTeamArgs, filterGroupsByKeyword, filterTeamPosts, filterInviteItems, filterPlanetShares, filterHabitatPlots, inviteActivityName } from "../src/site/query.js"
 import { collectPrices, groupPricesByCrop, groupShopByCode, dedupeShopGroups, paginateGroups } from "../src/site/transform.js"
 import { fillIcons } from "../src/site/icons.js"
 import { getQuotedImageUrl } from "../src/ocr/image.js"
@@ -46,6 +50,11 @@ export class Community extends PlanetApp {
         { reg: rule("求购\\s*发布\\s+(.+)$"), fnc: "publishWant" },
         { reg: rule("组队\\s*发布\\s+(.+)$"), fnc: "publishTeam" },
         { reg: rule("邀请码\\s+([A-Za-z0-9]{4,20})$"), fnc: "publishInvite" },
+
+        { reg: rule("组队(?!\\s*发布)(?:\\s+(.+))?$"), fnc: "teamList" },
+        { reg: rule("邀请码(?:\\s*列表(?:\\s+(.+))?)?$"), fnc: "inviteList" },
+        { reg: rule("(?:谷地工坊|星球分享)(?:\\s+(.+))?$"), fnc: "planetShareList" },
+        { reg: rule("(?:小栖地|栖地)(?:\\s+(.+))?$"), fnc: "habitatList" },
 
         { reg: rule("(?:今日)?菜价(?:榜|排行)(?:\\s+(\\d+))?$"), fnc: "priceRank" },
         { reg: rule("(?:今日)?菜价(?:\\s+(.+))?$"), fnc: "price" },
@@ -620,6 +629,172 @@ export class Community extends PlanetApp {
     return this.sendCard(e, activityCard(items), { tag: "activity", text: communityText("activity", items) })
   }
 
+  // ── 只读社区互动 ─────────────────────────────────
+
+  /** p组队 [关键词] */
+  async teamList(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("组队(?!\\s*发布)(?:\\s+(.+))?$"))
+    const kw = (m?.[1] || "").trim()
+    let list
+    try {
+      list = await teamUp(120)
+    } catch (err) {
+      return e.reply(`取组队失败：${err.message}`, false, { at: false })
+    }
+    const data = filterTeamPosts(list || [], kw).slice(0, 8)
+    if (!data.length) {
+      return e.reply(kw ? `没有找到「${kw}」相关的组队。` : "暂时没有组队信息。", false, { at: false })
+    }
+    const items = data.map((it) => {
+      const state = it.status !== "active" ? "已结束" : it.isFull ? "已满" : it.started ? "已开始" : "招募中"
+      const count = `${it.memberCount ?? it.members?.length ?? 0}/${it.maxPlayers ?? "?"}`
+      return {
+        badge: state,
+        title: it.title || "未命名组队",
+        subtitle: [it.game ? `玩法：${it.game}` : "", `人数：${count}`].filter(Boolean).join(" · "),
+        meta: [
+          it.authorName ? `发起人：${it.authorName}` : "",
+          it.startAt ? `开始：${fmtCst(it.startAt)}` : "",
+          it.starCode ? `星空码：${it.starCode}` : ""
+        ]
+          .filter(Boolean)
+          .join(" · ")
+      }
+    })
+    const title = kw ? `组队 · ${kw}` : "联机组队"
+    return this.sendCard(
+      e,
+      linkListCard({
+        title,
+        subtitle: `星光小站 · 显示 ${items.length} 条${list?.length ? ` / 共 ${list.length} 条` : ""}`,
+        items,
+        footnote: "组队信息由玩家发布，参与前请自行确认时间与人数"
+      }),
+      { tag: "team-list", text: linkListText({ title, items, footnote: "组队信息由玩家发布，参与前请自行确认时间与人数" }) }
+    )
+  }
+
+  /** p邀请码 / p邀请码 列表 [关键词] */
+  async inviteList(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("邀请码(?:\\s*列表(?:\\s+(.+))?)?$"))
+    const kw = (m?.[1] || "").trim()
+    let list
+    try {
+      list = await invites()
+    } catch (err) {
+      return e.reply(`取邀请码失败：${err.message}`, false, { at: false })
+    }
+    const data = filterInviteItems(list || [], kw).slice(0, 8)
+    if (!data.length) {
+      return e.reply(kw ? `没有找到「${kw}」相关的邀请码。` : "暂时没有邀请码。", false, { at: false })
+    }
+    const items = data.map((it) => ({
+      badge: inviteActivityName(it.activity),
+      title: it.title || it.code || "邀请码",
+      subtitle: [
+        it.code && it.title ? `码：${it.code}` : "",
+        it.authorName ? `发布者：${it.authorName}` : "",
+        it.source ? `来源：${it.source}` : ""
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      meta: it.createdAt ? fmtCst(it.createdAt) : "",
+      cover: it.imageThumbUrl || it.imageUrl ? siteUrl(it.imageThumbUrl || it.imageUrl) : "",
+      url: it.url || it.sourcePostUrl || ""
+    }))
+    const title = kw ? `邀请码 · ${kw}` : "邀请码"
+    return this.sendCard(
+      e,
+      linkListCard({
+        title,
+        subtitle: `星光小站 · 显示 ${items.length} 条${list?.length ? ` / 共 ${list.length} 条` : ""}`,
+        items,
+        footnote: "邀请码由玩家分享，使用前请确认链接与活动规则"
+      }),
+      { tag: "invite-list", text: linkListText({ title, items, footnote: "邀请码由玩家分享，使用前请确认链接与活动规则" }) }
+    )
+  }
+
+  /** p谷地工坊 / p星球分享 [关键词] */
+  async planetShareList(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("(?:谷地工坊|星球分享)(?:\\s+(.+))?$"))
+    const kw = (m?.[1] || "").trim()
+    let list
+    try {
+      list = await planetShare(80)
+    } catch (err) {
+      return e.reply(`取谷地工坊失败：${err.message}`, false, { at: false })
+    }
+    const data = filterPlanetShares(list || [], kw).slice(0, 8)
+    if (!data.length) {
+      return e.reply(kw ? `没有找到「${kw}」相关的星球分享。` : "暂时没有星球分享。", false, { at: false })
+    }
+    const items = data.map((it) => ({
+      badge: "谷地工坊",
+      title: it.title || "星球分享",
+      subtitle: it.description || "",
+      meta: [
+        it.uploaderName ? `分享者：${it.uploaderName}` : "",
+        it.createdAt ? fmtCst(it.createdAt) : "",
+        it.viewCount != null ? `${it.viewCount} 浏览` : ""
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      cover: siteUrl(it.thumbUrl || it.originalUrl),
+      url: `https://xbgd.sanha2333.cn/planet-share/${encodeURIComponent(String(it.id || ""))}`
+    }))
+    const title = kw ? `谷地工坊 · ${kw}` : "谷地工坊"
+    return this.sendCard(
+      e,
+      linkListCard({
+        title,
+        subtitle: `星球分享 · 显示 ${items.length} 条${list?.length ? ` / 共 ${list.length} 条` : ""}`,
+        items,
+        footnote: "分享内容由玩家提交，蓝图与纪念照片仅供参观参考"
+      }),
+      { tag: "planet-share", text: linkListText({ title, items, footnote: "分享内容由玩家提交，蓝图与纪念照片仅供参观参考" }) }
+    )
+  }
+
+  /** p栖地 / p小栖地 [关键词] */
+  async habitatList(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("(?:小栖地|栖地)(?:\\s+(.+))?$"))
+    const kw = (m?.[1] || "").trim()
+    let data
+    try {
+      data = await habitats()
+    } catch (err) {
+      return e.reply(`取小栖地失败：${err.message}`, false, { at: false })
+    }
+    const plots = filterHabitatPlots(data?.plots || [], kw).slice(0, 8)
+    if (!plots.length) {
+      return e.reply(kw ? `没有找到「${kw}」相关的小栖地需求。` : "暂时没有小栖地数据。", false, { at: false })
+    }
+    const items = plots.map((plot) => ({
+      badge: `★${plot.star ?? "?"}${plot.neighbor ? ` · ${plot.neighbor}` : ""}`,
+      title: plot.name || "未命名小栖地",
+      subtitle: (plot.items || [])
+        .map((it) => `${it.name || "?"}${Number(it.quantity) > 1 ? `×${it.quantity}` : ""}`)
+        .join("、"),
+      meta: [plot.note, `${(plot.items || []).length} 件需求`].filter(Boolean).join(" · ")
+    }))
+    const title = kw ? `小栖地 · ${kw}` : "小栖地需求"
+    return this.sendCard(
+      e,
+      linkListCard({
+        title,
+        subtitle: `显示 ${items.length} 个地块 / 共 ${data?.plots?.length || 0} 个`,
+        items,
+        footnote: data?.notice || "清单来自社区整理，以游戏内实际需求为准"
+      }),
+      { tag: "habitat-list", text: linkListText({ title, items, footnote: data?.notice || "清单来自社区整理，以游戏内实际需求为准" }) }
+    )
+  }
+
   // ── 发布 ─────────────────────────────────────────
 
   /** p菜价 发布 辣椒 18 水稻 11 */
@@ -770,4 +945,10 @@ function isQBot(e) {
   const name = String(adapter?.name || "")
   const id = String(adapter?.id || "")
   return name === "QQBot" || id === "QQBot"
+}
+
+function fmtCst(iso) {
+  const ms = Date.parse(String(iso || ""))
+  if (!Number.isFinite(ms)) return ""
+  return new Date(ms + 8 * 3600 * 1000).toISOString().replace("T", " ").slice(5, 16)
 }

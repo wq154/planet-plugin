@@ -221,14 +221,16 @@ try {
   const codes = await getJSON("/redeem-codes")
   const list = (codes.items || []).map((c) => ({
     code: c.code,
-    reward: c.reward || "",
-    scope: c.scope || "",
-    expires: String(c.expiry || "").slice(0, 10),
+    reward: c.reward || c.all_rewards || "",
+    scope: c.scope || c.region || "",
+    expires: String(c.expiresAt || c.expires_at || c.expiry || "").slice(0, 10),
     note: c.note || ""
   }))
-  const instructions = Array.isArray(codes.instructions)
+  const instructionsText = Array.isArray(codes.instructions)
     ? codes.instructions.filter(Boolean).join("\n")
     : String(codes.instructions || "")
+  // xinggu 的 instructions 里有时是字面量 \n，转成真实换行，避免卡片显示成 "\n"
+  const instructions = instructionsText.replace(/\\n/g, "\n")
   await writeJSON(path.join(CODEX, "codes.json"), { count: list.length, items: list, instructions })
   okCount++
   summary.push(`兑换码 xinggu ${list.length} 条`)

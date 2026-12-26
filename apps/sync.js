@@ -7,6 +7,7 @@ import { reloadMaapetit } from "../src/maapetit/store.js"
 import { resetIconIndex } from "../src/site/icons.js"
 import { resetOcrDict } from "../src/ocr/ocr.js"
 import { pruneShops } from "../src/site/shops.js"
+import { getDataStatus, formatDataStatus } from "../src/status.js"
 
 const SCRIPT = path.join(pluginRoot, "scripts", "sync-data.mjs")
 let syncInflight = null
@@ -22,7 +23,10 @@ export class Sync extends PlanetApp {
     super({
       name: "星布谷地数据同步",
       dsc: "从图鉴站同步菜谱 / 友邻 / 花卉 / 星屿 / 兑换码",
-      rule: [{ reg: rule("(?:同步|更新)数据$"), fnc: "sync" }],
+      rule: [
+        { reg: rule("(?:同步|更新)数据$"), fnc: "sync" },
+        { reg: rule("(?:数据|同步)状态$"), fnc: "status" }
+      ],
       task: [
         // 每天 6 点清掉前一天的本地商店识别数据（商店每日刷新）
         {
@@ -82,6 +86,11 @@ export class Sync extends PlanetApp {
       })
     })
     return syncInflight
+  }
+
+  async status(e) {
+    if (!this.enabled) return false
+    return e.reply(formatDataStatus(getDataStatus()), false, { at: false })
   }
 
   async sync(e) {

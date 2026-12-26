@@ -1,10 +1,11 @@
 import { PlanetApp, rule } from "../src/app/base.js"
-import { codexDetail, codexList, codexText } from "../src/render/codexCard.js"
+import { codexDetail, codexList, codexText, flowerChartCard, flowerChartText } from "../src/render/codexCard.js"
 import { codeCard, codeText } from "../src/render/codeCard.js"
 import { extraFields } from "../src/maapetit/store.js"
+import { isExpired } from "../src/site/time.js"
 import {
   findAny, findByType, findIsland, findIslandsBySpecialty,
-  flowerCrossbreeds, listBy, allRecipes, neighbors, islandRegions, allCodes, codeInstructions
+  flowerCrossbreeds, flowerChart as buildFlowerChart, listBy, allRecipes, neighbors, islandRegions, allCodes, codeInstructions
 } from "../src/codex/store.js"
 
 function extraFor(type, entry) {
@@ -39,6 +40,7 @@ export class Codex extends PlanetApp {
         { reg: rule("星屿列表$"), fnc: "islandList" },
         { reg: rule("星屿\\s+(.+)$"), fnc: "islandDetail" },
         { reg: rule("(海洋生物|海岸生物|陆地生物|生物|花卉|友邻|菜谱|家具|服饰|发型|作物|物品)列表(?:\\s*(\\d+))?$"), fnc: "listCodex" },
+        { reg: rule("花卉\\s*杂交(?:图)?(?:\\s+(.+))?$"), fnc: "flowerChart" },
         { reg: rule("花卉\\s+(.+)$"), fnc: "flower" },
         { reg: rule("菜谱\\s+(.+)$"), fnc: "recipe" },
         { reg: rule("(?:友邻|好感)\\s+(.+)$"), fnc: "neighbor" },
@@ -137,6 +139,29 @@ export class Codex extends PlanetApp {
     })
   }
 
+  /** p花卉杂交图 [花系] —— 全部杂交路线 */
+  async flowerChart(e) {
+    if (!this.enabled) return false
+    const m = this.match(e, rule("花卉\\s*杂交(?:图)?(?:\\s+(.+))?$"))
+    const q = (m?.[1] || "").trim()
+    const groups = buildFlowerChart(q)
+    if (!groups.length) {
+      return this.sendEmpty(
+        e,
+        q ? `没有找到「${q}」的杂交配方` : "暂时没有杂交配方",
+        "试试 p花卉杂交图 看全部花系，或 p花卉列表 看全部花种。"
+      )
+    }
+    return this.sendCard(
+      e,
+      flowerChartCard(groups, { subtitle: q ? `花系：${q} · ${groups.length} 个花系` : "" }),
+      {
+        tag: "flower-chart",
+        text: flowerChartText(groups)
+      }
+    )
+  }
+
   async recipe(e) {
     if (!this.enabled) return false
     const q = (this.match(e, rule("菜谱\\s+(.+)$"))?.[1] || "").trim()
@@ -232,7 +257,7 @@ export class Codex extends PlanetApp {
     )
   }
 
-  /** p兑换码 [码] —— 实时接口 + 本地快照合并 */
+  /** p兑换码 [码] —— xinggu + holyfox 快照合并，列表只显示未过期 */
   async codes(e) {
     if (!this.enabled) return false
     const m = this.match(e, rule("(?:兑换码|code|cdk)(?:\\s+(\\S+))?$"))
@@ -243,10 +268,27 @@ export class Codex extends PlanetApp {
     if (q) {
       const hit = all.find((c) => c.code.toUpperCase() === q) || all.find((c) => c.code.toUpperCase().includes(q))
       if (!hit) return this.sendEmpty(e, `没有找到兑换码「${q}」`, "发 p兑换码 看全部。")
-      return e.reply([`兑换码：${hit.code}`, `奖励：${hit.reward || "—"}`, `来源：${hit.source}`].join("\n"), false, { at: false })
+      const expired = isExpired(hit.expires)
+      return e.reply(
+        [
+          `兑换码：${hit.code}`,
+          `奖励：${hit.reward || "—"}`,
+          `来源：${hit.source}`,
+          hit.expires ? `到期：${hit.expires}` : "",
+          `状态：${expired ? "已过期" : "可用"}`
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        false,
+        { at: false }
+      )
     }
 
-    const data = { codes: all, instructions: codeInstructions() }
+    const usable = all.filter((c) => !isExpired(c.expires))
+    if (!usable.length) {
+      return this.sendEmpty(e, "当前没有未过期兑换码", "发 p同步数据 更新兑换码快照。")
+    }
+    const data = { codes: usable, instructions: codeInstructions() }
     return this.sendCard(e, codeCard(data), { tag: "codes", text: codeText(data) })
   }
 

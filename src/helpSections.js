@@ -8,6 +8,7 @@ export const HELP_SECTIONS = [
       { cmd: "p生物 <名>", desc: "栖息地 / 季节 / 天气" },
       { cmd: "p物品 / p服饰 <名>", desc: "品质 / 穿搭 / 获取方式" },
       { cmd: "p花卉 <名>", desc: "杂交路线" },
+      { cmd: "p花卉杂交图 [花系]", desc: "全部杂交配方 / 单花系流程图" },
       { cmd: "p作物 <名>", desc: "品种 / 生长 / 种子获取" },
       { cmd: "p菜谱 <名>", desc: "详情 / 食材反查" },
       { cmd: "p友邻 <名>", desc: "档案 / 礼物 / 故事" }
@@ -49,6 +50,26 @@ export const HELP_SECTIONS = [
     ]
   },
   {
+    title: "社区互动",
+    icon: "🧑‍🌾",
+    items: [
+      { cmd: "p组队 [关键词]", desc: "联机组队 / 交友帖" },
+      { cmd: "p邀请码 列表 [关键词]", desc: "查看别人分享的邀请码" },
+      { cmd: "p谷地工坊 [关键词]", desc: "星球分享 / 谷地工坊" },
+      { cmd: "p栖地 [名称/家具]", desc: "小栖地需求清单" }
+    ]
+  },
+  {
+    title: "官方资讯",
+    icon: "📰",
+    items: [
+      { cmd: "p档案馆 <关键词>", desc: "搜米游社繁星档案馆" },
+      { cmd: "p公告", desc: "官方版区最新公告" },
+      { cmd: "p热帖", desc: "社区热帖" },
+      { cmd: "p攻略 [关键词]", desc: "种星指南" }
+    ]
+  },
+  {
     title: "发布与绑定",
     icon: "📝",
     items: [
@@ -71,6 +92,14 @@ export const HELP_SECTIONS = [
       { cmd: "p兑换码", desc: "可用兑换码" },
       { cmd: "p兑换 <码> / p一键兑换", desc: "兑换单个 / 全部" },
       { cmd: "p解绑ck", desc: "解绑账号" }
+    ]
+  },
+  {
+    title: "数据与维护",
+    icon: "🗂️",
+    items: [
+      { cmd: "p数据状态", desc: "数据源版本 / 最后同步时间" },
+      { cmd: "p同步数据", desc: "手动同步（管理员）" }
     ]
   }
 ]

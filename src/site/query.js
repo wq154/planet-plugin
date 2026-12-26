@@ -57,3 +57,48 @@ export function filterGroupsByKeyword(groups, kw) {
   }
   return out
 }
+
+const textHit = (kw, ...parts) => {
+  const k = String(kw || "").trim().toLowerCase()
+  if (!k) return true
+  return parts.filter(Boolean).some((p) => String(p).toLowerCase().includes(k))
+}
+
+/** 组队/交友帖：按标题、玩法、作者、星空码过滤 */
+export function filterTeamPosts(items = [], kw = "") {
+  return (items || []).filter((it) => textHit(kw, it.title, it.game, it.authorName, it.starCode, it.description))
+}
+
+/** 邀请码活动类型的人类可读名称 */
+export function inviteActivityName(activity) {
+  return (
+    {
+      team_up: "组队邀请",
+      star_gift: "星海赠礼",
+      invite: "邀请码",
+      friend: "好友邀请"
+    }[activity] || activity || "邀请码"
+  )
+}
+
+/** 邀请码：按码、活动类型、标题、作者过滤 */
+export function filterInviteItems(items = [], kw = "") {
+  return (items || []).filter((it) =>
+    textHit(kw, it.code, it.activity, inviteActivityName(it.activity), it.title, it.authorName, it.source)
+  )
+}
+
+/** 星球分享/谷地工坊：按标题、描述、作者过滤 */
+export function filterPlanetShares(items = [], kw = "") {
+  return (items || []).filter((it) => textHit(kw, it.title, it.description, it.uploaderName, it.author))
+}
+
+/** 小栖地：按地块名、友邻、备注、所需家具名过滤 */
+export function filterHabitatPlots(plots = [], kw = "") {
+  const k = String(kw || "").trim().toLowerCase()
+  if (!k) return plots || []
+  return (plots || []).filter((plot) => {
+    if (textHit(k, plot.name, plot.neighbor, plot.note, plot.id)) return true
+    return (plot.items || []).some((it) => textHit(k, it.name, it.source, it.note))
+  })
+}

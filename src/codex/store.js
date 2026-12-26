@@ -104,6 +104,35 @@ export function flowerCrossbreeds(name) {
   }
   return { from, into }
 }
+/**
+ * 花卉杂交全图数据：按花系分组。
+ * @param {string} familyQuery 花系关键词，为空返回全部花系
+ */
+export function flowerChart(familyQuery = "") {
+  const q = norm(familyQuery)
+  const map = new Map()
+  for (const c of crossbreed()) {
+    const family = String(c.family || "其他").trim() || "其他"
+    if (q && !norm(family).includes(q)) continue
+    if (!map.has(family)) map.set(family, { family, flowers: new Set(), recipes: [] })
+    map.get(family).recipes.push({ ...c })
+  }
+  for (const f of flowers()) {
+    const family = String(f.family || "").trim()
+    if (!family || !map.has(family)) continue
+    if (f.name) map.get(family).flowers.add(f.name)
+  }
+  return [...map.values()]
+    .map((g) => ({
+      family: g.family,
+      flowers: [...g.flowers].sort((a, b) => a.localeCompare(b, "zh-CN")),
+      recipes: g.recipes.sort((a, b) => {
+        const grade = String(a.grade || "").localeCompare(String(b.grade || ""))
+        return grade || String(a.result || "").localeCompare(String(b.result || ""), "zh-CN")
+      })
+    }))
+    .sort((a, b) => a.family.localeCompare(b.family, "zh-CN"))
+}
 export function crops() {
   return (load("crops")?.crops || []).map((c) => ({
     ...c,
@@ -305,7 +334,7 @@ export function allCodes() {
     }
   }
 
-  add(load("codes")?.items, "实时接口", (c) => ({
+  add(load("codes")?.items, "xinggu 快照", (c) => ({
     code: c.code,
     reward: c.reward || "",
     scope: c.scope || "",

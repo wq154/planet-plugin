@@ -1,67 +1,88 @@
 {
- "count": 9,
+ "count": 12,
  "items": [
+  {
+   "code": "XBGDGOGO",
+   "reward": "奇物海哨 ×5",
+   "scope": "cn",
+   "expires": "2027-01-05",
+   "note": ""
+  },
   {
    "code": "XBGD1204",
    "reward": "奇物海哨 ×10",
-   "scope": "",
-   "expires": "",
+   "scope": "cn",
+   "expires": "2027-01-03",
    "note": ""
   },
   {
-   "code": "XBGD1204CC",
-   "reward": "碎钱 ×100、石英 ×1、碎石 ×10",
-   "scope": "",
-   "expires": "",
-   "note": ""
-  },
-  {
-   "code": "XBGDwbTT",
-   "reward": "微博专属头像",
-   "scope": "",
-   "expires": "",
+   "code": "PTPLCOZYGIFT",
+   "reward": "奇物海哨 ×5",
+   "scope": "global",
+   "expires": "2027-01-05",
    "note": ""
   },
   {
    "code": "PTPL1204",
    "reward": "奇物海哨 ×10",
-   "scope": "",
-   "expires": "",
+   "scope": "global",
+   "expires": "2027-01-03",
    "note": ""
   },
   {
-   "code": "CUPTPL1204",
-   "reward": "碎钱 ×100、石英 ×1、碎石 ×10",
-   "scope": "",
-   "expires": "",
+   "code": "8BPTGJZNWM8Z",
+   "reward": "碎钱 ×50",
+   "scope": "global",
+   "expires": "2026-12-17",
    "note": ""
   },
   {
-   "code": "EB6BZW2FK4YV",
-   "reward": "小海哨 ×1、露卡芽 ×60",
-   "scope": "",
-   "expires": "",
-   "note": ""
-  },
-  {
-   "code": "PTPL1204SMURFS",
-   "reward": "碎钱 ×100、热木 ×10",
-   "scope": "",
-   "expires": "",
+   "code": "PTPL1204MIRALA",
+   "reward": "碎钱 ×100、碎木 ×10",
+   "scope": "global",
+   "expires": "2027-02-24",
    "note": ""
   },
   {
    "code": "PTPL1204MUFFIN",
    "reward": "碎钱 ×100、碎木 ×10",
-   "scope": "",
-   "expires": "",
+   "scope": "global",
+   "expires": "2027-02-24",
    "note": ""
   },
   {
-   "code": "PTPL1204MIRALA",
-   "reward": "联动资源礼包",
-   "scope": "",
-   "expires": "",
+   "code": "PTPL1204SMURFS",
+   "reward": "碎钱 ×100、热木 ×10",
+   "scope": "global",
+   "expires": "2027-02-24",
+   "note": ""
+  },
+  {
+   "code": "EB6BZW2FK4YV",
+   "reward": "小海哨 ×1、露卡芽 ×60",
+   "scope": "global",
+   "expires": "2027-02-24",
+   "note": ""
+  },
+  {
+   "code": "CUPTPL1204",
+   "reward": "碎钱 ×100、石英 ×1、碎石 ×10",
+   "scope": "global",
+   "expires": "2027-02-24",
+   "note": ""
+  },
+  {
+   "code": "XBGDwbTT",
+   "reward": "微博专属头像",
+   "scope": "cn",
+   "expires": "2027-03-31",
+   "note": ""
+  },
+  {
+   "code": "XBGD1204CC",
+   "reward": "碎钱 ×100、石英 ×1、碎石 ×10",
+   "scope": "cn",
+   "expires": "2027-02-24",
    "note": ""
   }
  ],

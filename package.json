@@ -1,7 +1,7 @@
 {
   "name": "planet-plugin",
-  "version": "2.3.0",
-  "description": "星布谷地图鉴与米游社查询插件，适用于 TRSS-Yunzai / Yunzai-Bot",
+  "version": "2.4.0",
+  "description": "星布谷地图鉴、社区与米游社资讯查询插件，适用于 TRSS-Yunzai / Yunzai-Bot",
   "type": "module",
   "main": "index.js",
   "private": true,
@@ -18,7 +18,7 @@
   ],
   "license": "MIT",
   "scripts": {
-    "test": "node --test tests/codex.test.mjs tests/codeCard.test.mjs tests/codexCard.test.mjs tests/compat.test.mjs tests/communityFix.test.mjs tests/mysAccount.test.mjs tests/transform.test.mjs tests/resilience.test.mjs tests/daily.test.mjs",
+    "test": "node --test tests/codex.test.mjs tests/codeCard.test.mjs tests/codexCard.test.mjs tests/compat.test.mjs tests/communityFix.test.mjs tests/communityQuery.test.mjs tests/flowerChart.test.mjs tests/wikiApi.test.mjs tests/mysAccount.test.mjs tests/transform.test.mjs tests/resilience.test.mjs tests/daily.test.mjs",
     "sync": "node scripts/sync-data.mjs",
     "sync:force": "node scripts/sync-data.mjs --force",
     "sync:dry": "node scripts/sync-data.mjs --dry"

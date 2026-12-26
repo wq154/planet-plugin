@@ -329,3 +329,54 @@ export function codexText(type, entry, extra = {}) {
   if (entry.intro_text) lines.push("", entry.intro_text)
   return lines.join("\n")
 }
+
+const CHART_CSS = `
+.chart-grid{column-count:2;column-gap:18px}
+.chart-family{break-inside:avoid;display:inline-block;width:100%;background:var(--cream);border-radius:var(--r-md);
+  padding:18px 22px 8px;margin-bottom:16px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
+.chart-family-title{display:flex;align-items:baseline;gap:12px;font-size:30px;font-weight:900;color:#4f4438;
+  padding-bottom:8px;border-bottom:3px dotted rgba(185,174,134,.35)}
+.chart-family-title .cnt{font-size:19px;font-weight:700;color:#9a9077}
+.chart-flowers{font-size:19px;font-weight:700;color:#8b8069;line-height:1.5;margin:8px 0 4px}
+.chart-family .cb-row{padding:8px 0;margin:0;box-shadow:none;border-bottom:2px dotted rgba(185,174,134,.22)}
+.chart-family .cb-row:last-child{border-bottom:none}
+.chart-family .cb-p,.chart-family .cb-res{font-size:22px;padding:5px 12px}
+.chart-family .cb-op{font-size:22px}
+`
+
+/** 花卉杂交全图 */
+export function flowerChartCard(groups = [], { title = "花卉杂交图", subtitle = "" } = {}) {
+  const total = groups.reduce((n, g) => n + (g.recipes?.length || 0), 0)
+  const blocks = groups
+    .map((g) => {
+      const flowers = (g.flowers || []).length
+        ? `<div class="chart-flowers">花色：${esc(g.flowers.join("、"))}</div>`
+        : ""
+      return `<div class="chart-family">
+        <div class="chart-family-title">${esc(g.family)}<span class="cnt">${g.recipes?.length || 0} 条路线</span></div>
+        ${flowers}
+        <div class="cb-list">${renderCrossbreedRows(g.recipes || [])}</div>
+      </div>`
+    })
+    .join("")
+  const body = `
+  <div class="main">
+    <h1 class="page-title">${esc(title)}</h1>
+    <p class="page-sub">${esc(subtitle || `共 ${groups.length} 个花系 · ${total} 条杂交路线`)}</p>
+    <div class="chart-grid">${blocks || `<div class="kcard"><div class="n">暂时没有杂交配方</div></div>`}</div>
+    <div class="footnote">亲本 + 亲本 → 结果；将同花系花株相邻种植并每天浇水，概率出新色花株</div>
+  </div>`
+  return shell({ title: "星布谷地", small: "花卉杂交", body, width: 1380, extraCss: DETAIL_CSS + CHART_CSS })
+}
+
+/** 花卉杂交全图纯文本 */
+export function flowerChartText(groups = []) {
+  const lines = ["【花卉杂交图】"]
+  for (const g of groups) {
+    lines.push("", `${g.family}（${g.recipes?.length || 0} 条路线）`)
+    if (g.flowers?.length) lines.push(`花色：${g.flowers.join("、")}`)
+    for (const c of g.recipes || []) lines.push(`· ${c.parent1} + ${c.parent2} → ${c.result}`)
+  }
+  if (!groups.length) lines.push("暂时没有杂交配方")
+  return lines.join("\n")
+}

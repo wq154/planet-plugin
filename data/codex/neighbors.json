@@ -1,5 +1,5 @@
 {
- "version": "130000000000000002",
+ "version": "170000000000000002",
  "count": 12,
  "items": [
   {
@@ -7072,7 +7072,7 @@
    "intro_title": "",
    "intro_text": "没有人知道我是谁，从哪里来，于是她们照顾了我……给我起名，幻雪。",
    "avatar": "https://img5.i7f.cn/media/catalog-png/xinggu/sha256/5d1aa6982564c1cd54b4c1a07c5551c1db488010817df6b85410f95d749403d7.png",
-   "portrait": "",
+   "portrait": "https://img6.i7f.cn/media/catalog-png/neighbors/portraits/%E5%B9%BB%E9%9B%AA.png",
    "likes": [
     {
      "icon": "",

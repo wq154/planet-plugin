@@ -65,5 +65,11 @@ export function codeCard({ codes = [], instructions = "" } = {}) {
 }
 
 export function codeText({ codes = [] } = {}) {
-  return ["【兑换码】", ...codes.map((c) => `${c.code}　${c.reward || ""}　(${c.source})`)].join("\n")
+  return [
+    "【兑换码】",
+    ...codes.map(
+      (c) =>
+        `${c.code}　${c.reward || ""}　(${c.source})${c.expires ? `　${c.expires} 到期` : ""}`
+    )
+  ].join("\n")
 }
