@@ -1,11 +1,14 @@
 // 同步 MaaPetit 的手册数据（生物 / 作物 / 花卉 / 友邻 / 星海 / 料理）
 // 数据来自 GitHub 仓库 architect9331/MaaPetit（AGPL-3.0），只读拉取到本地缓存。
+// 策略：优先直连 raw.githubusercontent.com（支持 If-None-Match / 304 跳过与可选 githubProxy），
+// 失败再回退 GitHub Contents API，避开匿名 API 每小时 60 次限流。
 // 用法：
 //   node scripts/sync-maapetit.mjs           只同步有变化的
 //   node scripts/sync-maapetit.mjs --force   强制重写
 //   node scripts/sync-maapetit.mjs --dry     只看会改什么
 import crypto from "node:crypto"
 import fs from "node:fs/promises"
+import fsSync from "node:fs"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
@@ -14,7 +17,7 @@ const OUT = path.join(ROOT, "data", "maapetit")
 const STATE = path.join(OUT, "sync-state.json")
 const REPO = "architect9331/MaaPetit"
 const BRANCH = "main"
-const UA = "planet-plugin/2.2 (data sync; low rate)"
+const UA = "planet-plugin/2.3 (data sync; low rate)"
 
 const args = process.argv.slice(2)
 const FORCE = args.includes("--force")
@@ -33,14 +36,39 @@ const FILES = [
   { file: "material_prices.json", path: "resource/data/material_prices.json", label: "材料价格" }
 ]
 
-async function fetchText(url, retries = 2) {
+/** 构造 raw.githubusercontent.com 地址，支持可选 githubProxy 前缀或 {url} 模板 */
+export function buildRawUrl(filePath, githubProxy = "") {
+  const raw = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${filePath}`
+  const proxy = String(githubProxy || "").trim()
+  if (!proxy) return raw
+  if (proxy.includes("{url}")) return proxy.replace("{url}", raw)
+  return `${proxy.replace(/\/+$/, "")}/${raw}`
+}
+
+async function resolveGithubProxy() {
+  const envProxy = String(process.env.GITHUB_PROXY || "").trim()
+  if (envProxy) return envProxy
+  try {
+    const { getCfg } = await import("../src/config/config.js")
+    return String(getCfg()?.sync?.githubProxy || "").trim()
+  } catch {
+    return ""
+  }
+}
+
+async function fetchWithEtag(url, { etag = "", retries = 2, timeout = 25000, fetchImpl = fetch } = {}) {
   for (let i = 0; i <= retries; i++) {
     const ac = new AbortController()
-    const timer = setTimeout(() => ac.abort(), 25000)
+    const timer = setTimeout(() => ac.abort(), timeout)
     try {
-      const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "*/*" }, signal: ac.signal })
+      const headers = { "User-Agent": UA, Accept: "*/*" }
+      if (etag) headers["If-None-Match"] = etag
+      const r = await fetchImpl(url, { headers, signal: ac.signal })
+      if (r.status === 304) {
+        return { notModified: true, etag: r.headers?.get?.("etag") || etag, text: "" }
+      }
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
-      return await r.text()
+      return { notModified: false, etag: r.headers?.get?.("etag") || "", text: await r.text() }
     } catch (err) {
       if (i === retries) throw err
       await new Promise((res) => setTimeout(res, 1200 * (i + 1)))
@@ -50,16 +78,27 @@ async function fetchText(url, retries = 2) {
   }
 }
 
-async function fetchFile(filePath) {
-  // 优先 GitHub API（返回 base64），raw 作为兜底
+/**
+ * 优先请求 raw.githubusercontent.com（支持 ETag/304 与 githubProxy），
+ * 失败再回退 GitHub Contents API。
+ */
+export async function fetchMaaFile(filePath, { etag = "", githubProxy = "", fetchImpl = fetch, retries = 2 } = {}) {
+  const rawUrl = buildRawUrl(filePath, githubProxy)
   try {
-    const api = `https://api.github.com/repos/${REPO}/contents/${filePath}?ref=${BRANCH}`
-    const j = JSON.parse(await fetchText(api))
-    if (j?.content) return Buffer.from(j.content, "base64").toString("utf8")
+    return await fetchWithEtag(rawUrl, { etag, retries, fetchImpl })
+  } catch {
+    const apiUrl = `https://api.github.com/repos/${REPO}/contents/${filePath}?ref=${BRANCH}`
+    const res = await fetchWithEtag(apiUrl, { etag, retries: Math.min(retries, 1), fetchImpl })
+    if (res.notModified) return res
+    const j = JSON.parse(res.text)
+    if (j?.content) {
+      return {
+        notModified: false,
+        etag: res.etag,
+        text: Buffer.from(j.content, "base64").toString("utf8")
+      }
+    }
     throw new Error("接口未返回 content")
-  } catch (err) {
-    const raw = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${filePath}`
-    return await fetchText(raw)
   }
 }
 
@@ -75,6 +114,7 @@ async function readState() {
 
 async function main() {
   const state = await readState()
+  const githubProxy = await resolveGithubProxy()
   await fs.mkdir(OUT, { recursive: true })
 
   let changed = 0
@@ -84,21 +124,43 @@ async function main() {
 
   for (const job of FILES) {
     try {
-      const text = await fetchFile(job.path)
-      const hash = sha256(text)
       const prev = state.files?.[job.file]
-      if (!FORCE && prev?.sha256 === hash) {
+      const localPath = path.join(OUT, job.file)
+      const hasLocal = fsSync.existsSync(localPath)
+      const useEtag = !FORCE && hasLocal ? prev?.etag || "" : ""
+
+      const res = await fetchMaaFile(job.path, { etag: useEtag, githubProxy })
+      if (res.notModified) {
         ok++
+        if (res.etag && res.etag !== prev?.etag) {
+          state.files = { ...(state.files || {}), [job.file]: { ...prev, etag: res.etag } }
+        }
+        log(`= ${job.label} 未变化（304），跳过`)
+        summary.push(`${job.label} 未变`)
+        continue
+      }
+
+      const text = res.text
+      const hash = sha256(text)
+      if (!FORCE && hasLocal && prev?.sha256 === hash) {
+        ok++
+        if (res.etag && res.etag !== prev?.etag) {
+          state.files = { ...(state.files || {}), [job.file]: { ...prev, etag: res.etag } }
+        }
         log(`= ${job.label} 未变化，跳过`)
         summary.push(`${job.label} 未变`)
         continue
       }
+
       if (DRY) {
         log(`[dry] 会写入 ${job.file}（${text.length} 字节）`)
       } else {
-        await fs.writeFile(path.join(OUT, job.file), text, "utf8")
+        await fs.writeFile(localPath, text, "utf8")
       }
-      state.files = { ...(state.files || {}), [job.file]: { sha256: hash, bytes: text.length } }
+      state.files = {
+        ...(state.files || {}),
+        [job.file]: { sha256: hash, bytes: text.length, etag: res.etag || "" }
+      }
       changed++
       ok++
       log(`✓ ${job.label} 已更新（${(text.length / 1024).toFixed(0)}KB）`)

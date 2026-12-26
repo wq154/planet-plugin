@@ -19,12 +19,16 @@ render:
   scale: 2
   # 同一份 HTML 的结果缓存，默认关闭
   cache: false
+  # 渲染时按需将外链图标懒缓存到 data/img-cache/，加快出图并防图床抖动
+  imageCache: true
 
 sync:
   # 图鉴数据自动同步（菜谱 / 友邻 / 花卉 / 星屿 / 兑换码）
   enabled: true
   # 定时任务 cron（秒 分 时 日 月 周）
   cron: "0 10 4 * * ?"
+  # 可选 GitHub 加速代理前缀（仅用于 MaaPetit raw 拉取，如 https://ghproxy.net/，留空直连）
+  githubProxy: ""
 
 # 米游社账号。留空时会自动读取本机 Yunzai 已绑定的账号，
 # 也可以通过指令 p绑定ck 单独绑定。

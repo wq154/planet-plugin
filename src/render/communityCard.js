@@ -4,8 +4,9 @@ import { siteUrl } from "../site/api.js"
 /** 星谷社区卡片：菜价 / 商店 / 排行 / 活动（基于新设计语言统一换装） */
 
 const CSS = `
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pcell{
+  min-width:0;
   background:var(--pp-paper-pure);
   border-radius:var(--pp-r-md);
   padding:20px 22px;
@@ -147,7 +148,7 @@ export function priceCard(items = []) {
     .map(
       (r) => `<div class="pcell">
       <div class="nm">${esc(r.name)}</div>
-      <div class="vl">${suiqianIcon("30px")}<span>${r.val}</span><small>碎钱</small></div>
+      <div class="vl">${suiqianIcon("28px")}<span>${r.val}</span></div>
       <div class="sub">${esc(fmtTime(r.at)) || "—"}</div>
     </div>`
     )
@@ -328,7 +329,7 @@ export function priceRankCard(groups = [], topN = 5) {
           (r, i) => `<div class="crow${i === 0 ? " is-first" : ""}">
         <span class="no">${i + 1}</span>
         <span class="code">${esc(r.starCode)}</span>
-        <span class="pr">${suiqianIcon("28px")}<span>${r.price}</span><small>碎钱</small></span>
+        <span class="pr">${suiqianIcon("28px")}<span>${r.price}</span></span>
       </div>`
         )
         .join("")
