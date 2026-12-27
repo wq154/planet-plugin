@@ -182,7 +182,7 @@ function treeLineColor(grade) {
   return TREE_LINE_COLOR[String(grade || "").trim()] || "#9a9077"
 }
 
-/** 把花系杂交树排成带图标的节点 + SVG 折线 */
+/** 把花系杂交图排成带图标的节点 + SVG 折线 */
 export function renderFlowerTree(tree, meta = {}, { focus = "" } = {}) {
   const nodes = tree?.nodes || []
   const edges = tree?.edges || []
@@ -323,7 +323,7 @@ export function codexDetail(type, entry, extra = {}) {
 
   const flowerTree = type === "flower" && extra.tree ? extra.tree : null
   const flowerTreeHtml = flowerTree
-    ? `<div class="panel deco"><div class="sec-title">杂交树</div>${renderFlowerTree(flowerTree, extra.meta || {}, { focus: entry.name })}</div>`
+    ? `<div class="panel deco"><div class="sec-title">杂交图</div>${renderFlowerTree(flowerTree, extra.meta || {}, { focus: entry.name })}</div>`
     : ""
   const cbFrom = type === "flower" && !flowerTree ? (extra.crossbreeds?.from || []) : []
   const cbInto = type === "flower" && !flowerTree ? (extra.crossbreeds?.into || []) : []
