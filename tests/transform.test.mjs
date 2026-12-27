@@ -105,9 +105,12 @@ test("myShop and recognizeShopShot use sendCard across all adapters", () => {
 
 test("HELP_SECTIONS covers core commands without duplicate entries", () => {
   const cmds = HELP_SECTIONS.flatMap((s) => s.items.map((i) => i.cmd))
+  const texts = HELP_SECTIONS.flatMap((s) => s.items.map((i) => `${i.cmd} ${i.desc}`))
   assert.equal(new Set(cmds).size, cmds.length)
   assert.ok(cmds.some((c) => c.includes("p作物")))
   assert.ok(cmds.some((c) => c.includes("p服饰")))
   assert.ok(cmds.some((c) => c.includes("p寄售 / p求购 [物品]")))
-  assert.ok(cmds.some((c) => c.includes("解绑星空码")))
+  assert.ok(texts.some((t) => t.includes("p我的星空码") && t.includes("解绑")))
+  assert.ok(!cmds.some((c) => c.includes("p图鉴")))
+  assert.ok(!cmds.some((c) => c.includes("p数据状态")))
 })
