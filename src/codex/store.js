@@ -15,6 +15,7 @@ import { mpReady, mpRecipeList, mpRecipeToEntry } from "../maapetit/store.js"
  *   ref_starsea.json  星海参考
  */
 const DIR = path.join(pluginRoot, "data", "codex")
+const LOCAL_CODES_FILE = path.join(pluginRoot, "data", "codes-local.json")
 const cache = new Map()
 
 function load(name) {
@@ -324,17 +325,74 @@ export function reload() {
 }
 
 /**
+ * 本地兑换码覆盖：成功兑换的新码收录，提示过期的码移除。
+ * 不改同步下来的 codes.json / codes-holyfox.json，避免更新时被覆盖。
+ */
+export function readLocalCodes(file = LOCAL_CODES_FILE) {
+  try {
+    const j = JSON.parse(fs.readFileSync(file, "utf8"))
+    return {
+      added: j && typeof j.added === "object" && j.added ? j.added : {},
+      removed: Array.isArray(j?.removed) ? j.removed.map((c) => String(c).toUpperCase()) : []
+    }
+  } catch {
+    return { added: {}, removed: [] }
+  }
+}
+
+function saveLocalCodes(state, file = LOCAL_CODES_FILE) {
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, JSON.stringify(state, null, 2), "utf8")
+  } catch (err) {
+    globalThis.logger?.error?.(`[星布谷地] 本地兑换码保存失败：${err.message}`)
+  }
+}
+
+export function rememberLocalCode(code, extra = {}, file = LOCAL_CODES_FILE) {
+  const key = String(code || "").trim().toUpperCase()
+  if (!key) return null
+  const state = readLocalCodes(file)
+  state.removed = state.removed.filter((c) => c !== key)
+  const prev = state.added[key] || {}
+  const rec = {
+    ...prev,
+    code: key,
+    reward: extra.reward || prev.reward || "",
+    scope: extra.scope || prev.scope || "",
+    expires: extra.expires !== undefined ? extra.expires : (prev.expires || ""),
+    note: extra.note || prev.note || "本地兑换成功收录",
+    source: extra.source || prev.source || "本地收录",
+    addedAt: prev.addedAt || new Date().toISOString()
+  }
+  state.added[key] = rec
+  saveLocalCodes(state, file)
+  return rec
+}
+
+export function forgetLocalCode(code, file = LOCAL_CODES_FILE) {
+  const key = String(code || "").trim().toUpperCase()
+  if (!key) return
+  const state = readLocalCodes(file)
+  delete state.added[key]
+  if (!state.removed.includes(key)) state.removed.push(key)
+  saveLocalCodes(state, file)
+}
+
+/**
  * 兑换码：合并两个实时数据源，按 code 去重
  *   1. xinggu 实时接口
  *   2. holyfox 兑换码库
  */
-export function allCodes() {
+export function allCodes(localFile = LOCAL_CODES_FILE) {
+  const local = readLocalCodes(localFile)
+  const removed = new Set(local.removed || [])
   const map = new Map()
   const add = (list, source, pick) => {
     for (const raw of list || []) {
       const c = pick(raw)
       const k = String(c?.code || "").toUpperCase()
-      if (!k || map.has(k)) continue
+      if (!k || removed.has(k) || map.has(k)) continue
       map.set(k, { ...c, code: c.code, source })
     }
   }
@@ -355,6 +413,11 @@ export function allCodes() {
     note: c.note || ""
   }))
 
+  for (const [k, c] of Object.entries(local.added || {})) {
+    const key = String(c.code || k).toUpperCase()
+    if (!key || removed.has(key)) continue
+    map.set(key, { ...c, code: c.code || key, source: c.source || "本地收录" })
+  }
 
   return [...map.values()]
 }

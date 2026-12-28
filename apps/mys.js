@@ -5,7 +5,7 @@ import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot } from "../src/config/config.js"
 import { renderProfileCardHtml } from "../src/render/profileCard.js"
 import { fetchPlanetAll, cacheNpcIcon, cacheAvatar, regionName, exchangeCdkey } from "../src/mys/hygApi.js"
-import { allCodes } from "../src/codex/store.js"
+import { allCodes, rememberLocalCode, forgetLocalCode } from "../src/codex/store.js"
 import { isExpired } from "../src/site/time.js"
 import { rolesByCookie, HYG_BIZ } from "../src/mys/account.js"
 import { resolveHygAccount, setBoundRecord, removeBoundRecord, findAccountByUid } from "../src/mys/context.js"
@@ -246,9 +246,23 @@ export class Mys extends PlanetApp {
 
     const r = await exchangeCdkey(ctx.ck, ctx.uid, ctx.region || "prod_gf_cn", cdkey)
     const used = this.loadUsed(ctx.uid)
+    const key = cdkey.toUpperCase()
+    const known = allCodes().find((c) => String(c.code || "").toUpperCase() === key)
     if (r.ok || r.kind === "already") {
-      used.add(cdkey.toUpperCase())
+      used.add(key)
       this.saveUsed(ctx.uid, used)
+      // 新码兑换成功/已使用后收录；旧码保留原来源和未过期的到期日
+      const expires = known?.expires && !isExpired(known.expires) ? known.expires : ""
+      rememberLocalCode(key, {
+        reward: known?.reward || "",
+        scope: known?.scope || "",
+        expires,
+        source: known?.source || "本地收录",
+        note: r.ok ? "本地兑换成功收录" : "本账号已兑换"
+      })
+    } else if (r.kind === "expired") {
+      // 接口明确提示过期，从列表移除
+      forgetLocalCode(key)
     }
     return e.reply(
       [`【兑换${r.label}】`, `UID ${ctx.uid}`, `兑换码：${cdkey}`, `结果：${r.detail}`].join("\n"),
@@ -291,6 +305,8 @@ export class Mys extends PlanetApp {
       if (r.ok || r.kind === "already") {
         used.add(code.toUpperCase())
         this.saveUsed(ctx.uid, used)
+      } else if (r.kind === "expired") {
+        forgetLocalCode(code)
       }
       // 接口有频率限制，逐个之间停一下
       if (todo.indexOf(code) < todo.length - 1) await new Promise((res) => setTimeout(res, 6000))

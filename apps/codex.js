@@ -276,7 +276,7 @@ export class Codex extends PlanetApp {
 
     if (q) {
       const hit = all.find((c) => c.code.toUpperCase() === q) || all.find((c) => c.code.toUpperCase().includes(q))
-      if (!hit) return this.sendEmpty(e, `没有找到兑换码「${q}」`, "发 p兑换码 看全部。")
+      if (!hit) return this.sendEmpty(e, `没有找到兑换码「${q}」`, `要兑换新码请发 p兑换 ${q}；发 p兑换码 看全部。`)
       const expired = isExpired(hit.expires)
       return e.reply(
         [
