@@ -94,6 +94,20 @@ const DETAIL_CSS = `
 .ft-legend .lg{display:inline-flex;align-items:center;gap:6px}
 .ft-legend .ln{display:inline-block;width:22px;height:4px;border-radius:4px}
 
+/* 菜谱详情：只压缩上下间距，字号保持不变 */
+.recipe-main .hero{padding:18px 20px 14px;margin-bottom:16px}
+.recipe-main .hero .inner{padding:18px 22px;gap:22px}
+.recipe-main .hero h1{margin-top:6px}
+.recipe-main .kicker{padding:6px 16px}
+.recipe-main .kvs{padding:4px 24px;margin-bottom:16px}
+.recipe-main .kv{padding:12px 0;gap:20px}
+.recipe-main .panel{padding:18px 20px 16px;margin-bottom:16px}
+.recipe-main .sec-title{height:88px;margin-bottom:14px}
+.recipe-main .ing{gap:10px;margin-top:4px}
+.recipe-main .ing .it{padding:10px 18px}
+.recipe-main .prose{line-height:1.75}
+.recipe-main .prose p{margin-bottom:12px}
+
 `
 
 const LIST_CSS = `
@@ -346,13 +360,13 @@ export function codexDetail(type, entry, extra = {}) {
   const heroQ = qualityInfo(heroRawQ)
 
   const body = `
-  <div class="main">
+  <div class="main${type === "recipe" ? " recipe-main" : ""}">
     <div class="hero deco">
       <div class="inner deco">
         <div class="art">${icon ? `<img src="${icon}" alt="">` : `<span class="ph">${meta.icon}</span>`}</div>
         <div class="txt">
           <span class="kicker">${meta.icon} ${esc(kicker)}</span>
-          <h1>${esc(entry.name)}${heroQ ? (type === "recipe" ? `<span class="qdot" style="background:${heroQ.color}"></span>` : `<span class="q" style="background:${heroQ.color};color:${heroQ.fg}">${esc(heroQ.label)}</span>`) : ""}</h1>
+          <h1>${esc(entry.name)}${heroQ ? `<span class="q" style="background:${heroQ.color};color:${heroQ.fg}">${esc(heroQ.label)}</span>` : ""}</h1>
         </div>
       </div>
     </div>

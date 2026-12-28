@@ -142,3 +142,13 @@ test("all rendered cards include unified plugin footer", () => {
   const profileHtml = renderProfileCardHtml({ playerName: "测试玩家", uid: "12345" })
   assert.ok(profileHtml.includes(escapedFooter))
 })
+
+
+test("recipe detail uses text quality badge and compact spacing", () => {
+  const hit = findByType("recipe", "炒鲜蔬")
+  assert.ok(hit)
+  const html = codexDetail("recipe", hit.entry, extraFields("recipe", hit.entry))
+  assert.match(html, /class="main recipe-main"/)
+  assert.match(html, /<span class="q" style="background:#4f86c6;color:#fff">蓝色<\/span>/)
+  assert.match(html, /\.recipe-main \.kv\{padding:12px 0/)
+})
