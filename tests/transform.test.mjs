@@ -135,3 +135,13 @@ test("upload data supports uploading existing local items and reports failures",
   assert.match(block, /this\.uploadInBackground\(idt, items, e\)/)
   assert.match(src, /errors\.push\(`\$\{it\.name\}：\$\{reason\}`\)/)
 })
+
+
+test("official shelf changes are checked every minute and auto-uploaded", () => {
+  const src = fs.readFileSync(path.join(ROOT, "apps/community.js"), "utf8")
+  assert.match(src, /cron: "0 \* \* \* \* \?"/)
+  assert.match(src, /async checkUploadChanges\(\)/)
+  assert.match(src, /fetchMarketHome\(token\)/)
+  assert.match(src, /publishShopItem\(idt, it\.name\)/)
+  assert.match(src, /uploadState/)
+})

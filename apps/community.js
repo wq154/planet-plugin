@@ -27,6 +27,7 @@ import { getHygToken, fetchMarketHome, fetchGoodsList } from "../src/mys/marketA
 import { resolveHygAccount, boundRecord } from "../src/mys/context.js"
 import { recognizeShop } from "../src/ocr/ocr.js"
 import os from "node:os"
+import { pluginRoot } from "../src/config/config.js"
 
 /**
  * 星谷社区指令
@@ -65,8 +66,16 @@ export class Community extends PlanetApp {
         { reg: rule("商店(?:\\s+(.+))?$"), fnc: "shop" },
         { reg: rule("排行(?:\\s+(\\S+))?$"), fnc: "ranking" },
         { reg: rule("社区活动(?:\\s+(.+))?$"), fnc: "activity" }
+      ],
+      task: [
+        {
+          name: "[planet-plugin]市集货架自动上传",
+          cron: "0 * * * * ?",
+          fnc: () => this.checkUploadChanges()
+        }
       ]
     })
+    this._uploadChecking = false
   }
 
   qq(e) {
@@ -315,6 +324,18 @@ export class Community extends PlanetApp {
       return e.reply("取不到市集数据。可能是 Cookie 失效或米游社接口异常，稍后再试。", false, { at: false })
     }
 
+    // 上传开启时，把当前用户登记为货架变动监控对象
+    if (loadSettings().upload) {
+      const code = home.visitCode || getStarCode(this.qq(e))?.starCode || ""
+      if (code) {
+        this.registerUploadUser(this.qq(e), {
+          starCode: code,
+          uid: home.player?.uid || acc.uid,
+          gameName: home.player?.nickname || acc.nickname
+        })
+      }
+    }
+
     // 所有适配器统一出卡片图（原来只在官方 QQBot 渲染，NapCat 只回纯文本）
     return this.sendCard(e, myMarketCard(home), { tag: "my-market", text: myMarketText(home) })
   }
@@ -458,9 +479,114 @@ export class Community extends PlanetApp {
       }
     ]
 
+    if (loadSettings().upload) this.registerUploadUser(this.qq(e), idt)
+
     const card = shopGalleryCard(groups, { total: res.items.length, pageHint: note })
     const lines = [note, "", ...res.items.map((i) => `· ${i.name}`)]
     return this.sendCard(e, card, { tag: "shop-ocr", text: lines.join("\n") })
+  }
+
+  /** 读取所有已绑定星空码的用户，作为自动上传监控的兜底名单 */
+  readStarCodeBindings() {
+    try {
+      const db = JSON.parse(fs.readFileSync(path.join(pluginRoot, "data", "starcode.json"), "utf8")) || {}
+      return Object.entries(db).map(([qq, rec]) => ({
+        qq: String(qq),
+        starCode: rec?.starCode || "",
+        uid: rec?.uid || "",
+        gameName: rec?.gameName || ""
+      })).filter((x) => x.qq && x.starCode)
+    } catch {
+      return []
+    }
+  }
+
+  /** 记录需要监控货架变动的用户（上传开启时） */
+  registerUploadUser(qq, idt) {
+    if (!qq || !idt?.starCode) return
+    const db = loadSettings()
+    if (!db.upload) return
+    db.uploadUsers = {
+      ...(db.uploadUsers || {}),
+      [String(qq)]: {
+        starCode: String(idt.starCode).toUpperCase(),
+        uid: String(idt.uid || ""),
+        gameName: String(idt.gameName || ""),
+        updatedAt: new Date().toISOString()
+      }
+    }
+    saveSettings(db)
+  }
+
+  /**
+   * 每分钟检查一次开启上传的账号：官方货架新增商品就自动提交。
+   * 用星码 + 商品名记录已上传项，避免重复刷接口。
+   */
+  async checkUploadChanges() {
+    if (this._uploadChecking) return
+    const db = loadSettings()
+    if (!db.upload) return
+    this._uploadChecking = true
+    try {
+      let users = { ...(db.uploadUsers || {}) }
+      if (!Object.keys(users).length) {
+        for (const rec of this.readStarCodeBindings()) {
+          users[rec.qq] = { starCode: rec.starCode, uid: rec.uid, gameName: rec.gameName }
+        }
+        if (Object.keys(users).length) {
+          db.uploadUsers = users
+          saveSettings(db)
+        }
+      }
+
+      for (const [qq, info] of Object.entries(users)) {
+        try {
+          const acc = await resolveHygAccount(qq)
+          if (!acc) continue
+          const token = await getHygToken(acc.ck, acc.uid, acc.region)
+          if (!token) continue
+          const home = await fetchMarketHome(token)
+          const goods = (home.goods || []).filter((g) => g?.name)
+          if (!goods.length) continue
+
+          const starCode = String(info?.starCode || home.visitCode || "").toUpperCase()
+          if (!starCode) continue
+          const state = db.uploadState?.[starCode] || {}
+          const done = new Set(Array.isArray(state.items) ? state.items : [])
+          const fresh = goods.filter((g) => !done.has(g.name))
+          if (!fresh.length) continue
+
+          const idt = {
+            starCode,
+            uid: info?.uid || acc.uid || home.player?.uid || "",
+            gameName: info?.gameName || acc.nickname || home.player?.nickname || ""
+          }
+          let uploaded = 0
+          for (const it of fresh.slice(0, 40)) {
+            try {
+              await publishShopItem(idt, it.name)
+              done.add(it.name)
+              uploaded++
+            } catch (err) {
+              globalThis.logger?.warn?.(`[星布谷地] 货架自动上传失败：${it.name}：${err?.message || err}`)
+            }
+            await new Promise((r) => setTimeout(r, 700))
+          }
+          if (uploaded) {
+            db.uploadState = {
+              ...(db.uploadState || {}),
+              [starCode]: { starCode, items: [...done], updatedAt: new Date().toISOString() }
+            }
+            saveSettings(db)
+            globalThis.logger?.mark?.(`[星布谷地] 货架自动上传：${starCode} 新增 ${uploaded} 件`)
+          }
+        } catch (err) {
+          globalThis.logger?.warn?.(`[星布谷地] 货架变动检查失败：${qq}：${err?.message || err}`)
+        }
+      }
+    } finally {
+      this._uploadChecking = false
+    }
   }
 
   /** 后台把新增商品上传到公开站（p上传数据 开启时） */
@@ -471,10 +597,12 @@ export class Community extends PlanetApp {
       let ok = 0
       let fail = 0
       const errors = []
+      const uploaded = []
       for (const it of items.slice(0, MAX)) {
         try {
           await publishShopItem(idt, it.name)
           ok++
+          uploaded.push(it.name)
         } catch (err) {
           fail++
           const reason = err?.message || String(err)
@@ -482,6 +610,16 @@ export class Community extends PlanetApp {
           globalThis.logger?.warn?.(`[星布谷地] 商品上传失败：${it.name}：${reason}`)
         }
         await new Promise((r) => setTimeout(r, DELAY))
+      }
+      if (uploaded.length && idt?.starCode) {
+        const db = loadSettings()
+        const code = String(idt.starCode).toUpperCase()
+        const prev = db.uploadState?.[code]?.items || []
+        db.uploadState = {
+          ...(db.uploadState || {}),
+          [code]: { starCode: code, items: [...new Set([...prev, ...uploaded])], updatedAt: new Date().toISOString() }
+        }
+        saveSettings(db)
       }
       const msg = `[星布谷地] 自动上传完成：成功 ${ok}${fail ? ` 失败 ${fail}` : ""}${items.length > MAX ? `（本次只传前 ${MAX} 件）` : ""}${errors.length ? `；${errors.slice(0, 3).join("；")}` : ""}`
       globalThis.logger?.mark?.(msg)
@@ -517,8 +655,8 @@ export class Community extends PlanetApp {
         [
           `本地数据上传：${db.upload ? "已开启" : "已关闭"}`,
           "",
-          "开启后，p商店 识别 新增的商品会自动提交到公开站点（审核后公开，单次最多 40 件）。",
-          "用法：p上传数据 开 / p上传数据 关",
+          "开启后会自动检查官方货架：新增商品直接提交公开站（审核后公开，单次最多 40 件）。",
+          "用法：p上传数据 开 / p上传数据 关 / p上传数据 上传",
           "",
           "需要已绑定星空码；菜价 / 寄售 / 求购 / 组队 / 邀请码仍需手动发布。"
         ].join("\n"),
@@ -530,7 +668,12 @@ export class Community extends PlanetApp {
     const on = ["开", "开启", "on"].includes(arg)
     db.upload = on
     saveSettings(db)
-    return e.reply(`本地数据上传已${on ? "开启" : "关闭"}。`, false, { at: false })
+    if (on) {
+      const idt = await this.identity(e)
+      if (idt) this.registerUploadUser(this.qq(e), idt)
+      this.checkUploadChanges().catch((err) => globalThis.logger?.warn?.(`[星布谷地] 首次货架检查失败：${err?.message || err}`))
+    }
+    return e.reply(`本地数据上传已${on ? "开启" : "关闭"}${on ? "，正在检查货架变化" : ""}。`, false, { at: false })
   }
 
   async shop(e) {

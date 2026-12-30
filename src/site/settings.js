@@ -7,7 +7,10 @@ const FILE = path.join(pluginRoot, "data", "settings.json")
 
 const DEFAULTS = {
   // 识别到的本地数据是否自动上传到公开站
-  upload: false
+  upload: false,
+  // 上传开启时监控货架变动的用户；uploadState 按星空码记已上传商品
+  uploadUsers: {},
+  uploadState: {}
 }
 
 export function loadSettings() {

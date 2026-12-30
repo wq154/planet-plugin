@@ -1,5 +1,4 @@
 import { shell, esc } from "./theme.js"
-import { pluginFooter } from "./footer.js"
 import { STORE_CSS, storeHeader, storeSection, storeGrid } from "./storeLayout.js"
 import { catalogItems } from "../codex/store.js"
 
@@ -135,12 +134,14 @@ export function myMarketCard(home) {
   const goodsSections = [...goodsGroups.entries()]
     .map(([title, items]) => storeSection({ title, items, meta: `${items.length} 件`, fallbackIcon: "📦" }))
     .join("")
-  const sub = [`星球：${playerName}`, `UID ${uid}`, `商品刷新 ${remain(countdown.goods)}`].join(" · ")
+  const sub = [`星球：${playerName}`, `UID ${uid}`, `上架 ${goods.length} 件`, `商品刷新 ${remain(countdown.goods)}`].join(" · ")
   const body = `
   <div class="main">
     <div class="st-block">
       ${storeHeader({ title: "格连商店", subtitle: sub, code: visitCode })}
-      ${goodsSections || `<div class="kcard"><div class="n">商品柜今天没货</div></div>`}
+      ${goods.length
+        ? `<div class="st-section-head">上架货物<span class="cnt">${goods.length} 件</span></div>${goodsSections || storeSection({ title: "上架货物", items: goods, meta: `${goods.length} 件`, fallbackIcon: "📦" })}`
+        : `<div class="kcard"><div class="n">商品柜今天没货</div></div>`}
       ${crops.length
         ? storeSection({ title: "菜市收购价", items: crops.slice().sort((a, b) => Number(b.price || 0) - Number(a.price || 0)), meta: "碎钱", fallbackIcon: "🌾" })
         : `<div class="st-section"><div class="st-section-head">菜市收购价<span class="cnt">碎钱</span></div><div class="kcard"><div class="n">今天还没上架作物</div></div></div>`}
@@ -149,7 +150,6 @@ export function myMarketCard(home) {
         : ""}
     </div>
     <div class="footnote">菜价刷新 ${remain(countdown.crop)} · 种子 ${remain(countdown.seed)} · 商品 ${remain(countdown.goods)}</div>
-    <div class="pp-store-footer">✦ ${esc(pluginFooter())} ✦</div>
   </div>`
   return shell({ title: "星布谷地", small: "我的商店", body, width: 1180, extraCss: STORE_CSS })
 }

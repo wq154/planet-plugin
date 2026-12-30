@@ -63,3 +63,18 @@ test("official market cards also use the store layout", () => {
   assert.match(marketShopCard(home), /格连商店/)
   assert.match(marketShopCard(home), /ABC12345/)
 })
+
+
+test("my shop shows goods heading once and only one footer", () => {
+  const html = myMarketCard({
+    player: { nickname: "测试玩家", uid: "12345" },
+    crops: [],
+    seeds: [],
+    goods: [{ name: "红橡木软垫单人椅", price: 1280, count: 2, icon: "" }],
+    countdown: { crop: 3600, seed: 7200, goods: 7200 },
+    visitCode: "GNZD8JHK"
+  })
+  assert.match(html, /上架货物/)
+  assert.match(html, /上架 1 件/)
+  assert.equal((html.match(/Created By/g) || []).length, 1)
+})
