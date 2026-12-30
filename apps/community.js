@@ -23,7 +23,7 @@ import { collectPrices, groupPricesByCrop, groupShopByCode, dedupeShopGroups, pa
 import { fillIcons } from "../src/site/icons.js"
 import { getQuotedImageUrl } from "../src/ocr/image.js"
 import { loadSettings, saveSettings } from "../src/site/settings.js"
-import { getHygToken, fetchMarketHome, fetchGoodsList } from "../src/mys/marketApi.js"
+import { getHygToken, fetchMarketHome, fetchGoodsList, clearTokenCache } from "../src/mys/marketApi.js"
 import { resolveHygAccount, boundRecord } from "../src/mys/context.js"
 import { recognizeShop } from "../src/ocr/ocr.js"
 import os from "node:os"
@@ -543,9 +543,19 @@ export class Community extends PlanetApp {
         try {
           const acc = await resolveHygAccount(qq)
           if (!acc) continue
-          const token = await getHygToken(acc.ck, acc.uid, acc.region)
+          let token = await getHygToken(acc.ck, acc.uid, acc.region)
           if (!token) continue
-          const home = await fetchMarketHome(token)
+          let home
+          try {
+            home = await fetchMarketHome(token)
+          } catch (err) {
+            // token 偶发失效：清缓存后重领一次，避免整个分钟白跑
+            if (!/请先登录|登录后/.test(String(err?.message || ""))) throw err
+            clearTokenCache()
+            token = await getHygToken(acc.ck, acc.uid, acc.region)
+            if (!token) throw err
+            home = await fetchMarketHome(token)
+          }
           const goods = (home.goods || []).filter((g) => g?.name)
           if (!goods.length) continue
 
