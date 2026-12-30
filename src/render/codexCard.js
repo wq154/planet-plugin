@@ -95,18 +95,18 @@ const DETAIL_CSS = `
 .ft-legend .ln{display:inline-block;width:22px;height:4px;border-radius:4px}
 
 /* 菜谱详情：只压缩上下间距，字号保持不变 */
-.recipe-main .hero{padding:18px 20px 14px;margin-bottom:16px}
-.recipe-main .hero .inner{padding:18px 22px;gap:22px}
-.recipe-main .hero h1{margin-top:6px}
-.recipe-main .kicker{padding:6px 16px}
-.recipe-main .kvs{padding:4px 24px;margin-bottom:16px}
-.recipe-main .kv{padding:12px 0;gap:20px}
-.recipe-main .panel{padding:18px 20px 16px;margin-bottom:16px}
-.recipe-main .sec-title{height:88px;margin-bottom:14px}
-.recipe-main .ing{gap:10px;margin-top:4px}
-.recipe-main .ing .it{padding:10px 18px}
-.recipe-main .prose{line-height:1.75}
-.recipe-main .prose p{margin-bottom:12px}
+.codex-main .hero{padding:18px 20px 14px;margin-bottom:16px}
+.codex-main .hero .inner{padding:18px 22px;gap:22px}
+.codex-main .hero h1{margin-top:6px}
+.codex-main .kicker{padding:6px 16px}
+.codex-main .kvs{padding:4px 24px;margin-bottom:16px}
+.codex-main .kv{padding:12px 0;gap:20px}
+.codex-main .panel{padding:18px 20px 16px;margin-bottom:16px}
+.codex-main .sec-title{height:88px;margin-bottom:14px}
+.codex-main .ing{gap:10px;margin-top:4px}
+.codex-main .ing .it{padding:10px 18px}
+.codex-main .prose{line-height:1.75}
+.codex-main .prose p{margin-bottom:12px}
 
 `
 
@@ -122,6 +122,14 @@ const LIST_CSS = `
 .it .sub{font-size:22px;font-weight:700;color:#8b8069;line-height:1.45;margin-top:4px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
 .it .qdot{width:20px;height:20px;flex:none;border-radius:50%;display:inline-block}
+
+.codex-main .page-title{margin-bottom:6px}
+.codex-main .page-sub{margin-bottom:16px}
+.codex-main .grid2{gap:12px}
+.codex-main .it{padding:12px 16px;gap:16px}
+.codex-main .it .ic{width:76px;height:76px;border-radius:20px}
+.codex-main .it .sub{margin-top:2px}
+.codex-main .footnote{margin:16px 0 6px}
 `
 
 function safeImage(url) {
@@ -360,7 +368,7 @@ export function codexDetail(type, entry, extra = {}) {
   const heroQ = qualityInfo(heroRawQ)
 
   const body = `
-  <div class="main${type === "recipe" ? " recipe-main" : ""}">
+  <div class="main codex-main${type === "recipe" ? " recipe-main" : ""}">
     <div class="hero deco">
       <div class="inner deco">
         <div class="art">${icon ? `<img src="${icon}" alt="">` : `<span class="ph">${meta.icon}</span>`}</div>
@@ -380,7 +388,7 @@ export function codexDetail(type, entry, extra = {}) {
     ${introHtml}
   </div>`
 
-  return shell({ title: "星布谷地", small: meta.label, body, width: 1180, extraCss: DETAIL_CSS })
+  return shell({ title: "星布谷地", small: meta.label, body, width: 1280, extraCss: DETAIL_CSS })
 }
 
 /** 列表卡 */
@@ -426,14 +434,14 @@ export function codexList({ title, subtitle = "", items = [], type = "catalog", 
   }
 
   const body = `
-  <div class="main">
+  <div class="main codex-main">
     <h1 class="page-title">${esc(title)}</h1>
     <p class="page-sub">${esc(subtitle || `共 ${items.length} 条`)}${totalPages > 1 ? ` · 第 ${curPage}/${totalPages} 页` : ""}</p>
     <div class="grid2">${rows || `<div class="kcard"><div class="n">没有数据</div></div>`}</div>
     <div class="footnote">共 ${items.length} 条${pageTip}</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: meta.label, body, width: 1180, extraCss: LIST_CSS })
+  return shell({ title: "星布谷地", small: meta.label, body, width: 1280, extraCss: LIST_CSS })
 }
 
 /** 纯文本详情（兜底） */
