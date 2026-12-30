@@ -1,11 +1,11 @@
-// 同步 MaaPetit 的手册数据（生物 / 作物 / 花卉 / 友邻 / 星海 / 料理）
-// 数据来自 GitHub 仓库 architect9331/MaaPetit（AGPL-3.0），只读拉取到本地缓存。
+// 同步 StarVale 的手册数据（生物 / 作物 / 花卉 / 友邻 / 星海 / 料理）
+// 数据来自 GitHub 仓库 wq154/StarVale（AGPL-3.0），只读拉取到本地缓存。
 // 策略：优先直连 raw.githubusercontent.com（支持 If-None-Match / 304 跳过与可选 githubProxy），
 // 失败再回退 GitHub Contents API，避开匿名 API 每小时 60 次限流。
 // 用法：
-//   node scripts/sync-maapetit.mjs           只同步有变化的
-//   node scripts/sync-maapetit.mjs --force   强制重写
-//   node scripts/sync-maapetit.mjs --dry     只看会改什么
+//   node scripts/sync-starvale.mjs           只同步有变化的
+//   node scripts/sync-starvale.mjs --force   强制重写
+//   node scripts/sync-starvale.mjs --dry     只看会改什么
 import crypto from "node:crypto"
 import fs from "node:fs/promises"
 import fsSync from "node:fs"
@@ -13,9 +13,9 @@ import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const OUT = path.join(ROOT, "data", "maapetit")
+const OUT = path.join(ROOT, "data", "starvale")
 const STATE = path.join(OUT, "sync-state.json")
-const REPO = "architect9331/MaaPetit"
+const REPO = "wq154/StarVale"
 const BRANCH = "main"
 const UA = "planet-plugin/2.3 (data sync; low rate)"
 
@@ -82,7 +82,7 @@ async function fetchWithEtag(url, { etag = "", retries = 2, timeout = 25000, fet
  * 优先请求 raw.githubusercontent.com（支持 ETag/304 与 githubProxy），
  * 失败再回退 GitHub Contents API。
  */
-export async function fetchMaaFile(filePath, { etag = "", githubProxy = "", fetchImpl = fetch, retries = 2 } = {}) {
+export async function fetchStarvaleFile(filePath, { etag = "", githubProxy = "", fetchImpl = fetch, retries = 2 } = {}) {
   const rawUrl = buildRawUrl(filePath, githubProxy)
   try {
     return await fetchWithEtag(rawUrl, { etag, retries, fetchImpl })
@@ -129,7 +129,7 @@ async function main() {
       const hasLocal = fsSync.existsSync(localPath)
       const useEtag = !FORCE && hasLocal ? prev?.etag || "" : ""
 
-      const res = await fetchMaaFile(job.path, { etag: useEtag, githubProxy })
+      const res = await fetchStarvaleFile(job.path, { etag: useEtag, githubProxy })
       if (res.notModified) {
         ok++
         if (res.etag && res.etag !== prev?.etag) {
@@ -187,7 +187,7 @@ async function main() {
   return changed
 }
 
-export { main as syncMaapetit }
+export { main as syncStarvale }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {

@@ -36,36 +36,36 @@ for (const file of files) {
 
 globalThis.logger?.mark?.(`[星布谷地] 插件已载入，共 ${Object.keys(apps).length} 个 app：${Object.keys(apps).join(", ")}`)
 
-// 首次安装时没有 data/maapetit（该目录不入库），后台从 GitHub 拉一次手册数据。
+// 首次安装时没有 data/starvale（该目录不入库），后台从 GitHub 拉一次手册数据。
 // 基础图鉴在仓库里，拉取失败也不影响插件使用。
 try {
-  const mpFile = path.join(__dirname, "data", "maapetit", "creatures.json")
+  const mpFile = path.join(__dirname, "data", "starvale", "creatures.json")
   if (!fs.existsSync(mpFile)) {
-    const syncScript = path.join(__dirname, "scripts", "sync-maapetit.mjs")
+    const syncScript = path.join(__dirname, "scripts", "sync-starvale.mjs")
     const child = spawn(process.execPath, [syncScript], {
       cwd: __dirname,
       windowsHide: true,
       stdio: "ignore"
     })
     child.on("error", (err) => {
-      globalThis.logger?.warn?.(`[星布谷地] MaaPetit 手册数据首次同步启动失败：${err.message}`)
+      globalThis.logger?.warn?.(`[星布谷地] StarVale 手册数据首次同步启动失败：${err.message}`)
     })
     child.on("close", async (code) => {
       if (code !== 0) {
-        globalThis.logger?.warn?.(`[星布谷地] MaaPetit 手册数据首次同步失败 code=${code}`)
+        globalThis.logger?.warn?.(`[星布谷地] StarVale 手册数据首次同步失败 code=${code}`)
         return
       }
       try {
-        const { reloadMaapetit } = await import("./src/maapetit/store.js")
-        reloadMaapetit()
-        globalThis.logger?.mark?.("[星布谷地] MaaPetit 手册数据首次同步完成")
+        const { reloadStarvale } = await import("./src/starvale/store.js")
+        reloadStarvale()
+        globalThis.logger?.mark?.("[星布谷地] StarVale 手册数据首次同步完成")
       } catch (err) {
-        globalThis.logger?.warn?.(`[星布谷地] MaaPetit 数据重载失败：${err.message}`)
+        globalThis.logger?.warn?.(`[星布谷地] StarVale 数据重载失败：${err.message}`)
       }
     })
   }
 } catch (err) {
-  globalThis.logger?.warn?.(`[星布谷地] MaaPetit 首次同步检查失败：${err.message}`)
+  globalThis.logger?.warn?.(`[星布谷地] StarVale 首次同步检查失败：${err.message}`)
 }
 
 export { apps }

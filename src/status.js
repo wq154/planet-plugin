@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { pluginRoot } from "./config/config.js"
 import { codexStats } from "./codex/store.js"
-import { mpStats } from "./maapetit/store.js"
+import { mpStats } from "./starvale/store.js"
 
 function readJson(rel, fallback) {
   try {
@@ -34,7 +34,7 @@ function ageText(hours) {
 
 export function getDataStatus(now = Date.now()) {
   const codexState = readJson("data/codex/sync-state.json", {})
-  const mpState = readJson("data/maapetit/sync-state.json", {})
+  const mpState = readJson("data/starvale/sync-state.json", {})
   const codes = readJson("data/codex/codes.json", { items: [] })
   const holyfox = readJson("data/codex/codes-holyfox.json", { items: [] })
   let stats = null
@@ -57,7 +57,7 @@ export function getDataStatus(now = Date.now()) {
       changed: Number(codexState.changed || 0),
       hours: ageHours(codexState.updatedAt, now)
     },
-    maapetit: {
+    starvale: {
       updatedAt: mpState.updatedAt || "",
       files: Object.keys(mpState.files || {}),
       hours: ageHours(mpState.updatedAt, now)
@@ -86,13 +86,13 @@ export function formatDataStatus(s) {
     )
   }
   if (s.mp) {
-    lines.push(`MaaPetit：${fmtCst(s.maapetit?.updatedAt)}（${ageText(s.maapetit?.hours)}）`)
+    lines.push(`StarVale：${fmtCst(s.starvale?.updatedAt)}（${ageText(s.starvale?.hours)}）`)
     lines.push(`  数据：作物 ${s.mp.crops} · 料理 ${s.mp.recipes} · 星屿 ${s.mp.islets} · 邻友 ${s.mp.neighbors}`)
   } else {
-    lines.push("MaaPetit：未导入（首次安装会在后台同步）")
+    lines.push("StarVale：未导入（首次安装会在后台同步）")
   }
   lines.push(`兑换码快照：xinggu ${s.codes?.xinggu ?? 0} 条 · holyfox ${s.codes?.holyfox ?? 0} 条`)
-  const stale = (s.codex?.hours ?? 0) > 36 || (s.maapetit?.hours ?? 0) > 36
+  const stale = (s.codex?.hours ?? 0) > 36 || (s.starvale?.hours ?? 0) > 36
   lines.push("")
   lines.push(stale ? "提示：数据已超过 36 小时未更新，可发 p同步数据（管理员）。" : "数据较新。")
   return lines.join("\n")

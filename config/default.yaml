@@ -27,7 +27,7 @@ sync:
   enabled: true
   # 定时任务 cron（秒 分 时 日 月 周）
   cron: "0 10 4 * * ?"
-  # 可选 GitHub 加速代理前缀（仅用于 MaaPetit raw 拉取，如 https://ghproxy.net/，留空直连）
+  # 可选 GitHub 加速代理前缀（仅用于 StarVale raw 拉取，如 https://ghproxy.net/，留空直连）
   githubProxy: ""
 
 # 米游社账号。留空时会自动读取本机 Yunzai 已绑定的账号，

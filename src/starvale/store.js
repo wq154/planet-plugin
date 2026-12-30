@@ -3,10 +3,10 @@ import path from "node:path"
 import { pluginRoot } from "../config/config.js"
 
 /**
- * MaaPetit 手册数据（data/maapetit/）
- * 由 scripts/sync-maapetit.mjs 从 GitHub 拉取，只读使用。
+ * StarVale 手册数据（data/starvale/）
+ * 由 scripts/sync-starvale.mjs 从 GitHub 拉取，只读使用。
  */
-const DIR = path.join(pluginRoot, "data", "maapetit")
+const DIR = path.join(pluginRoot, "data", "starvale")
 const cache = new Map()
 
 function load(name) {
@@ -21,7 +21,7 @@ function load(name) {
   return data
 }
 
-export function reloadMaapetit() {
+export function reloadStarvale() {
   cache.clear()
   index = null
 }
@@ -135,7 +135,7 @@ function islandName(id) {
   return it?.names?.["zh-CN"] || id
 }
 
-/** 给图鉴条目补充 MaaPetit 的字段 */
+/** 给图鉴条目补充 StarVale 的字段 */
 export function extraFields(type, entry) {
   if (!mpReady() || !entry) return {}
   const idx = getIndex()
@@ -269,7 +269,7 @@ export function extraFields(type, entry) {
   return { fields }
 }
 
-/** MaaPetit 的料理列表（165 道） */
+/** StarVale 的料理列表（165 道） */
 export function mpRecipeList() {
   return load("cuisine_recipes") || []
 }
@@ -286,7 +286,7 @@ const CATEGORY = {
 const APPLIANCE = { pot: "煮锅", juicer: "榨汁机", oven: "烤炉", any: "任意厨具" }
 const MP_QUALITY = { normal: "白色", purple: "紫色", gold: "金色" }
 
-/** 把 MaaPetit 的料理条目转成插件现有 recipe 结构 */
+/** 把 StarVale 的料理条目转成插件现有 recipe 结构 */
 export function mpRecipeToEntry(r) {
   if (!r) return null
   const detail = load("cookingDetails")?.recipes?.[r.name]
@@ -310,7 +310,7 @@ export function mpRecipeToEntry(r) {
   }
 }
 
-/** 按名字找 MaaPetit 料理（返回转换后的 entry） */
+/** 按名字找 StarVale 料理（返回转换后的 entry） */
 export function findMpRecipe(name) {
   const list = mpRecipeList()
   const q = norm(name)

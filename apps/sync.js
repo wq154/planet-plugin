@@ -3,7 +3,7 @@ import path from "node:path"
 import { PlanetApp, rule } from "../src/app/base.js"
 import { pluginRoot, getCfg } from "../src/config/config.js"
 import { reload } from "../src/codex/store.js"
-import { reloadMaapetit } from "../src/maapetit/store.js"
+import { reloadStarvale } from "../src/starvale/store.js"
 import { resetIconIndex } from "../src/site/icons.js"
 import { resetOcrDict } from "../src/ocr/ocr.js"
 import { pruneShops } from "../src/site/shops.js"
@@ -73,7 +73,7 @@ export class Sync extends PlanetApp {
         clearTimeout(timer)
         syncInflight = null
         reload()
-        reloadMaapetit()
+        reloadStarvale()
         resetIconIndex()
         resetOcrDict()
         if (verbose) globalThis.logger?.mark?.(`[星布谷地] 数据同步完成 code=${code}`)

@@ -1,5 +1,5 @@
 /**
- * 花系杂交图布局（参考 MaaPetit 的 FlowerBreedingChart）
+ * 花系杂交图布局（参考 StarVale 的 FlowerBreedingChart）
  * - 父本在左、子代在右；同一次杂交的两个亲本放在结果左侧同一列
  * - 同一朵花只展开一次，重复出现时用虚线 stub 表示
  * - 返回的节点带 col/row，渲染层再换算成像素坐标

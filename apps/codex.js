@@ -1,7 +1,7 @@
 import { PlanetApp, rule } from "../src/app/base.js"
 import { codexDetail, codexList, codexText, flowerChartCard, flowerChartText } from "../src/render/codexCard.js"
 import { codeCard, codeText } from "../src/render/codeCard.js"
-import { extraFields } from "../src/maapetit/store.js"
+import { extraFields } from "../src/starvale/store.js"
 import { buildFlowerTree } from "../src/codex/flowerTree.js"
 import { isExpired } from "../src/site/time.js"
 import {

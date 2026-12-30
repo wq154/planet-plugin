@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { pluginRoot } from "../config/config.js"
-import { mpReady, mpRecipeList, mpRecipeToEntry } from "../maapetit/store.js"
+import { mpReady, mpRecipeList, mpRecipeToEntry } from "../starvale/store.js"
 
 /**
  * 图鉴数据索引。本地只存文本，图标全部走云端直链。
@@ -69,7 +69,7 @@ export function creatures() {
 export function recipes() {
   return (load("recipes")?.items || []).filter((r) => r && typeof r.name === "string" && r.name.trim())
 }
-/** 图鉴菜谱 + MaaPetit 补充菜谱（按归一化名去重） */
+/** 图鉴菜谱 + StarVale 补充菜谱（按归一化名去重） */
 export function allRecipes() {
   const ours = recipes()
   const names = new Set(ours.map((r) => norm(r.name)).filter(Boolean))

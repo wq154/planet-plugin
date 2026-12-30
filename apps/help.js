@@ -4,7 +4,7 @@ import { PlanetApp, rule } from "../src/app/base.js"
 import { helpCardHtml } from "../src/render/helpCard.js"
 import { HELP_SECTIONS } from "../src/helpSections.js"
 import { codexStats } from "../src/codex/store.js"
-import { mpStats } from "../src/maapetit/store.js"
+import { mpStats } from "../src/starvale/store.js"
 import { pluginRoot } from "../src/config/config.js"
 
 const VERSION = (() => {
@@ -31,7 +31,7 @@ export class Help extends PlanetApp {
       const s = codexStats()
       const mp = mpStats()
       statsRow = `图鉴 ${s.catalog} · 生物 ${s.creatures} · 菜谱 ${s.recipes} · 友邻 ${s.neighbors} · 花卉 ${s.flowers}`
-      if (mp) statsRow += `　|　MaaPetit 作物 ${mp.crops} · 料理 ${mp.recipes} · 星屿 ${mp.islets}`
+      if (mp) statsRow += `　|　StarVale 作物 ${mp.crops} · 料理 ${mp.recipes} · 星屿 ${mp.islets}`
     } catch {
       statsRow = "图鉴数据还没导入"
     }

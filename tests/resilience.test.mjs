@@ -4,7 +4,7 @@ import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { buildRawUrl, fetchMaaFile } from "../scripts/sync-maapetit.mjs"
+import { buildRawUrl, fetchStarvaleFile } from "../scripts/sync-starvale.mjs"
 import { createTtlCache } from "../src/site/api.js"
 import {
   cacheKeyFor,
@@ -17,19 +17,19 @@ test("buildRawUrl formats direct, prefix proxy, and template proxy URLs", () => 
   const p = "resource/data/cuisine_recipes.json"
   assert.equal(
     buildRawUrl(p, ""),
-    "https://raw.githubusercontent.com/architect9331/MaaPetit/main/resource/data/cuisine_recipes.json"
+    "https://raw.githubusercontent.com/wq154/StarVale/main/resource/data/cuisine_recipes.json"
   )
   assert.equal(
     buildRawUrl(p, "https://ghproxy.net/"),
-    "https://ghproxy.net/https://raw.githubusercontent.com/architect9331/MaaPetit/main/resource/data/cuisine_recipes.json"
+    "https://ghproxy.net/https://raw.githubusercontent.com/wq154/StarVale/main/resource/data/cuisine_recipes.json"
   )
   assert.equal(
     buildRawUrl(p, "https://mirror.example/fetch?u={url}"),
-    "https://mirror.example/fetch?u=https://raw.githubusercontent.com/architect9331/MaaPetit/main/resource/data/cuisine_recipes.json"
+    "https://mirror.example/fetch?u=https://raw.githubusercontent.com/wq154/StarVale/main/resource/data/cuisine_recipes.json"
   )
 })
 
-test("fetchMaaFile prefers raw.githubusercontent.com with If-None-Match 304", async () => {
+test("fetchStarvaleFile prefers raw.githubusercontent.com with If-None-Match 304", async () => {
   const calls = []
   const mockFetch = async (url, init) => {
     calls.push({ url, headers: init?.headers || {} })
@@ -41,7 +41,7 @@ test("fetchMaaFile prefers raw.githubusercontent.com with If-None-Match 304", as
     }
   }
 
-  const res = await fetchMaaFile("resource/data/cuisine_recipes.json", {
+  const res = await fetchStarvaleFile("resource/data/cuisine_recipes.json", {
     etag: '"v1-etag"',
     fetchImpl: mockFetch,
     retries: 0
@@ -54,7 +54,7 @@ test("fetchMaaFile prefers raw.githubusercontent.com with If-None-Match 304", as
   assert.equal(res.etag, '"v2-etag"')
 })
 
-test("fetchMaaFile falls back to GitHub API base64 when raw fails", async () => {
+test("fetchStarvaleFile falls back to GitHub API base64 when raw fails", async () => {
   const calls = []
   const payload = JSON.stringify({ hello: "petit" })
   const mockFetch = async (url) => {
@@ -70,14 +70,14 @@ test("fetchMaaFile falls back to GitHub API base64 when raw fails", async () => 
     }
   }
 
-  const res = await fetchMaaFile("resource/data/cuisine_recipes.json", {
+  const res = await fetchStarvaleFile("resource/data/cuisine_recipes.json", {
     fetchImpl: mockFetch,
     retries: 0
   })
 
   assert.equal(calls.length, 2)
   assert.match(calls[0], /raw\.githubusercontent\.com/)
-  assert.match(calls[1], /api\.github\.com\/repos\/architect9331\/MaaPetit\/contents/)
+  assert.match(calls[1], /api\.github\.com\/repos\/wq154/StarVale\/contents/)
   assert.equal(res.notModified, false)
   assert.equal(res.text, payload)
   assert.equal(res.etag, '"api-etag"')
