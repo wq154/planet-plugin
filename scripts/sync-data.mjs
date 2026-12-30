@@ -147,34 +147,41 @@ function mapStarsea(d) {
 }
 
 /** Holyfox 兑换码库 */
-async function fetchHolyfoxCodes() {
-  const ac = new AbortController()
-  const timer = setTimeout(() => ac.abort(), 20000)
-  try {
-    const r = await fetch(HOLYFOX_CODES_URL, { headers: { "User-Agent": UA }, signal: ac.signal })
-    if (!r.ok) throw new Error(`HTTP ${r.status}`)
-    const j = await r.json()
-    const rows = Array.isArray(j?.codes) ? j.codes : []
-    const today = cstDate()
-    return rows
-      .map((raw) => {
-        const code = String(raw?.code || "").trim()
-        if (!code) return null
-        const expires = String(raw?.expires_at || "").trim()
-        const expired = raw?.status === "expired" || (expires && expires.slice(0, 10) < today)
-        if (expired) return null
-        return {
-          code,
-          reward: String(raw?.reward || raw?.all_rewards || "").trim(),
-          scope: raw?.server ? String(raw.server).trim() : "",
-          note: raw?.note ? String(raw.note).trim() : "",
-          expires: expires.slice(0, 10)
-        }
-      })
-      .filter(Boolean)
-  } finally {
-    clearTimeout(timer)
+async function fetchHolyfoxCodes(retries = 2) {
+  let j
+  for (let i = 0; i <= retries; i++) {
+    const ac = new AbortController()
+    const timer = setTimeout(() => ac.abort(), 20000)
+    try {
+      const r = await fetch(HOLYFOX_CODES_URL, { headers: { "User-Agent": UA }, signal: ac.signal })
+      if (!r.ok) throw new Error(`HTTP ${r.status}`)
+      j = await r.json()
+      break
+    } catch (e) {
+      if (i === retries) throw e
+      await new Promise((res) => setTimeout(res, 1200 * (i + 1)))
+    } finally {
+      clearTimeout(timer)
+    }
   }
+  const rows = Array.isArray(j?.codes) ? j.codes : []
+  const today = cstDate()
+  return rows
+    .map((raw) => {
+      const code = String(raw?.code || "").trim()
+      if (!code) return null
+      const expires = String(raw?.expires_at || "").trim()
+      const expired = raw?.status === "expired" || (expires && expires.slice(0, 10) < today)
+      if (expired) return null
+      return {
+        code,
+        reward: String(raw?.reward || raw?.all_rewards || "").trim(),
+        scope: raw?.server ? String(raw.server).trim() : "",
+        note: raw?.note ? String(raw.note).trim() : "",
+        expires: expires.slice(0, 10)
+      }
+    })
+    .filter(Boolean)
 }
 const JOBS = [
   { key: "recipes", path: "/recipes", file: "recipes.json", map: mapRecipes, label: "菜谱" },
