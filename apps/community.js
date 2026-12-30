@@ -572,30 +572,12 @@ export class Community extends PlanetApp {
     const total = groups.reduce((n, g) => n + g.items.length, 0)
     const pageHint = pages.length > 1 ? `第 ${page}/${pages.length} 页　翻页：p商店 <页码>${kw ? ` ${kw}` : ""}` : ""
 
-    // 官方 QQBot 出图，其余发合并转发文本
-    if (isQBot(e)) {
-      const card = shopGalleryCard(pageGroups, {
-        total,
-        pageTotal,
-        pageHint
-      })
-      return this.sendCard(e, card, { tag: "shop-gallery", text: shopText(pageGroups, pageHint) })
-    }
-
-    const nodes = []
-    for (const g of pageGroups) {
-      nodes.push(`${g.code}${g.author ? `　${g.author}` : ""}　${g.items.length} 件`)
-      for (const i of g.items) nodes.push(`${i.name}${i.count > 1 ? ` ×${i.count}` : ""}`)
-    }
-    nodes.push(pageHint || "数据来自星谷社区玩家提交，交易请在游戏内完成")
-
-    try {
-      const { default: common } = await import("../../../lib/common/common.js")
-      return await e.reply(await common.makeForwardMsg(e, nodes, "格连商店"), false)
-    } catch (err) {
-      globalThis.logger?.error?.(`[星布谷地] 商店转发失败，改发文本：${err?.message || err}`)
-      return e.reply(shopText(pageGroups, pageHint), false, { at: false })
-    }
+    const card = shopGalleryCard(pageGroups, {
+      total,
+      pageTotal,
+      pageHint
+    })
+    return this.sendCard(e, card, { tag: "shop-gallery", text: shopText(pageGroups, pageHint) })
   }
 
   async ranking(e) {

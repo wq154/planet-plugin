@@ -1,4 +1,6 @@
 import { shell, esc } from "./theme.js"
+import { STORE_CSS, storeHeader, storeSection, storeGrid } from "./storeLayout.js"
+import { crops } from "../codex/store.js"
 import { siteUrl } from "../site/api.js"
 
 /** 星谷社区卡片：菜价 / 商店 / 排行 / 活动 */
@@ -82,25 +84,31 @@ export function priceCard(items = []) {
     }
   }
 
-  const rows = [...map.values()].sort((a, b) => b.val - a.val)
-  const cells = rows
-    .map(
-      (r) => `<div class="pcell">
-      <div class="nm">${esc(r.name)}</div>
-      <div class="vl">${r.val}<small>碎钱</small></div>
-      <div class="sub">${esc(fmtTime(r.at)) || "—"}</div>
-    </div>`
-    )
-    .join("")
+  const iconMap = (() => {
+    const m = new Map()
+    for (const c of crops()) {
+      const icon = c.varieties?.find((v) => v.variant === "普通")?.icon || c.varieties?.[0]?.icon || c.icon || ""
+      if (c.name) m.set(c.name, icon)
+      if (c.kind) m.set(c.kind, icon)
+      for (const v of c.varieties || []) if (v.name) m.set(v.name, v.icon || "")
+    }
+    return m
+  })()
+
+  const rows = [...map.values()]
+    .sort((a, b) => b.val - a.val)
+    .map((r) => ({ name: r.name, price: r.val, icon: iconMap.get(r.name) || "" }))
 
   const body = `
   <div class="main">
-    ${hero("今日菜价", `共 ${rows.length} 种作物 · 数据来自玩家提交，仅供参考`)}
-    <div class="grid3">${cells || `<div class="kcard"><div class="n">暂时没有菜价数据</div></div>`}</div>
+    <div class="st-block">
+      ${storeHeader({ title: "菜市收购价", subtitle: `共 ${rows.length} 种作物 · 数据来自玩家提交，仅供参考`, code: "碎钱", codeLabel: "" })}
+      ${rows.length ? storeGrid(rows, { unit: "碎钱" }) : `<div class="kcard"><div class="n">暂时没有菜价数据</div></div>`}
+    </div>
     <div class="footnote">菜价由玩家手动提交，实际价格以游戏内为准</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: "菜价", body, width: 1180, extraCss: CSS })
+  return shell({ title: "星布谷地", small: "菜价", body, width: 1180, extraCss: CSS + STORE_CSS })
 }
 
 /** 商店：按星空码分组 */
@@ -303,36 +311,35 @@ export function shopMarkdown(groups = [], maxCode = 8, maxItem = 8) {
 
 /** 商店图片卡：顶部星空码表格，下面是带图标的商品 */
 export function shopGalleryCard(groups = [], { total = 0, pageTotal = 0, pageHint = "" } = {}) {
-  const rows = groups
+  const blocks = groups
     .map((g) => {
-      const items = g.items
-        .map(
-          (i) => `<div class="item">
-        <div class="ic">${i.icon ? `<img src="${esc(i.icon)}" alt="">` : esc(i.emoji || "📦")}</div>
-        <div class="nm">${esc(i.name)}${i.count > 1 ? `<span class="ct">×${i.count}</span>` : ""}</div>
-      </div>`
-        )
+      const byCat = new Map()
+      for (const it of g.items || []) {
+        const cat = String(it.category || it.catalog_category || "商品").trim() || "商品"
+        if (!byCat.has(cat)) byCat.set(cat, [])
+        byCat.get(cat).push(it)
+      }
+      const sections = [...byCat.entries()]
+        .map(([title, items]) => storeSection({ title, items, meta: `${items.length} 件`, showPrice: true }))
         .join("")
-      const more = ""
-      return `<div class="srow">
-      <div class="left">
-        <div class="code">${esc(g.code)}</div>
-        <div class="who">${esc(g.author || "匿名")}</div>
-        <div class="cnt">${g.items.length} 件</div>
-      </div>
-      <div class="prods">${items}</div>
-    </div>`
+      return `<div class="st-block">
+        ${storeHeader({
+          title: "格连商店",
+          subtitle: `${g.author || "匿名"} · ${(g.items || []).length} 件在售`,
+          code: g.code || ""
+        })}
+        ${sections || `<div class="kcard"><div class="n">暂无商品</div></div>`}
+      </div>`
     })
     .join("")
 
   const body = `
   <div class="main">
-    ${hero("格连商店", `${total} 件在售 · ${groups.length} 个星空码${pageTotal && pageTotal !== total ? ` · 本页 ${pageTotal} 件` : ""}`)}
-    ${rows || `<div class="kcard"><div class="n">暂无商品</div></div>`}
+    ${blocks || `<div class="kcard"><div class="n">暂无商品</div></div>`}
     <div class="footnote">${esc(pageHint || "数据来自星谷社区玩家提交，交易请在游戏内完成")}</div>
   </div>`
 
-  return shell({ title: "星布谷地", small: "商店", body, width: 1180, extraCss: CSS + GALLERY_CSS })
+  return shell({ title: "星布谷地", small: "商店", body, width: 1180, extraCss: CSS + GALLERY_CSS + STORE_CSS })
 }
 
 const GALLERY_CSS = `

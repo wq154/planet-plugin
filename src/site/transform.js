@@ -78,7 +78,14 @@ export function groupShopByCode(items = []) {
     if (!map.has(code)) map.set(code, { code, author: it.author_name || "", items: [] })
     const g = map.get(code)
     if (!g.author && it.author_name) g.author = it.author_name
-    g.items.push({ name: it.item_name || "?", count: Number(it.item_count) || 1 })
+    const price = it.price ?? it.catalog_price
+    g.items.push({
+      name: it.item_name || "?",
+      count: Number(it.item_count) || 1,
+      category: it.catalog_category || it.category || "商品",
+      price: price !== null && price !== undefined && Number.isFinite(Number(price)) ? Number(price) : null,
+      icon: it.catalog_icon_url || it.icon || ""
+    })
   }
   return [...map.values()].sort((a, b) => b.items.length - a.items.length)
 }

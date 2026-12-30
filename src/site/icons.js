@@ -24,7 +24,7 @@ export function fillIcons(groups) {
   for (const g of groups) {
     for (const i of g.items) {
       const name = String(i.name || "").trim()
-      i.icon = iconIndex.get(name) || ""
+      i.icon = iconIndex.get(name) || i.icon || ""
       if (!i.icon) i.emoji = emojiOf(name)
     }
   }
