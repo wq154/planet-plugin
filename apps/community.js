@@ -59,7 +59,7 @@ export class Community extends PlanetApp {
         { reg: rule("(?:今日)?菜价(?:榜|排行)(?:\\s+(\\d+))?$"), fnc: "priceRank" },
         { reg: rule("(?:今日)?菜价(?:\\s+(.+))?$"), fnc: "price" },
         { reg: rule("商店\\s*识别$"), fnc: "recognizeShopShot" },
-        { reg: rule("上传数据(?:\\s*(开|关|开启|关闭|on|off))?$"), fnc: "toggleUpload" },
+        { reg: rule("上传数据(?:\\s*(开|关|开启|关闭|on|off|上传|上传全部|立即上传))?$"), fnc: "toggleUpload" },
         { reg: rule("(?:寄售|求购)(?:\\s+(\\S+))?$"), fnc: "tradeList" },
         { reg: rule("(?:我的|自己)(?:的)?商店$"), fnc: "myShop" },
         { reg: rule("商店(?:\\s+(.+))?$"), fnc: "shop" },
@@ -470,16 +470,20 @@ export class Community extends PlanetApp {
     ;(async () => {
       let ok = 0
       let fail = 0
+      const errors = []
       for (const it of items.slice(0, MAX)) {
         try {
           await publishShopItem(idt, it.name)
           ok++
-        } catch {
+        } catch (err) {
           fail++
+          const reason = err?.message || String(err)
+          errors.push(`${it.name}：${reason}`)
+          globalThis.logger?.warn?.(`[星布谷地] 商品上传失败：${it.name}：${reason}`)
         }
         await new Promise((r) => setTimeout(r, DELAY))
       }
-      const msg = `[星布谷地] 自动上传完成：成功 ${ok}${fail ? ` 失败 ${fail}` : ""}${items.length > MAX ? `（本次只传前 ${MAX} 件）` : ""}`
+      const msg = `[星布谷地] 自动上传完成：成功 ${ok}${fail ? ` 失败 ${fail}` : ""}${items.length > MAX ? `（本次只传前 ${MAX} 件）` : ""}${errors.length ? `；${errors.slice(0, 3).join("；")}` : ""}`
       globalThis.logger?.mark?.(msg)
       if (e?.reply) {
         e.reply(msg.replace("[星布谷地] ", "")).catch(() => {})
@@ -490,9 +494,23 @@ export class Community extends PlanetApp {
   /** p上传数据 [开|关] —— 本地识别数据是否自动上传到公开站 */
   async toggleUpload(e) {
     if (!this.enabled) return false
-    const m = this.match(e, rule("上传数据(?:\\s*(开|关|开启|关闭|on|off))?$"))
+    const m = this.match(e, rule("上传数据(?:\\s*(开|关|开启|关闭|on|off|上传|上传全部|立即上传))?$"))
     const arg = String(m?.[1] || "").toLowerCase()
     const db = loadSettings()
+
+    // p上传数据 上传 / 上传全部：立即把本地识别到的自己的商品传到公开站
+    if (["上传", "上传全部", "立即上传"].includes(arg)) {
+      const idt = await this.identity(e)
+      if (!idt) return this.needStarCode(e)
+      const mine = localGroups().find((g) => String(g.code).toUpperCase() === String(idt.starCode).toUpperCase())
+      const items = mine?.items || []
+      if (!items.length) {
+        return e.reply("本地还没有识别到你的商店商品。先发 p商店 识别 扫描一张商店截图。", false, { at: false })
+      }
+      await e.reply(`开始上传本地商品：${items.length} 件…`, false, { at: false })
+      this.uploadInBackground(idt, items, e)
+      return
+    }
 
     if (!arg) {
       return e.reply(
