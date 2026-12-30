@@ -1076,9 +1076,13 @@ export class Community extends PlanetApp {
 
     const m = this.match(e, rule("(?:求购\\s*)?发布\\s+(.+)$"))
     const parts = (m?.[1] || "").trim().split(/\s+/).filter(Boolean)
-    const itemName = parts[0]
-    if (!itemName) return e.reply("用法：p求购 发布 <物品> [数量]", false, { at: false })
-    const count = parts[1] !== undefined ? Number(parts[1]) : undefined
+    let itemName = parts.join(" ")
+    let count
+    if (parts.length > 1 && /^\d+$/.test(parts[parts.length - 1])) {
+      count = Number(parts.pop())
+      itemName = parts.join(" ")
+    }
+    if (!itemName) return e.reply("用法：p求购 发布 <物品> [数量] / p发布 <内容>", false, { at: false })
 
     try {
       await publishWanted(idt, itemName, count)
