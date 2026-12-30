@@ -48,7 +48,7 @@ export class Community extends PlanetApp {
         { reg: rule("(?:今日)?菜价\\s*发布\\s+(.+)$"), fnc: "publishPrice" },
         { reg: rule("商店\\s*发布\\s+(.+)$"), fnc: "publishShop" },
         { reg: rule("寄售\\s*发布\\s+(.+)$"), fnc: "publishConsign" },
-        { reg: rule("求购\\s*发布\\s+(.+)$"), fnc: "publishWant" },
+        { reg: rule("(?:求购\\s*)?发布\\s+(.+)$"), fnc: "publishWant" },
         { reg: rule("组队\\s*发布\\s+(.+)$"), fnc: "publishTeam" },
         { reg: rule("邀请码\\s+([A-Za-z0-9]{4,20})$"), fnc: "publishInvite" },
 
@@ -1074,7 +1074,7 @@ export class Community extends PlanetApp {
     const idt = await this.identity(e)
     if (!idt) return this.needStarCode(e)
 
-    const m = this.match(e, rule("求购\\s*发布\\s+(.+)$"))
+    const m = this.match(e, rule("(?:求购\\s*)?发布\\s+(.+)$"))
     const parts = (m?.[1] || "").trim().split(/\s+/).filter(Boolean)
     const itemName = parts[0]
     if (!itemName) return e.reply("用法：p求购 发布 <物品> [数量]", false, { at: false })

@@ -157,3 +157,11 @@ test("auto upload publishes current boards to official market", () => {
   assert.match(api, /export async function publishMarket/)
   assert.match(api, /export async function publishGoods/)
 })
+
+
+test("p发布 is a wanted publish alias with automatic star code", () => {
+  const src = fs.readFileSync(path.join(ROOT, "apps/community.js"), "utf8")
+  assert.match(src, /\(\?:求购/)
+  assert.match(src, /fnc: "publishWant"/)
+  assert.match(src, /publishWanted\(idt, itemName, count\)/)
+})
