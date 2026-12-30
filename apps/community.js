@@ -23,7 +23,7 @@ import { collectPrices, groupPricesByCrop, groupShopByCode, dedupeShopGroups, pa
 import { fillIcons } from "../src/site/icons.js"
 import { getQuotedImageUrl } from "../src/ocr/image.js"
 import { loadSettings, saveSettings } from "../src/site/settings.js"
-import { getHygToken, fetchMarketHome, fetchGoodsList, clearTokenCache } from "../src/mys/marketApi.js"
+import { getHygToken, fetchMarketHome, fetchGoodsList, clearTokenCache, publishMarket, publishGoods } from "../src/mys/marketApi.js"
 import { resolveHygAccount, boundRecord } from "../src/mys/context.js"
 import { recognizeShop } from "../src/ocr/ocr.js"
 import os from "node:os"
@@ -557,20 +557,55 @@ export class Community extends PlanetApp {
             home = await fetchMarketHome(token)
           }
           const goods = (home.goods || []).filter((g) => g?.name)
-          if (!goods.length) continue
+          const crops = home.crops || []
+          const seeds = home.seeds || []
+          if (!goods.length && !crops.length && !seeds.length) continue
 
           const starCode = String(info?.starCode || home.visitCode || "").toUpperCase()
           if (!starCode) continue
           const state = db.uploadState?.[starCode] || {}
-          const done = new Set(Array.isArray(state.items) ? state.items : [])
-          const fresh = goods.filter((g) => !done.has(g.name))
-          if (!fresh.length) continue
-
+          let stateDirty = false
           const idt = {
             starCode,
             uid: info?.uid || acc.uid || home.player?.uid || "",
             gameName: info?.gameName || acc.nickname || home.player?.nickname || ""
           }
+
+          // 米游社官方好星友市集：整板上架（菜价 / 种子 / 格连商店）
+          const withVisit = Boolean(home.visitAvailable && home.visitCode)
+          const publishOfficial = async (key, signature, run, label) => {
+            if (state[key] === signature) return
+            try {
+              await run()
+              state[key] = signature
+              stateDirty = true
+              globalThis.logger?.mark?.(`[星布谷地] 米游社${label}已发布：${starCode}`)
+            } catch (err) {
+              globalThis.logger?.warn?.(`[星布谷地] 米游社${label}发布失败：${err?.message || err}`)
+            }
+          }
+          await publishOfficial(
+            "officialCrops",
+            JSON.stringify(crops.map((c) => [c.name, c.price])),
+            () => publishMarket(token, { type: "Crop", withVisitCode: withVisit }),
+            "菜价"
+          )
+          await publishOfficial(
+            "officialSeeds",
+            JSON.stringify(seeds.map((c) => [c.name, c.price])),
+            () => publishMarket(token, { type: "Seed", withVisitCode: withVisit }),
+            "种子"
+          )
+          await publishOfficial(
+            "officialGoods",
+            JSON.stringify(goods.map((g) => [g.name, g.price, g.count])),
+            () => publishGoods(token, { withVisitCode: withVisit }),
+            "格连商店"
+          )
+
+          // 第三方公开站：保留逐项上传，供社区查询和公开站收录
+          const done = new Set(Array.isArray(state.items) ? state.items : [])
+          const fresh = goods.filter((g) => !done.has(g.name))
           let uploaded = 0
           for (const it of fresh.slice(0, 40)) {
             try {
@@ -583,12 +618,16 @@ export class Community extends PlanetApp {
             await new Promise((r) => setTimeout(r, 700))
           }
           if (uploaded) {
+            state.items = [...done]
+            stateDirty = true
+            globalThis.logger?.mark?.(`[星布谷地] 货架自动上传：${starCode} 新增 ${uploaded} 件`)
+          }
+          if (stateDirty) {
             db.uploadState = {
               ...(db.uploadState || {}),
-              [starCode]: { starCode, items: [...done], updatedAt: new Date().toISOString() }
+              [starCode]: { ...state, starCode, updatedAt: new Date().toISOString() }
             }
             saveSettings(db)
-            globalThis.logger?.mark?.(`[星布谷地] 货架自动上传：${starCode} 新增 ${uploaded} 件`)
           }
         } catch (err) {
           globalThis.logger?.warn?.(`[星布谷地] 货架变动检查失败：${qq}：${err?.message || err}`)
@@ -654,7 +693,7 @@ export class Community extends PlanetApp {
       this.checkUploadChanges(true).catch((err) =>
         globalThis.logger?.warn?.(`[星布谷地] 立即上传失败：${err?.message || err}`)
       )
-      return e.reply("正在检查官方货架并上传新增商品…", false, { at: false })
+      return e.reply("正在检查官方货架，并同步到米游社好星友市集…", false, { at: false })
     }
 
     // p上传数据 上传 / 上传全部：立即把本地识别到的自己的商品传到公开站
@@ -676,7 +715,7 @@ export class Community extends PlanetApp {
         [
           `本地数据上传：${db.upload ? "已开启" : "已关闭"}`,
           "",
-          "开启后会自动检查官方货架：新增商品直接提交公开站（审核后公开，单次最多 40 件）。",
+          "开启后会自动检查货架：米游社好星友市集 + 公开站同步（审核后公开，单次最多 40 件）。",
           "用法：p上传数据 开 / p上传数据 关 / p上传数据 上传",
           "",
           "需要已绑定星空码；菜价 / 寄售 / 求购 / 组队 / 邀请码仍需手动发布。"

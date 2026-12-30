@@ -146,3 +146,14 @@ test("official shelf changes are checked every minute and auto-uploaded", () => 
   assert.match(src, /publishShopItem\(idt, it\.name\)/)
   assert.match(src, /uploadState/)
 })
+
+
+test("auto upload publishes current boards to official market", () => {
+  const src = fs.readFileSync(path.join(ROOT, "apps/community.js"), "utf8")
+  const api = fs.readFileSync(path.join(ROOT, "src/mys/marketApi.js"), "utf8")
+  assert.match(src, /publishMarket\(token, \{ type: "Crop"/)
+  assert.match(src, /publishMarket\(token, \{ type: "Seed"/)
+  assert.match(src, /publishGoods\(token, \{ withVisitCode/)
+  assert.match(api, /export async function publishMarket/)
+  assert.match(api, /export async function publishGoods/)
+})

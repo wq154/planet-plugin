@@ -149,6 +149,54 @@ async function marketGet(token, path, { timeout = 15000 } = {}) {
   }
 }
 
+
+/** 市集写入请求：官方上架接口 */
+async function marketPost(token, path, body = {}) {
+  const ac = new AbortController()
+  const timer = setTimeout(() => ac.abort(), 15000)
+  try {
+    const r = await fetch(`${MARKET_BASE}${path}`, {
+      method: "POST",
+      headers: {
+        Cookie: `e_hyg_token=${token}`,
+        "User-Agent": UA_MOBILE,
+        "x-rpc-app_version": APP_VERSION,
+        "x-rpc-client_type": "2",
+        "x-rpc-app_id": "bll8iq97cem8",
+        Referer: "https://act.mihoyo.com/",
+        Origin: "https://act.mihoyo.com",
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(body),
+      signal: ac.signal
+    })
+    const j = await r.json().catch(() => null)
+    if (!j || j.retcode !== 0) {
+      const err = new Error(j?.message || `retcode ${j?.retcode ?? "?"}`)
+      err.retcode = j?.retcode
+      throw err
+    }
+    return j.data || {}
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/** 官方好星友市集：发布当前整板菜价（type=Crop）或种子（type=Seed） */
+export async function publishMarket(token, { type = "Crop", withVisitCode } = {}) {
+  const payload = { type }
+  if (withVisitCode !== undefined && withVisitCode !== null) payload.with_visit_code = Boolean(withVisitCode)
+  return marketPost(token, `/market/publish?game_biz=${GAME_BIZ}&lang=zh-cn`, payload)
+}
+
+/** 官方好星友市集：发布当前整板格连商店商品 */
+export async function publishGoods(token, { withVisitCode } = {}) {
+  const payload = {}
+  if (withVisitCode !== undefined && withVisitCode !== null) payload.with_visit_code = Boolean(withVisitCode)
+  return marketPost(token, `/goods/publish?game_biz=${GAME_BIZ}&lang=zh-cn`, payload)
+}
+
 /**
  * 市集首页：玩家信息 + 菜价 + 种子 + 商品 + 访问码
  * @returns {Promise<{player, crops, seeds, goods, visitCode, countdown}>}
@@ -218,3 +266,4 @@ export function clearTokenCache() {
   tokenCache.clear()
   failCache.clear()
 }
+
