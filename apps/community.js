@@ -522,10 +522,10 @@ export class Community extends PlanetApp {
    * 每分钟检查一次开启上传的账号：官方货架新增商品就自动提交。
    * 用星码 + 商品名记录已上传项，避免重复刷接口。
    */
-  async checkUploadChanges() {
+  async checkUploadChanges(force = false) {
     if (this._uploadChecking) return
     const db = loadSettings()
-    if (!db.upload) return
+    if (!db.upload && !force) return
     this._uploadChecking = true
     try {
       let users = { ...(db.uploadUsers || {}) }
@@ -636,8 +636,19 @@ export class Community extends PlanetApp {
     const arg = String(m?.[1] || "").toLowerCase()
     const db = loadSettings()
 
+    // p上传数据 立即上传：立刻检查官方货架，把新增商品传上去
+    if (arg === "立即上传") {
+      const idt = await this.identity(e)
+      if (!idt) return this.needStarCode(e)
+      this.registerUploadUser(this.qq(e), idt)
+      this.checkUploadChanges(true).catch((err) =>
+        globalThis.logger?.warn?.(`[星布谷地] 立即上传失败：${err?.message || err}`)
+      )
+      return e.reply("正在检查官方货架并上传新增商品…", false, { at: false })
+    }
+
     // p上传数据 上传 / 上传全部：立即把本地识别到的自己的商品传到公开站
-    if (["上传", "上传全部", "立即上传"].includes(arg)) {
+    if (["上传", "上传全部"].includes(arg)) {
       const idt = await this.identity(e)
       if (!idt) return this.needStarCode(e)
       const mine = localGroups().find((g) => String(g.code).toUpperCase() === String(idt.starCode).toUpperCase())

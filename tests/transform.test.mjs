@@ -130,7 +130,8 @@ test("shop uses all-server goods and myShop uses the requester's own market", ()
 test("upload data supports uploading existing local items and reports failures", () => {
   const src = fs.readFileSync(path.join(ROOT, "apps/community.js"), "utf8")
   const block = src.slice(src.indexOf("async toggleUpload("), src.indexOf("async shop("))
-  assert.match(block, /"上传", "上传全部", "立即上传"/)
+  assert.match(block, /"上传", "上传全部"/)
+  assert.match(block, /arg === "立即上传"/)
   assert.match(block, /localGroups\(\)\.find/)
   assert.match(block, /this\.uploadInBackground\(idt, items, e\)/)
   assert.match(src, /errors\.push\(`\$\{it\.name\}：\$\{reason\}`\)/)
@@ -140,7 +141,7 @@ test("upload data supports uploading existing local items and reports failures",
 test("official shelf changes are checked every minute and auto-uploaded", () => {
   const src = fs.readFileSync(path.join(ROOT, "apps/community.js"), "utf8")
   assert.match(src, /cron: "0 \* \* \* \* \?"/)
-  assert.match(src, /async checkUploadChanges\(\)/)
+  assert.match(src, /async checkUploadChanges\(force = false\)/)
   assert.match(src, /fetchMarketHome\(token\)/)
   assert.match(src, /publishShopItem\(idt, it\.name\)/)
   assert.match(src, /uploadState/)
