@@ -522,17 +522,6 @@ export class Community extends PlanetApp {
     // 支持「p商店 2」「p商店 2 关键词」「p商店 关键词 2」
     const { page: pageNo, kw } = parseShopArgs(arg)
 
-    // 优先读官方市集；官方为空时回退社区数据
-    const home = await this.marketHome(e)
-    if (home && home.goods.length) {
-      const goods = kw ? home.goods.filter((g) => g.name.includes(kw)) : home.goods
-      if (kw && !goods.length) {
-        return e.reply(`你的商店里没有「${kw}」。发 p商店 看全部。`, false, { at: false })
-      }
-      const data = { ...home, goods }
-      return this.sendCard(e, marketShopCard(data), { tag: "market-shop", text: marketText(data, "shop") })
-    }
-
     let items
     try {
       // 先试官方商品柜全服挂单，有数据就用官方的

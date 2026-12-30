@@ -114,3 +114,14 @@ test("HELP_SECTIONS covers core commands without duplicate entries", () => {
   assert.ok(!cmds.some((c) => c.includes("p图鉴")))
   assert.ok(!cmds.some((c) => c.includes("p数据状态")))
 })
+
+
+test("shop uses all-server goods and myShop uses the requester's own market", () => {
+  const src = fs.readFileSync(path.join(ROOT, "apps/community.js"), "utf8")
+  const shopBlock = src.slice(src.indexOf("async shop("), src.indexOf("async ranking("))
+  const myShopBlock = src.slice(src.indexOf("async myShop("), src.indexOf("async tradeList("))
+  assert.doesNotMatch(shopBlock, /marketHome\(/)
+  assert.match(shopBlock, /officialGoods\(e\)/)
+  assert.match(myShopBlock, /marketHome\(e\)/)
+  assert.match(myShopBlock, /myMarketCard\(home\)/)
+})
