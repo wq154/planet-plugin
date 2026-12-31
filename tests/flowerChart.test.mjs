@@ -47,7 +47,7 @@ test("buildFlowerTree keeps parents left of children and connects every recipe",
 test("flowerChartCard renders a tree with flower icons", () => {
   const html = flowerChartCard(flowerChart("冰凌花"))
   assert.match(html, /class="ft-node/)
-  assert.match(html, /class="ft-ic"><img src="https?:\/\//)
+  assert.match(html, /class="ft-ic" style="background:[^"]+"><img src="https?:\/\//)
   assert.match(html, /<svg class="ft-lines"/)
   assert.match(html, /class="ft-legend"/)
 })
