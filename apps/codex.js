@@ -25,6 +25,15 @@ function extraFor(type, entry) {
   return extra
 }
 
+/** 花卉详情：先按花名，再按花系（兼容错字/末尾“花”） */
+function findFlowerEntry(q) {
+  const hit = findByType("flower", q)
+  if (hit) return hit
+  const family = flowerFamily(q)
+  if (family?.flowers?.length) return { entry: family.flowers[0] }
+  return null
+}
+
 /**
  * 图鉴类指令
  *   p图鉴 <名>                          跨图鉴详情（专门图鉴优先）
@@ -71,7 +80,11 @@ export class Codex extends PlanetApp {
     const q = (this.match(e, rule("图鉴\\s+(.+)$"))?.[1] || "").trim()
     if (!q) return e.reply("用法：p图鉴 <名称>，例如 p图鉴 草鱼", false, { at: false })
 
-    const hit = findAny(q)
+    let hit = findAny(q)
+    if (!hit) {
+      const flower = findFlowerEntry(q)
+      if (flower) hit = { type: "flower", entry: flower.entry }
+    }
     if (!hit) {
       return this.sendEmpty(e, `没有找到「${q}」`, "换个名字试试，或者发 p家具列表 / p生物列表 浏览全部。")
     }
@@ -139,7 +152,7 @@ export class Codex extends PlanetApp {
   async flower(e) {
     if (!this.enabled) return false
     const q = (this.match(e, rule("花卉\\s+(.+)$"))?.[1] || "").trim()
-    const hit = findByType("flower", q)
+    const hit = findFlowerEntry(q)
     if (!hit) return this.sendEmpty(e, `没有找到花卉「${q}」`, "试试 p花卉列表 看全部花种。")
     const extra = extraFor("flower", hit.entry)
     return this.sendCard(e, codexDetail("flower", hit.entry, extra), {

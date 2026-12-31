@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { flowerChart, flowerFamily } from "../src/codex/store.js"
+import { flowerChart, flowerFamily, findByType } from "../src/codex/store.js"
 import { buildFlowerTree } from "../src/codex/flowerTree.js"
 import { flowerChartCard } from "../src/render/codexCard.js"
 
@@ -63,4 +63,11 @@ test("flowerChart accepts flower names, 花 suffix and common typos", () => {
   assert.equal(b.length, 1)
   assert.equal(b[0].family, "大花马齿苋")
   assert.ok(b[0].flowers.includes("白大花马齿苋"))
+})
+
+
+test("flower detail accepts 花 suffix for family names", () => {
+  assert.equal(findByType("flower", "矮牵牛花")?.entry?.name, "白矮牵牛")
+  assert.equal(findByType("flower", "百合花")?.entry?.name, "黄百合")
+  assert.equal(findByType("flower", "大花马齿苋花")?.entry?.name, "白大花马齿苋")
 })

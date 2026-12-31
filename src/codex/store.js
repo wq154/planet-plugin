@@ -272,7 +272,12 @@ export function findByType(type, query, { categories } = {}) {
     type === "catalog" && Array.isArray(categories) && categories.length
       ? indexOf(catalogItems().filter((c) => categories.includes(c.category)))
       : getIndex(type)
-  return matchInGroups([[type, map]], q)
+  let hit = matchInGroups([[type, map]], q)
+  // 花名常被写成「百合花」「大花马齿苋花」，去掉末尾“花”再找花系里的具体花
+  if (!hit && type === "flower" && q.endsWith("花") && q.length > 1) {
+    hit = matchInGroups([[type, map]], q.slice(0, -1))
+  }
+  return hit
 }
 
 /** 按名称在多个图鉴里找（专门图鉴优先于通用 catalog） */
@@ -288,7 +293,11 @@ export function findAny(query) {
     ["neighbor", getIndex("neighbor")],
     ["catalog", getIndex("catalog")]
   ]
-  return matchInGroups(groups, q)
+  let hit = matchInGroups(groups, q)
+  if (!hit && q.endsWith("花") && q.length > 1) {
+    hit = matchInGroups([["flower", getIndex("flower")]], q.slice(0, -1))
+  }
+  return hit
 }
 
 /** 某类图鉴里模糊搜索多个结果 */
