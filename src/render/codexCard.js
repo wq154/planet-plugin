@@ -93,6 +93,12 @@ const DETAIL_CSS = `
 .ft-legend .lg{display:inline-flex;align-items:center;gap:8px}
 .ft-legend .ln{display:inline-block;width:30px;height:6px;border-radius:6px}
 
+.flower-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:2px 4px 4px}
+.fc-item{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.fc-ic{width:90px;height:90px;border-radius:50%;background:#f1edda;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;padding:5px;font-size:40px;border:4px solid rgba(255,255,255,.55);box-sizing:border-box}
+.fc-ic img{width:100%;height:100%;object-fit:contain}
+.fc-nm{font-size:24px;font-weight:800;color:var(--ink);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 /* 菜谱详情：只压缩上下间距，字号保持不变 */
 .codex-main .hero{padding:18px 20px 14px;margin-bottom:16px}
 .codex-main .hero .inner{padding:18px 22px;gap:22px}
@@ -346,6 +352,15 @@ export function codexDetail(type, entry, extra = {}) {
   const flowerTreeHtml = flowerTree
     ? `<div class="panel deco"><div class="sec-title">杂交图</div>${renderFlowerTree(flowerTree, extra.meta || {}, { focus: entry.name })}</div>`
     : ""
+  const flowerColorsHtml = type === "flower" && Array.isArray(extra.familyFlowers) && extra.familyFlowers.length
+    ? `<div class="panel deco"><div class="sec-title">${esc(extra.family || "花色")} ×${extra.familyFlowers.length}</div><div class="flower-row">${extra.familyFlowers
+        .map((name) => {
+          const info = extra.meta?.[name] || {}
+          const qColor = TREE_LINE_COLOR[String(info.grade || "").trim()] || "#9a9077"
+          const icon = safeImage(info.icon)
+          return `<div class="fc-item"><div class="fc-ic" style="background:${qColor}">${icon ? `<img src="${icon}" alt="">` : "🌸"}</div><div class="fc-nm">${esc(name)}</div></div>`
+        }).join("")}</div></div>`
+    : ""
   const cbFrom = type === "flower" && !flowerTree ? (extra.crossbreeds?.from || []) : []
   const cbInto = type === "flower" && !flowerTree ? (extra.crossbreeds?.into || []) : []
   const cbFromHtml = cbFrom.length
@@ -377,6 +392,7 @@ export function codexDetail(type, entry, extra = {}) {
         </div>
       </div>
     </div>
+    ${flowerColorsHtml}
     ${kvHtml ? `<div class="kvs">${kvHtml}</div>` : ""}
     ${ingHtml}
     ${cropHtml}
@@ -387,7 +403,7 @@ export function codexDetail(type, entry, extra = {}) {
     ${introHtml}
   </div>`
 
-  return shell({ title: "星布谷地", small: meta.label, body, width: type === "flower" ? 1880 : 1280, extraCss: DETAIL_CSS })
+  return shell({ title: "星布谷地", small: meta.label, body, width: type === "flower" ? 1600 : 1280, extraCss: DETAIL_CSS })
 }
 
 /** 列表卡 */
@@ -520,7 +536,7 @@ export function flowerChartCard(groups = [], { title = "花卉杂交图", subtit
     <div class="chart-grid">${blocks || `<div class="kcard"><div class="n">暂时没有杂交配方</div></div>`}</div>
     <div class="footnote">亲本在左、子代在右；将同花系花株相邻种植并每天浇水，概率出新色花株</div>
   </div>`
-  return shell({ title: "星布谷地", small: "花卉杂交", body, width: 1880, extraCss: DETAIL_CSS + CHART_CSS })
+  return shell({ title: "星布谷地", small: "花卉杂交", body, width: 1600, extraCss: DETAIL_CSS + CHART_CSS })
 }
 
 /** 花卉杂交全图纯文本 */

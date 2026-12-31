@@ -1,8 +1,8 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { flowerChart, flowerFamily, findByType } from "../src/codex/store.js"
+import { flowerChart, flowerFamily, findByType, flowerCrossbreeds } from "../src/codex/store.js"
 import { buildFlowerTree } from "../src/codex/flowerTree.js"
-import { flowerChartCard } from "../src/render/codexCard.js"
+import { flowerChartCard, codexDetail } from "../src/render/codexCard.js"
 
 test("flowerChart returns all families and keeps recipes", () => {
   const all = flowerChart()
@@ -70,4 +70,19 @@ test("flower detail accepts 花 suffix for family names", () => {
   assert.equal(findByType("flower", "矮牵牛花")?.entry?.name, "白矮牵牛")
   assert.equal(findByType("flower", "百合花")?.entry?.name, "黄百合")
   assert.equal(findByType("flower", "大花马齿苋花")?.entry?.name, "白大花马齿苋")
+})
+
+
+test("flower detail shows all family colors in one row", () => {
+  const hit = findByType("flower", "白大花马齿苋")
+  const group = flowerChart("大花马齿苋")[0]
+  const html = codexDetail("flower", hit.entry, {
+    crossbreeds: flowerCrossbreeds(hit.entry.name),
+    meta: group.meta,
+    family: group.family,
+    familyFlowers: group.flowers
+  })
+  assert.equal((html.match(/class="fc-item"/g) || []).length, 8)
+  assert.match(html, /大花马齿苋 ×8/)
+  assert.match(html, /class="fc-ic" style="background:/)
 })

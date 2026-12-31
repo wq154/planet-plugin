@@ -14,11 +14,16 @@ function extraFor(type, entry) {
   if (type === "flower" && entry?.name) {
     const family = String(entry.family || "").trim()
     const group = family ? buildFlowerChart(family).find((g) => g.family === family) : null
+    const familyInfo = group || (family ? flowerFamily(family) : null)
+    const familyFlowers = group?.flowers || (familyInfo?.flowers || []).map((f) => f.name).filter(Boolean)
+    const meta = group?.meta || Object.fromEntries((familyInfo?.flowers || []).map((f) => [f.name, { icon: f.icon || "", grade: f.grade || "" }]))
     return {
       ...extra,
       crossbreeds: flowerCrossbreeds(entry.name),
       tree: group ? buildFlowerTree(group.recipes) : null,
-      meta: group?.meta || {},
+      meta,
+      family,
+      familyFlowers,
       focus: entry.name
     }
   }
