@@ -81,18 +81,18 @@ const DETAIL_CSS = `
 .ft-wrap{margin-top:8px;overflow:hidden}
 .ft-canvas{position:relative;margin:0 auto}
 .ft-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-.ft-node{position:absolute;display:flex;align-items:center;gap:9px;padding:0 16px;border-radius:26px;height:62px;
+.ft-node{position:absolute;display:flex;align-items:center;gap:11px;padding:0 18px;border-radius:30px;height:78px;
   background:var(--cream);border:2px solid rgba(185,174,134,.38);box-shadow:0 2px 6px rgba(112,94,53,.06);
-  box-sizing:border-box;font-size:28px;font-weight:800;color:var(--ink);white-space:nowrap}
+  box-sizing:border-box;font-size:36px;font-weight:800;color:var(--ink);white-space:nowrap}
 .ft-node.is-focus{border-color:#d6ad35;background:#fff5cf;box-shadow:0 0 0 3px rgba(214,173,53,.16),0 2px 6px rgba(112,94,53,.08)}
 .ft-node.is-stub{border-style:dashed;opacity:.82}
-.ft-ic{width:48px;height:48px;border-radius:50%;background:#f1edda;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;padding:4px;font-size:28px}
+.ft-ic{width:62px;height:62px;border-radius:50%;background:#f1edda;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;padding:5px;font-size:36px}
 .ft-ic img{width:100%;height:100%;object-fit:contain}
-.ft-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ft-dot{width:12px;height:12px;border-radius:50%;flex:none}
 .ft-nm{overflow:hidden;text-overflow:ellipsis}
-.ft-legend{display:flex;flex-wrap:wrap;gap:14px;margin:2px 0 10px;font-size:22px;font-weight:700;color:#8b8069}
-.ft-legend .lg{display:inline-flex;align-items:center;gap:7px}
-.ft-legend .ln{display:inline-block;width:26px;height:5px;border-radius:5px}
+.ft-legend{display:flex;flex-wrap:wrap;gap:16px;margin:2px 0 12px;font-size:26px;font-weight:700;color:#8b8069}
+.ft-legend .lg{display:inline-flex;align-items:center;gap:8px}
+.ft-legend .ln{display:inline-block;width:30px;height:6px;border-radius:6px}
 
 /* 菜谱详情：只压缩上下间距，字号保持不变 */
 .codex-main .hero{padding:18px 20px 14px;margin-bottom:16px}
@@ -209,14 +209,14 @@ export function renderFlowerTree(tree, meta = {}, { focus = "" } = {}) {
   const nodes = tree?.nodes || []
   const edges = tree?.edges || []
   if (!nodes.length) return ""
-  const NODE_H = 62
+  const NODE_H = 78
   const COL_GAP = 50
-  const ROW = 84
-  const PAD_X = 16
-  const PAD_Y = 16
+  const ROW = 108
+  const PAD_X = 18
+  const PAD_Y = 18
   const sizes = new Map()
   for (const n of nodes) {
-    const w = Math.max(140, 116 + treeTextWidth(n.color, 28))
+    const w = Math.max(160, 136 + treeTextWidth(n.color, 36))
     sizes.set(n.key, { w, h: NODE_H })
   }
   const colCount = Math.max(...nodes.map((n) => n.col)) + 1
@@ -388,7 +388,7 @@ export function codexDetail(type, entry, extra = {}) {
     ${introHtml}
   </div>`
 
-  return shell({ title: "星布谷地", small: meta.label, body, width: type === "flower" ? 1560 : 1280, extraCss: DETAIL_CSS })
+  return shell({ title: "星布谷地", small: meta.label, body, width: type === "flower" ? 1880 : 1280, extraCss: DETAIL_CSS })
 }
 
 /** 列表卡 */
@@ -489,14 +489,14 @@ const CHART_CSS = `
 .chart-family{flex:1 1 560px;min-width:0;background:var(--cream);border-radius:var(--r-md);
   padding:18px 22px 14px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
 .chart-family.is-wide{flex-basis:100%}
-.chart-family-title{display:flex;align-items:baseline;gap:12px;font-size:32px;font-weight:900;color:#4f4438;
+.chart-family-title{display:flex;align-items:baseline;gap:12px;font-size:36px;font-weight:900;color:#4f4438;
   padding-bottom:8px;border-bottom:3px dotted rgba(185,174,134,.35)}
 .chart-family-title .cnt{font-size:19px;font-weight:700;color:#9a9077}
-.chart-flowers{font-size:21px;font-weight:700;color:#8b8069;line-height:1.5;margin:8px 0 4px}
+.chart-flowers{font-size:24px;font-weight:700;color:#8b8069;line-height:1.5;margin:8px 0 4px}
 .chart-family .cb-row{padding:8px 0;margin:0;box-shadow:none;border-bottom:2px dotted rgba(185,174,134,.22)}
 .chart-family .cb-row:last-child{border-bottom:none}
-.chart-family .cb-p,.chart-family .cb-res{font-size:24px;padding:5px 12px}
-.chart-family .cb-op{font-size:24px}
+.chart-family .cb-p,.chart-family .cb-res{font-size:28px;padding:5px 12px}
+.chart-family .cb-op{font-size:28px}
 `
 
 /** 花卉杂交全图 */
@@ -521,7 +521,7 @@ export function flowerChartCard(groups = [], { title = "花卉杂交图", subtit
     <div class="chart-grid">${blocks || `<div class="kcard"><div class="n">暂时没有杂交配方</div></div>`}</div>
     <div class="footnote">亲本在左、子代在右；将同花系花株相邻种植并每天浇水，概率出新色花株</div>
   </div>`
-  return shell({ title: "星布谷地", small: "花卉杂交", body, width: 1560, extraCss: DETAIL_CSS + CHART_CSS })
+  return shell({ title: "星布谷地", small: "花卉杂交", body, width: 1880, extraCss: DETAIL_CSS + CHART_CSS })
 }
 
 /** 花卉杂交全图纯文本 */
