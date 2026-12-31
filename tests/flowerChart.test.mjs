@@ -8,7 +8,7 @@ test("flowerChart returns all families and keeps recipes", () => {
   const all = flowerChart()
   assert.ok(all.length >= 10)
   const total = all.reduce((n, g) => n + g.recipes.length, 0)
-  assert.equal(total, 48)
+  assert.equal(total, 51)
   assert.ok(all.every((g) => g.family && g.recipes.length))
 })
 
@@ -57,7 +57,11 @@ test("flowerChart accepts flower names, 花 suffix and common typos", () => {
   const a = flowerFamily("矮牵牛花")
   assert.equal(a.family, "矮牵牛")
   assert.ok(a.flowers.some((f) => f.name === "白矮牵牛"))
-  assert.equal(a.recipes.length, 0)
+  assert.equal(a.recipes.length, 3)
+
+  const c = flowerChart("矮牵牛")
+  assert.equal(c.length, 1)
+  assert.equal(c[0].recipes.length, 3)
 
   const b = flowerChart("大马花齿苋")
   assert.equal(b.length, 1)

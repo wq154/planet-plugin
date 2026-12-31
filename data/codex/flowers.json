@@ -1,7 +1,7 @@
 {
- "version": "170000000000000002",
+ "version": "180000000000000002",
  "flowerCount": 93,
- "crossbreedCount": 48,
+ "crossbreedCount": 51,
  "flowers": [
   {
    "id": 81,
@@ -11437,6 +11437,30 @@
    "parent2": "绯粉风铃草",
    "result": "星漫风铃草",
    "grade": "S"
+  },
+  {
+   "id": 49,
+   "family": "矮牵牛",
+   "parent1": "白矮牵牛",
+   "parent2": "红矮牵牛",
+   "result": "朝颜矮牵牛",
+   "grade": "B"
+  },
+  {
+   "id": 50,
+   "family": "矮牵牛",
+   "parent1": "紫矮牵牛",
+   "parent2": "紫矮牵牛",
+   "result": "浅紫矮牵牛",
+   "grade": "B"
+  },
+  {
+   "id": 51,
+   "family": "矮牵牛",
+   "parent1": "朝颜矮牵牛",
+   "parent2": "浅紫矮牵牛",
+   "result": "浅蓝矮牵牛",
+   "grade": "A"
   }
  ]
 }
