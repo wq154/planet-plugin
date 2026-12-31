@@ -6,7 +6,7 @@ import {
   listBy,
   allRecipes
 } from "../src/codex/store.js"
-import { extraFields, mpReady } from "../src/maapetit/store.js"
+import { extraFields, mpReady } from "../src/starvale/store.js"
 import { codexDetail, codexList, codexText } from "../src/render/codexCard.js"
 import { renderProfileCardHtml } from "../src/render/profileCard.js"
 import { pluginFooter } from "../src/render/footer.js"
@@ -76,14 +76,14 @@ test("codexList clamps out-of-range pages and respects pageCmd=false", () => {
 })
 
 test("recipe detail uses readable dark foreground on white-quality ingredients", (t) => {
-  if (!mpReady()) return t.skip("MaaPetit data not present")
+  if (!mpReady()) return t.skip("StarVale data not present")
   const hit = findByType("recipe", "天然沙拉")
   assert.ok(hit)
   const html = codexDetail("recipe", hit.entry, extraFields("recipe", hit.entry))
   assert.match(html, /background:#d8d2c0;color:#4f4438;text-shadow:none/)
 })
 
-test("codexText uses Chinese labels, MaaPetit extra fields, and crossbreed routes", () => {
+test("codexText uses Chinese labels, StarVale extra fields, and crossbreed routes", () => {
   const fish = findByType("creature", "草鱼")
   assert.ok(fish)
   const fishExtra = extraFields("creature", fish.entry)
@@ -151,4 +151,19 @@ test("recipe detail uses text quality badge and compact spacing", () => {
   assert.match(html, /class="main codex-main recipe-main"/)
   assert.match(html, /<span class="q" style="background:#4f86c6;color:#fff">蓝色<\/span>/)
   assert.match(html, /\.codex-main \.kv\{padding:12px 0/)
+})
+
+
+test("codex list uses quality background badges instead of dots", () => {
+  const html = codexList({ title: "菜谱列表", items: listBy("recipe"), type: "recipe" })
+  assert.doesNotMatch(html, /qdot/)
+  assert.match(html, /class="q" style="background:/)
+})
+
+test("neighbor detail indexes gift item icons", () => {
+  const hit = findByType("neighbor", "蛮蛮")
+  assert.ok(hit)
+  const html = codexDetail("neighbor", hit.entry, extraFields("neighbor", hit.entry))
+  assert.match(html, /class="ficon"/)
+  assert.match(html, /桃林侠风木人桩/)
 })

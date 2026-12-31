@@ -1,5 +1,6 @@
 import { shell, esc, paragraphs } from "./theme.js"
 import { buildFlowerTree } from "../codex/flowerTree.js"
+import { catalogItems, crops, flowers, creatures } from "../codex/store.js"
 
 /** 图鉴卡片。支持物品 / 生物 / 菜谱 / 友邻 / 花卉 / 作物。 */
 
@@ -37,6 +38,47 @@ function qualityInfo(q) {
   return QUALITY_STYLES[String(q || "").trim()] || null
 }
 
+let itemIconIndex = null
+function itemIcon(name) {
+  if (!itemIconIndex) {
+    itemIconIndex = new Map()
+    const put = (n, icon) => {
+      const k = String(n || "").trim()
+      if (k && icon && !itemIconIndex.has(k)) itemIconIndex.set(k, icon)
+    }
+    for (const it of catalogItems()) {
+      put(it.name, it.icon)
+      for (const a of it.aliases || []) put(a, it.icon)
+    }
+    for (const c of crops()) {
+      put(c.name, c.icon)
+      for (const v of c.varieties || []) put(v.name, v.icon)
+    }
+    for (const f of flowers()) put(f.name, f.icon)
+    for (const c of creatures()) put(c.name, c.icon)
+  }
+  return itemIconIndex.get(String(name || "").trim()) || ""
+}
+
+/** 字段值里能用图标索引的物品名都补图标 */
+function renderValueWithIcons(value) {
+  return String(value || "")
+    .split("\n")
+    .map((line) =>
+      line
+        .split("、")
+        .map((part) => {
+          const name = part.trim()
+          const icon = safeImage(itemIcon(name))
+          return icon
+            ? `<span class="ficon"><img src="${icon}" alt=""><span>${esc(name)}</span></span>`
+            : esc(part)
+        })
+        .join("、")
+    )
+    .join("<br>")
+}
+
 const QUALITY_COLOR = {
   幻彩: "#c76fb0", 金色: "#d9a441", 紫色: "#8a6fc7",
   蓝色: "#4f86c6", 绿色: "#5a9e5a", 灰色: "#9a9a9a", 白色: "#d8d2c0"
@@ -62,13 +104,16 @@ const DETAIL_CSS = `
 .hero .txt{flex:1;min-width:0;position:relative;z-index:1}
 .hero h1{margin:10px 0 0;font-size:58px;font-weight:900;line-height:1.2;color:#4f4438;
   display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.hero h1 .qdot{width:34px;height:34px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 3px rgba(255,255,255,.42),0 2px 6px rgba(79,68,56,.18);vertical-align:middle}
 .hero h1 .q{font-size:24px;font-weight:800;padding:6px 18px;border-radius:20px}
 .kicker{display:inline-block;background:rgba(255,250,224,.62);border-radius:22px;padding:8px 20px;
   font-size:24px;font-weight:800;color:#6b5d4b}
 .ing{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .ing .it{border-radius:22px;padding:14px 22px;font-size:26px;font-weight:800;color:#fff;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(79,68,56,.12);display:inline-flex;align-items:center}
+.kv .v .ficon{display:inline-flex;align-items:center;gap:8px;margin:0 2px;vertical-align:middle}
+.kv .v .ficon img{width:56px;height:56px;border-radius:14px;object-fit:contain;background:#f1edda;padding:3px}
+.ing .it .chip-ic{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.35);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none;padding:4px;margin-right:12px}
+.ing .it .chip-ic img{width:100%;height:100%;object-fit:contain}
 .cb-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .cb-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--cream);border-radius:var(--r-md);
   padding:14px 20px;box-shadow:0 3px 10px rgba(112,94,53,.05)}
@@ -124,9 +169,9 @@ const LIST_CSS = `
 .it .bd{flex:1;min-width:0}
 .it .nm{font-size:30px;font-weight:900;color:#4f4438;line-height:1.3;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
+.it .sub .q{font-size:18px;font-weight:800;padding:2px 10px;border-radius:12px;line-height:1.2}
 .it .sub{font-size:22px;font-weight:700;color:#8b8069;line-height:1.45;margin-top:4px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
-.it .qdot{width:20px;height:20px;flex:none;border-radius:50%;display:inline-block}
 
 .codex-main .page-title{margin-bottom:6px}
 .codex-main .page-sub{margin-bottom:16px}
@@ -337,7 +382,7 @@ export function codexDetail(type, entry, extra = {}) {
   const fields = collectDetailFields(type, entry, extra)
 
   const kvHtml = fields
-    .map(([k, v]) => `<div class="kv"><span class="k">${esc(k)}</span><span class="v">${esc(v).replace(/\n/g, "<br>")}</span></div>`)
+    .map(([k, v]) => `<div class="kv"><span class="k">${esc(k)}</span><span class="v">${renderValueWithIcons(v)}</span></div>`)
     .join("")
 
   const ingHtml = type === "recipe" && Array.isArray(entry.ingredients)
@@ -347,7 +392,9 @@ export function codexDetail(type, entry, extra = {}) {
           const bg = q?.color || "#9a9a9a"
           const fg = q?.fg || "#fff"
           const shadow = fg === "#fff" ? "text-shadow:0 1px 1px rgba(0,0,0,.12)" : "text-shadow:none"
-          return `<span class="it" style="background:${bg};color:${fg};${shadow}">${esc((i.names || []).join(" / ") || "—")}</span>`
+          const names = i.names || []
+          const icon = safeImage(names.map((n) => itemIcon(n)).find(Boolean))
+          return `<span class="it" style="background:${bg};color:${fg};${shadow}">${icon ? `<span class="chip-ic"><img src="${icon}" alt=""></span>` : ""}${esc(names.join(" / ") || "—")}</span>`
         }).join("")}</div></div>`
     : ""
   const cropHtml = type === "crop" && Array.isArray(entry.varieties)
@@ -355,7 +402,8 @@ export function codexDetail(type, entry, extra = {}) {
         .map((v) => {
           const q = qualityInfo(v.quality)
           const style = q ? `background:${q.color};color:${q.fg}` : "background:#9a9a9a;color:#fff"
-          return `<span class="it" style="${style}">${esc(v.name || v.variant || "—")}</span>`
+          const icon = safeImage(v.icon || itemIcon(v.name))
+          return `<span class="it" style="${style}">${icon ? `<span class="chip-ic"><img src="${icon}" alt=""></span>` : ""}${esc(v.name || v.variant || "—")}</span>`
         }).join("")}</div></div>`
     : ""
 
@@ -448,10 +496,10 @@ export function codexList({ title, subtitle = "", items = [], type = "catalog", 
     } else if (type === "recipe") {
       sub = [it.category].filter(Boolean).join(" · ")
     } else {
-      sub = [it.category || it.subcategory || it.creatureType, it.quality].filter(Boolean).join(" · ")
+      sub = [it.category || it.subcategory || it.creatureType].filter(Boolean).join(" · ")
     }
-    const dot = q ? `<span class="qdot" style="background:${q.color}"></span>` : ""
-    const subHtml = dot || sub ? `<div class="sub">${dot}${esc(sub)}</div>` : ""
+    const qBadge = q ? `<span class="q" style="background:${q.color};color:${q.fg}">${esc(q.label)}</span>` : ""
+    const subHtml = qBadge || sub ? `<div class="sub">${qBadge}${esc(sub)}</div>` : ""
     return `<div class="it">
       <div class="ic">${icon ? `<img src="${icon}" alt="">` : meta.icon}</div>
       <div class="bd"><div class="nm">${esc(it.name)}</div>${subHtml}</div>
