@@ -1,0 +1,29 @@
+{
+ "note": "远端 xinggu /flowers 暂缺的配方，同步时合并；远端补上后自动去重",
+ "recipes": [
+  {
+   "id": 49,
+   "family": "矮牵牛",
+   "parent1": "白矮牵牛",
+   "parent2": "红矮牵牛",
+   "result": "朝颜矮牵牛",
+   "grade": "B"
+  },
+  {
+   "id": 50,
+   "family": "矮牵牛",
+   "parent1": "紫矮牵牛",
+   "parent2": "紫矮牵牛",
+   "result": "浅紫矮牵牛",
+   "grade": "B"
+  },
+  {
+   "id": 51,
+   "family": "矮牵牛",
+   "parent1": "朝颜矮牵牛",
+   "parent2": "浅紫矮牵牛",
+   "result": "浅蓝矮牵牛",
+   "grade": "A"
+  }
+ ]
+}

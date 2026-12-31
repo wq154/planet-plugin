@@ -113,14 +113,30 @@ function mapFlowers(d) {
     icon: f.icon || "",
     details: f.supplement?.details || null
   }))
-  const crossbreed = (d.recipes || []).map((c) => ({
-    id: c.id,
-    family: c.family || "",
-    parent1: c.parent1 || "",
-    parent2: c.parent2 || "",
-    result: c.result || "",
-    grade: c.grade || ""
-  }))
+  // 远端暂缺的配方放在 flowers-extra.json，同步时合并并去重
+  let extra = []
+  try {
+    const file = path.join(CODEX, "flowers-extra.json")
+    if (fs.existsSync(file)) extra = JSON.parse(fs.readFileSync(file, "utf8"))?.recipes || []
+  } catch {
+    extra = []
+  }
+  const seen = new Set()
+  const crossbreed = [...(d.recipes || []), ...extra]
+    .map((c) => ({
+      id: c.id,
+      family: c.family || "",
+      parent1: c.parent1 || "",
+      parent2: c.parent2 || "",
+      result: c.result || "",
+      grade: c.grade || ""
+    }))
+    .filter((c) => {
+      const key = `${c.family}|${c.parent1}|${c.parent2}|${c.result}`
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
   return { version: d.version ?? null, flowerCount: flowers.length, crossbreedCount: crossbreed.length, flowers, crossbreed }
 }
 
