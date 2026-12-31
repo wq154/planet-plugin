@@ -1,8 +1,266 @@
 {
- "note": "远端 xinggu /flowers 暂缺的配方，同步时合并；远端补上后自动去重",
+ "source": "https://wiki.biligame.com/xbgd/%E6%9D%82%E4%BA%A4",
+ "fetchedAt": "2026-12-31T09:58:07.294Z",
+ "note": "BWiki 杂交表解析结果；同步时与 xinggu 配方合并去重",
  "recipes": [
   {
-   "id": 49,
+   "id": 1000,
+   "family": "冰凌花",
+   "parent1": "白冰凌花",
+   "parent2": "红冰凌花",
+   "result": "奶桃冰凌花",
+   "grade": "B"
+  },
+  {
+   "id": 1001,
+   "family": "冰凌花",
+   "parent1": "白冰凌花",
+   "parent2": "橙冰凌花",
+   "result": "奶黄冰凌花",
+   "grade": "B"
+  },
+  {
+   "id": 1002,
+   "family": "冰凌花",
+   "parent1": "白冰凌花",
+   "parent2": "奶黄冰凌花",
+   "result": "浅蓝冰凌花",
+   "grade": "A"
+  },
+  {
+   "id": 1003,
+   "family": "冰凌花",
+   "parent1": "白冰凌花",
+   "parent2": "浅蓝冰凌花",
+   "result": "寒霜冰凌花",
+   "grade": "S"
+  },
+  {
+   "id": 1004,
+   "family": "向日葵",
+   "parent1": "黄向日葵",
+   "parent2": "红向日葵",
+   "result": "炽橙向日葵",
+   "grade": "B"
+  },
+  {
+   "id": 1005,
+   "family": "向日葵",
+   "parent1": "绿向日葵",
+   "parent2": "绿向日葵",
+   "result": "奶黄向日葵",
+   "grade": "B"
+  },
+  {
+   "id": 1006,
+   "family": "向日葵",
+   "parent1": "炽橙向日葵",
+   "parent2": "奶黄向日葵",
+   "result": "淡粉向日葵",
+   "grade": "A"
+  },
+  {
+   "id": 1007,
+   "family": "大花马齿苋",
+   "parent1": "黄大花马齿苋",
+   "parent2": "紫大花马齿苋",
+   "result": "炽橙大花马齿苋",
+   "grade": "B"
+  },
+  {
+   "id": 1008,
+   "family": "大花马齿苋",
+   "parent1": "白大花马齿苋",
+   "parent2": "紫大花马齿苋",
+   "result": "嫣红大花马齿苋",
+   "grade": "B"
+  },
+  {
+   "id": 1009,
+   "family": "大花马齿苋",
+   "parent1": "白大花马齿苋",
+   "parent2": "嫣红大花马齿苋",
+   "result": "奶桃大花马齿苋",
+   "grade": "A"
+  },
+  {
+   "id": 1010,
+   "family": "大花马齿苋",
+   "parent1": "奶桃大花马齿苋",
+   "parent2": "奶桃大花马齿苋",
+   "result": "霞粉大花马齿苋",
+   "grade": "S"
+  },
+  {
+   "id": 1011,
+   "family": "大花马齿苋",
+   "parent1": "黄大花马齿苋",
+   "parent2": "奶桃大花马齿苋",
+   "result": "绮霞大花马齿苋",
+   "grade": "S"
+  },
+  {
+   "id": 1012,
+   "family": "小丽花",
+   "parent1": "黄小丽花",
+   "parent2": "橙小丽花",
+   "result": "淡粉小丽花",
+   "grade": "B"
+  },
+  {
+   "id": 1013,
+   "family": "小丽花",
+   "parent1": "黄小丽花",
+   "parent2": "青小丽花",
+   "result": "奶黄小丽花",
+   "grade": "B"
+  },
+  {
+   "id": 1014,
+   "family": "小丽花",
+   "parent1": "淡粉小丽花",
+   "parent2": "淡粉小丽花",
+   "result": "嫣紫小丽花",
+   "grade": "A"
+  },
+  {
+   "id": 1015,
+   "family": "小丽花",
+   "parent1": "奶黄小丽花",
+   "parent2": "淡粉小丽花",
+   "result": "奶桃小丽花",
+   "grade": "A"
+  },
+  {
+   "id": 1016,
+   "family": "帝王花",
+   "parent1": "白帝王花",
+   "parent2": "紫帝王花",
+   "result": "奶桃帝王花",
+   "grade": "B"
+  },
+  {
+   "id": 1017,
+   "family": "帝王花",
+   "parent1": "红帝王花",
+   "parent2": "红帝王花",
+   "result": "瑰茶帝王花",
+   "grade": "B"
+  },
+  {
+   "id": 1018,
+   "family": "帝王花",
+   "parent1": "瑰茶帝王花",
+   "parent2": "瑰茶帝王花",
+   "result": "炽霞帝王花",
+   "grade": "A"
+  },
+  {
+   "id": 1019,
+   "family": "月季",
+   "parent1": "蓝月季",
+   "parent2": "粉月季",
+   "result": "紫霞月季",
+   "grade": "B"
+  },
+  {
+   "id": 1020,
+   "family": "月季",
+   "parent1": "青月季",
+   "parent2": "青月季",
+   "result": "奶黄月季",
+   "grade": "B"
+  },
+  {
+   "id": 1021,
+   "family": "月季",
+   "parent1": "紫霞月季",
+   "parent2": "紫霞月季",
+   "result": "黑绒月季",
+   "grade": "A"
+  },
+  {
+   "id": 1022,
+   "family": "朱顶红",
+   "parent1": "白朱顶红",
+   "parent2": "红朱顶红",
+   "result": "奶桃朱顶红",
+   "grade": "B"
+  },
+  {
+   "id": 1023,
+   "family": "朱顶红",
+   "parent1": "橘朱顶红",
+   "parent2": "橘朱顶红",
+   "result": "雀黄朱顶红",
+   "grade": "B"
+  },
+  {
+   "id": 1024,
+   "family": "朱顶红",
+   "parent1": "雀黄朱顶红",
+   "parent2": "雀黄朱顶红",
+   "result": "青夏朱顶红",
+   "grade": "A"
+  },
+  {
+   "id": 1025,
+   "family": "百合",
+   "parent1": "黄百合",
+   "parent2": "白百合",
+   "result": "灿黄百合",
+   "grade": "B"
+  },
+  {
+   "id": 1026,
+   "family": "百合",
+   "parent1": "青百合",
+   "parent2": "青百合",
+   "result": "紫霞百合",
+   "grade": "B"
+  },
+  {
+   "id": 1027,
+   "family": "百合",
+   "parent1": "紫霞百合",
+   "parent2": "紫霞百合",
+   "result": "黑绒百合",
+   "grade": "A"
+  },
+  {
+   "id": 1028,
+   "family": "百子莲",
+   "parent1": "白百子莲",
+   "parent2": "蓝百子莲",
+   "result": "蓝白百子莲",
+   "grade": "B"
+  },
+  {
+   "id": 1029,
+   "family": "百子莲",
+   "parent1": "白百子莲",
+   "parent2": "紫百子莲",
+   "result": "奶桃百子莲",
+   "grade": "B"
+  },
+  {
+   "id": 1030,
+   "family": "百子莲",
+   "parent1": "奶桃百子莲",
+   "parent2": "紫百子莲",
+   "result": "黑绒百子莲",
+   "grade": "A"
+  },
+  {
+   "id": 1031,
+   "family": "百子莲",
+   "parent1": "蓝白百子莲",
+   "parent2": "白百子莲",
+   "result": "摇蓝百子莲",
+   "grade": "A"
+  },
+  {
+   "id": 1032,
    "family": "矮牵牛",
    "parent1": "白矮牵牛",
    "parent2": "红矮牵牛",
@@ -10,7 +268,7 @@
    "grade": "B"
   },
   {
-   "id": 50,
+   "id": 1033,
    "family": "矮牵牛",
    "parent1": "紫矮牵牛",
    "parent2": "紫矮牵牛",
@@ -18,12 +276,140 @@
    "grade": "B"
   },
   {
-   "id": 51,
+   "id": 1034,
    "family": "矮牵牛",
    "parent1": "朝颜矮牵牛",
    "parent2": "浅紫矮牵牛",
    "result": "浅蓝矮牵牛",
    "grade": "A"
+  },
+  {
+   "id": 1035,
+   "family": "紫罗兰",
+   "parent1": "粉紫罗兰",
+   "parent2": "青紫罗兰",
+   "result": "鹅黄紫罗兰",
+   "grade": "B"
+  },
+  {
+   "id": 1036,
+   "family": "紫罗兰",
+   "parent1": "紫罗兰",
+   "parent2": "粉紫罗兰",
+   "result": "嫣红紫罗兰",
+   "grade": "B"
+  },
+  {
+   "id": 1037,
+   "family": "紫罗兰",
+   "parent1": "紫罗兰",
+   "parent2": "嫣红紫罗兰",
+   "result": "嫣夜紫罗兰",
+   "grade": "A"
+  },
+  {
+   "id": 1038,
+   "family": "紫罗兰",
+   "parent1": "嫣夜紫罗兰",
+   "parent2": "嫣夜紫罗兰",
+   "result": "雾绒紫罗兰",
+   "grade": "S"
+  },
+  {
+   "id": 1039,
+   "family": "紫罗兰",
+   "parent1": "嫣夜紫罗兰",
+   "parent2": "鹅黄紫罗兰",
+   "result": "星什紫罗兰",
+   "grade": "S"
+  },
+  {
+   "id": 1040,
+   "family": "美人蕉",
+   "parent1": "黄美人蕉",
+   "parent2": "黄美人蕉",
+   "result": "炽金美人蕉",
+   "grade": "B"
+  },
+  {
+   "id": 1041,
+   "family": "美人蕉",
+   "parent1": "红美人蕉",
+   "parent2": "橙美人蕉",
+   "result": "奶桃美人蕉",
+   "grade": "B"
+  },
+  {
+   "id": 1042,
+   "family": "美人蕉",
+   "parent1": "炽金美人蕉",
+   "parent2": "炽金美人蕉",
+   "result": "玉金美人蕉",
+   "grade": "A"
+  },
+  {
+   "id": 1043,
+   "family": "美人蕉",
+   "parent1": "奶桃美人蕉",
+   "parent2": "玉金美人蕉",
+   "result": "香槟美人蕉",
+   "grade": "S"
+  },
+  {
+   "id": 1044,
+   "family": "雏菊",
+   "parent1": "白雏菊",
+   "parent2": "黄雏菊",
+   "result": "淡粉雏菊",
+   "grade": "B"
+  },
+  {
+   "id": 1045,
+   "family": "雏菊",
+   "parent1": "青雏菊",
+   "parent2": "青雏菊",
+   "result": "青夏雏菊",
+   "grade": "B"
+  },
+  {
+   "id": 1046,
+   "family": "雏菊",
+   "parent1": "淡粉雏菊",
+   "parent2": "青夏雏菊",
+   "result": "堇紫雏菊",
+   "grade": "A"
+  },
+  {
+   "id": 1047,
+   "family": "风铃草",
+   "parent1": "白风铃草",
+   "parent2": "白风铃草",
+   "result": "浅粉风铃草",
+   "grade": "B"
+  },
+  {
+   "id": 1048,
+   "family": "风铃草",
+   "parent1": "黄风铃草",
+   "parent2": "青风铃草",
+   "result": "淡蓝风铃草",
+   "grade": "B"
+  },
+  {
+   "id": 1049,
+   "family": "风铃草",
+   "parent1": "黄风铃草",
+   "parent2": "浅粉风铃草",
+   "result": "绯粉风铃草",
+   "grade": "A"
+  },
+  {
+   "id": 1050,
+   "family": "风铃草",
+   "parent1": "绯粉风铃草",
+   "parent2": "淡蓝风铃草",
+   "result": "星漫风铃草",
+   "grade": "S"
   }
  ]
 }

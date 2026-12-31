@@ -22,6 +22,15 @@ const DRY = args.includes("--dry")
 
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
 
+// BWiki 杂交表：补 xinggu 远端缺失的配方，写 flowers-extra.json，再由 mapFlowers 合并
+try {
+  const { syncBwikiFlowers } = await import("./sync-bwiki-flowers.mjs")
+  const n = await syncBwikiFlowers({ dry: DRY })
+  log(`${DRY ? "[dry] " : "✓"} BWiki 花卉配方 ${n} 条`)
+} catch (err) {
+  log(`⚠ BWiki 花卉同步失败，继续使用本地补充配方：${err.message}`)
+}
+
 async function getJSON(p, retries = 2) {
   for (let i = 0; i <= retries; i++) {
     const ac = new AbortController()
