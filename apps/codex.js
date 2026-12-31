@@ -6,7 +6,7 @@ import { buildFlowerTree } from "../src/codex/flowerTree.js"
 import { isExpired } from "../src/site/time.js"
 import {
   findAny, findByType, findIsland, findIslandsBySpecialty,
-  flowerCrossbreeds, flowerChart as buildFlowerChart, listBy, allRecipes, neighbors, islandRegions, allCodes, codeInstructions
+  flowerCrossbreeds, flowerChart as buildFlowerChart, flowerFamily, listBy, allRecipes, neighbors, islandRegions, allCodes, codeInstructions
 } from "../src/codex/store.js"
 
 function extraFor(type, entry) {
@@ -155,6 +155,15 @@ export class Codex extends PlanetApp {
     const q = (m?.[1] || "").trim()
     const groups = buildFlowerChart(q)
     if (!groups.length) {
+      const family = q ? flowerFamily(q) : null
+      if (family && !family.recipes.length) {
+        const names = family.flowers.map((f) => f.name).filter(Boolean)
+        return e.reply(
+          `「${family.family}」目前没有杂交配方。${names.length ? `\n可用花种：${names.join("、")}` : ""}`,
+          false,
+          { at: false }
+        )
+      }
       return this.sendEmpty(
         e,
         q ? `没有找到「${q}」的杂交配方` : "暂时没有杂交配方",

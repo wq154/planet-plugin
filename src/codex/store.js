@@ -38,6 +38,50 @@ const norm = (s) =>
     .replace(/[\s\u00a0]+/g, "")
     .replace(/[「」『』【】《》"'`·・、,，.。:：;；!！?？~～\-—_/\\|()（）[\]{}]/g, "")
 
+/** 查询容错：允许花名里一两个字的顺序/错字误差 */
+function editDistance(a, b) {
+  const m = a.length
+  const n = b.length
+  if (!m) return n
+  if (!n) return m
+  let prev = Array.from({ length: n + 1 }, (_, j) => j)
+  for (let i = 1; i <= m; i++) {
+    const cur = [i]
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    }
+    prev = cur
+  }
+  return prev[n]
+}
+
+function familyMatcher(query) {
+  const q = norm(query)
+  const familyFlowers = new Map()
+  for (const f of flowers()) {
+    const family = String(f.family || "").trim()
+    if (!family) continue
+    if (!familyFlowers.has(family)) familyFlowers.set(family, [])
+    if (f.name) familyFlowers.get(family).push(f.name)
+  }
+  const qNoFlower = q.endsWith("花") ? q.slice(0, -1) : q
+  return (family) => {
+    if (!q) return true
+    const names = [family, ...(familyFlowers.get(family) || [])]
+    const keys = qNoFlower && qNoFlower !== q ? [q, qNoFlower] : [q]
+    for (const key of keys) {
+      if (names.some((name) => norm(name).includes(key))) return true
+    }
+    if (q.length >= 4) {
+      for (const name of names) {
+        const n = norm(name)
+        if (n && editDistance(q, n) <= 2) return true
+      }
+    }
+    return false
+  }
+}
+
 /** 精确名 → 条目（懒构建） */
 function indexOf(list, key = "name") {
   const map = new Map()
@@ -110,11 +154,11 @@ export function flowerCrossbreeds(name) {
  * @param {string} familyQuery 花系关键词，为空返回全部花系
  */
 export function flowerChart(familyQuery = "") {
-  const q = norm(familyQuery)
+  const matchFamily = familyMatcher(familyQuery)
   const map = new Map()
   for (const c of crossbreed()) {
     const family = String(c.family || "其他").trim() || "其他"
-    if (q && !norm(family).includes(q)) continue
+    if (!matchFamily(family)) continue
     if (!map.has(family)) map.set(family, { family, flowers: new Set(), recipes: [] })
     map.get(family).recipes.push({ ...c })
   }
@@ -138,6 +182,22 @@ export function flowerChart(familyQuery = "") {
       })
     }))
     .sort((a, b) => a.family.localeCompare(b.family, "zh-CN"))
+}
+
+/** 查询花系本身，即使该花系没有杂交配方 */
+export function flowerFamily(familyQuery = "") {
+  const matchFamily = familyMatcher(familyQuery)
+  const families = [...new Set([
+    ...flowers().map((f) => String(f.family || "").trim()),
+    ...crossbreed().map((c) => String(c.family || "").trim())
+  ])].filter(Boolean)
+  const family = families.find(matchFamily)
+  if (!family) return null
+  return {
+    family,
+    flowers: flowers().filter((f) => String(f.family || "").trim() === family),
+    recipes: crossbreed().filter((c) => String(c.family || "").trim() === family)
+  }
 }
 export function crops() {
   return (load("crops")?.crops || []).map((c) => ({
