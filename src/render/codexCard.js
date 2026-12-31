@@ -81,15 +81,14 @@ const DETAIL_CSS = `
 .ft-wrap{margin-top:8px;overflow:hidden}
 .ft-canvas{position:relative;margin:0 auto}
 .ft-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-.ft-node{position:absolute;display:flex;align-items:center;gap:11px;padding:0 18px;border-radius:30px;height:78px;
+.ft-node{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:12px 18px 10px;border-radius:36px;height:204px;
   background:var(--cream);border:2px solid rgba(185,174,134,.38);box-shadow:0 2px 6px rgba(112,94,53,.06);
-  box-sizing:border-box;font-size:36px;font-weight:800;color:var(--ink);white-space:nowrap}
+  box-sizing:border-box;font-size:40px;font-weight:800;color:var(--ink);white-space:nowrap}
 .ft-node.is-focus{border-color:#d6ad35;background:#fff5cf;box-shadow:0 0 0 3px rgba(214,173,53,.16),0 2px 6px rgba(112,94,53,.08)}
 .ft-node.is-stub{border-style:dashed;opacity:.82}
-.ft-ic{width:62px;height:62px;border-radius:50%;background:#f1edda;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;padding:5px;font-size:36px}
+.ft-ic{width:124px;height:124px;border-radius:50%;background:#f1edda;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;padding:6px;font-size:48px;border:4px solid rgba(255,255,255,.55);box-sizing:border-box}
 .ft-ic img{width:100%;height:100%;object-fit:contain}
-.ft-dot{width:12px;height:12px;border-radius:50%;flex:none}
-.ft-nm{overflow:hidden;text-overflow:ellipsis}
+.ft-nm{overflow:hidden;text-overflow:ellipsis;line-height:1.1;text-align:center;max-width:100%}
 .ft-legend{display:flex;flex-wrap:wrap;gap:16px;margin:2px 0 12px;font-size:26px;font-weight:700;color:#8b8069}
 .ft-legend .lg{display:inline-flex;align-items:center;gap:8px}
 .ft-legend .ln{display:inline-block;width:30px;height:6px;border-radius:6px}
@@ -209,14 +208,15 @@ export function renderFlowerTree(tree, meta = {}, { focus = "" } = {}) {
   const nodes = tree?.nodes || []
   const edges = tree?.edges || []
   if (!nodes.length) return ""
-  const NODE_H = 78
+  const NODE_H = 204
+  const ICON_CENTER = 74
   const COL_GAP = 50
-  const ROW = 108
+  const ROW = 240
   const PAD_X = 18
   const PAD_Y = 18
   const sizes = new Map()
   for (const n of nodes) {
-    const w = Math.max(160, 136 + treeTextWidth(n.color, 36))
+    const w = Math.max(160, treeTextWidth(n.color, 40) + 36)
     sizes.set(n.key, { w, h: NODE_H })
   }
   const colCount = Math.max(...nodes.map((n) => n.col)) + 1
@@ -233,11 +233,11 @@ export function renderFlowerTree(tree, meta = {}, { focus = "" } = {}) {
   const placed = nodes.map((n) => {
     const s = sizes.get(n.key)
     const cx = colLeft[n.col] + colWidth[n.col] / 2
-    const cy = PAD_Y + NODE_H / 2 + n.row * ROW
+    const cy = PAD_Y + ICON_CENTER + n.row * ROW
     return { node: n, w: s.w, h: s.h, cx, cy, left: cx - s.w / 2, right: cx + s.w / 2 }
   })
   const byKey = new Map(placed.map((p) => [p.node.key, p]))
-  const maxBottom = Math.max(...placed.map((p) => p.cy + p.h / 2))
+  const maxBottom = Math.max(...placed.map((p) => p.cy - ICON_CENTER + NODE_H))
   const height = Math.ceil(maxBottom + PAD_Y)
   const byRecipe = new Map()
   for (const e of edges) {
@@ -271,9 +271,8 @@ export function renderFlowerTree(tree, meta = {}, { focus = "" } = {}) {
       const cls = ["ft-node", n.kind === "stub" ? "is-stub" : "", focus && normName(n.color) === normName(focus) ? "is-focus" : ""]
         .filter(Boolean)
         .join(" ")
-      return `<div class="${cls}" style="left:${left.toFixed(1)}px;top:${(cy - NODE_H / 2).toFixed(1)}px">
-        <span class="ft-ic">${icon ? `<img src="${icon}" alt="">` : "🌸"}</span>
-        <span class="ft-dot" style="background:${qColor}"></span>
+      return `<div class="${cls}" style="left:${left.toFixed(1)}px;top:${(cy - ICON_CENTER).toFixed(1)}px">
+        <span class="ft-ic" style="background:${qColor}">${icon ? `<img src="${icon}" alt="">` : "🌸"}</span>
         <span class="ft-nm">${esc(n.color)}</span>
       </div>`
     })
