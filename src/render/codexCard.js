@@ -110,6 +110,7 @@ const DETAIL_CSS = `
 .ing{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .ing .it{border-radius:22px;padding:14px 22px;font-size:26px;font-weight:800;color:#fff;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(79,68,56,.12);display:inline-flex;align-items:center}
+.kv .v .q{font-size:22px;font-weight:800;padding:4px 14px;border-radius:16px;line-height:1.2}
 .kv .v .ficon{display:inline-flex;align-items:center;gap:8px;margin:0 2px;vertical-align:middle}
 .kv .v .ficon img{width:56px;height:56px;border-radius:14px;object-fit:contain;background:#f1edda;padding:3px}
 .ing .it .chip-ic{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.35);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none;padding:4px;margin-right:12px}
@@ -234,6 +235,15 @@ function collectDetailFields(type, entry, extra = {}) {
   return fields
 }
 
+
+/** 品质字段统一用底色徽章 */
+function renderFieldValue(key, value) {
+  if (/品质/.test(String(key || ""))) {
+    const q = qualityInfo(value)
+    if (q) return `<span class="q" style="background:${q.color};color:${q.fg}">${esc(q.label)}</span>`
+  }
+  return renderValueWithIcons(value)
+}
 
 const TREE_LINE_COLOR = {
   C: "#9a9077", common: "#9a9077", normal: "#9a9077", white: "#9a9077", 白色: "#9a9077", 普通: "#9a9077",
@@ -382,7 +392,7 @@ export function codexDetail(type, entry, extra = {}) {
   const fields = collectDetailFields(type, entry, extra)
 
   const kvHtml = fields
-    .map(([k, v]) => `<div class="kv"><span class="k">${esc(k)}</span><span class="v">${renderValueWithIcons(v)}</span></div>`)
+    .map(([k, v]) => `<div class="kv"><span class="k">${esc(k)}</span><span class="v">${renderFieldValue(k, v)}</span></div>`)
     .join("")
 
   const ingHtml = type === "recipe" && Array.isArray(entry.ingredients)

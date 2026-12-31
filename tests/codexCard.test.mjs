@@ -167,3 +167,10 @@ test("neighbor detail indexes gift item icons", () => {
   assert.match(html, /class="ficon"/)
   assert.match(html, /桃林侠风木人桩/)
 })
+
+
+test("detail quality fields use quality background badge", () => {
+  const item = listBy("catalog")[0]
+  const html = codexDetail("catalog", item, extraFields("catalog", item))
+  assert.match(html, /class="kv"[\s\S]*?class="q"/)
+})
