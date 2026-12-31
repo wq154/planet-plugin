@@ -85,4 +85,7 @@ test("flower detail shows all family colors in one row", () => {
   assert.equal((html.match(/class="fc-item"/g) || []).length, 8)
   assert.match(html, /大花马齿苋 ×8/)
   assert.match(html, /class="fc-ic" style="background:/)
+  const names = [...html.matchAll(/class="fc-nm">([^<]+)</g)].map((m) => m[1])
+  assert.equal(group.meta[names[0]].grade, "C")
+  assert.equal(group.meta[names[names.length - 1]].grade, "S")
 })

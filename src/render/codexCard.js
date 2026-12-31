@@ -198,6 +198,17 @@ const TREE_LINE_COLOR = {
   幻彩: "#c76fb0"
 }
 const TREE_LEGEND = { C: "白色", B: "蓝色", A: "紫色", S: "金色" }
+const TREE_GRADE_ORDER = {
+  C: 0, common: 0, normal: 0, white: 0, 白色: 0, 普通: 0,
+  B: 1, blue: 1, 蓝色: 1,
+  A: 2, purple: 2, 紫色: 2,
+  S: 3, gold: 3, 金色: 3,
+  幻彩: 4
+}
+function treeGradeRank(grade) {
+  const g = String(grade || "").trim()
+  return Object.hasOwn(TREE_GRADE_ORDER, g) ? TREE_GRADE_ORDER[g] : 9
+}
 
 function treeTextWidth(text, fontSize = 17) {
   let w = 0
@@ -352,8 +363,15 @@ export function codexDetail(type, entry, extra = {}) {
   const flowerTreeHtml = flowerTree
     ? `<div class="panel deco"><div class="sec-title">杂交图</div>${renderFlowerTree(flowerTree, extra.meta || {}, { focus: entry.name })}</div>`
     : ""
-  const flowerColorsHtml = type === "flower" && Array.isArray(extra.familyFlowers) && extra.familyFlowers.length
-    ? `<div class="panel deco"><div class="sec-title">${esc(extra.family || "花色")} ×${extra.familyFlowers.length}</div><div class="flower-row">${extra.familyFlowers
+  const sortedFamilyFlowers = type === "flower" && Array.isArray(extra.familyFlowers)
+    ? [...extra.familyFlowers].sort((a, b) => {
+        const ra = treeGradeRank(extra.meta?.[a]?.grade)
+        const rb = treeGradeRank(extra.meta?.[b]?.grade)
+        return ra - rb || String(a).localeCompare(String(b), "zh-CN")
+      })
+    : []
+  const flowerColorsHtml = type === "flower" && sortedFamilyFlowers.length
+    ? `<div class="panel deco"><div class="sec-title">${esc(extra.family || "花色")} ×${sortedFamilyFlowers.length}</div><div class="flower-row">${sortedFamilyFlowers
         .map((name) => {
           const info = extra.meta?.[name] || {}
           const qColor = TREE_LINE_COLOR[String(info.grade || "").trim()] || "#9a9077"
