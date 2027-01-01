@@ -286,6 +286,23 @@ function matchInGroups(groups, q) {
       if (q.includes(k)) return { type, entry: v, fuzzy: true }
     }
   }
+  // 4) 少量错字：长词允许 2 个字误差，3~4 字允许 1 个
+  if (q.length >= 3) {
+    const max = q.length >= 5 ? 2 : 1
+    let best = null
+    let bestD = max + 1
+    for (const [type, map] of groups) {
+      for (const [k, v] of map) {
+        if (!k || Math.abs(k.length - q.length) > max) continue
+        const d = editDistance(q, k)
+        if (d < bestD) {
+          bestD = d
+          best = { type, entry: v, fuzzy: true }
+        }
+      }
+    }
+    if (best) return best
+  }
   return null
 }
 

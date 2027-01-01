@@ -182,3 +182,12 @@ test("findRecipeByName tolerates common typos", () => {
   assert.ok(hit)
   assert.equal(hit.entry.name, "无限卷心暖汤锅")
 })
+
+
+test("all codex types tolerate one-character typos", () => {
+  assert.equal(findByType("creature", "三色锦锂")?.entry?.name, "三色锦鲤")
+  assert.equal(findByType("crop", "卷心采")?.entry?.name, "卷心菜")
+  assert.equal(findByType("flower", "白矮千牛")?.entry?.name, "白矮牵牛")
+  assert.equal(findByType("catalog", "寻梦星团长法")?.entry?.name, "寻梦星团长发")
+  assert.equal(findByType("recipe", "无限卷芯暖汤锅")?.entry?.name, "无限卷心暖汤锅")
+})
