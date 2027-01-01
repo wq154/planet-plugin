@@ -4,7 +4,8 @@ import {
   findByType,
   flowerCrossbreeds,
   listBy,
-  allRecipes
+  allRecipes,
+  findRecipeByName
 } from "../src/codex/store.js"
 import { extraFields, mpReady } from "../src/starvale/store.js"
 import { codexDetail, codexList, codexText } from "../src/render/codexCard.js"
@@ -173,4 +174,11 @@ test("detail quality fields use quality background badge", () => {
   const item = listBy("catalog")[0]
   const html = codexDetail("catalog", item, extraFields("catalog", item))
   assert.match(html, /class="kv"[\s\S]*?class="q"/)
+})
+
+
+test("findRecipeByName tolerates common typos", () => {
+  const hit = findRecipeByName("无限卷芯暖汤锅")
+  assert.ok(hit)
+  assert.equal(hit.entry.name, "无限卷心暖汤锅")
 })

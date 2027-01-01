@@ -6,7 +6,7 @@ import { buildFlowerTree } from "../src/codex/flowerTree.js"
 import { isExpired } from "../src/site/time.js"
 import {
   findAny, findByType, findIsland, findIslandsBySpecialty,
-  flowerCrossbreeds, flowerChart as buildFlowerChart, flowerFamily, listBy, allRecipes, neighbors, islandRegions, allCodes, codeInstructions
+  flowerCrossbreeds, flowerChart as buildFlowerChart, flowerFamily, findRecipeByName, listBy, allRecipes, neighbors, islandRegions, allCodes, codeInstructions
 } from "../src/codex/store.js"
 
 function extraFor(type, entry) {
@@ -202,13 +202,13 @@ export class Codex extends PlanetApp {
     if (!this.enabled) return false
     const q = (this.match(e, rule("菜谱\\s+(.+)$"))?.[1] || "").trim()
     const all = allRecipes()
-    // 先按菜名，再按食材反查
-    const byName = all.find((r) => r.name === q) || all.find((r) => String(r.name || "").includes(q))
+    // 先按菜名（含错字容错），再按食材反查
+    const byName = findRecipeByName(q)
     if (byName) {
-      const extra = extraFor("recipe", byName)
-      return this.sendCard(e, codexDetail("recipe", byName, extra), {
+      const extra = extraFor("recipe", byName.entry)
+      return this.sendCard(e, codexDetail("recipe", byName.entry, extra), {
         tag: "codex-recipe",
-        text: codexText("recipe", byName, extra)
+        text: codexText("recipe", byName.entry, extra)
       })
     }
     const byIng = all.filter((r) =>

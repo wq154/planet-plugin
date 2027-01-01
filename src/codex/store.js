@@ -131,6 +131,31 @@ export function allRecipes() {
 export function neighbors() {
   return load("neighbors")?.items || []
 }
+
+/** 按菜名查菜谱：先精确/包含，再容忍少量错字 */
+export function findRecipeByName(query) {
+  const q = norm(query)
+  if (!q) return null
+  const all = allRecipes()
+  const exact = all.find((r) => norm(r.name) === q)
+  if (exact) return { entry: exact, how: "exact" }
+  const partial = all.find((r) => norm(r.name).includes(q))
+  if (partial) return { entry: partial, how: "partial" }
+  if (q.length >= 4) {
+    let best = null
+    let bestD = 99
+    for (const r of all) {
+      const n = norm(r.name)
+      const d = editDistance(q, n)
+      if (d < bestD) {
+        bestD = d
+        best = r
+      }
+    }
+    if (best && bestD <= 2) return { entry: best, how: "fuzzy" }
+  }
+  return null
+}
 export function flowers() {
   return load("flowers")?.flowers || []
 }
