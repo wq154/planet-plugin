@@ -287,7 +287,7 @@ function matchInGroups(groups, q) {
     }
   }
   // 4) 少量错字：长词允许 2 个字误差，3~4 字允许 1 个
-  if (q.length >= 3) {
+  if (q.length >= 2) {
     const max = q.length >= 5 ? 2 : 1
     let best = null
     let bestD = max + 1
