@@ -76,6 +76,7 @@ export class Community extends PlanetApp {
       ]
     })
     this._uploadChecking = false
+    this._uploadCooldown = new Map()
   }
 
   qq(e) {
@@ -519,17 +520,27 @@ export class Community extends PlanetApp {
   }
 
   /**
-   * 每分钟检查一次开启上传的账号：官方货架新增商品就自动提交。
-   * 用星码 + 商品名记录已上传项，避免重复刷接口。
+   * 检查上传账号：默认只传有变化的内容；立即上传时强制发布当前整板。
+   * @param {boolean} force 忽略上传总开关
+   * @param {string|null} onlyQq 只检查指定 QQ
+   * @param {boolean} forcePublish 忽略已发布签名，强制重发
    */
-  async checkUploadChanges(force = false) {
-    if (this._uploadChecking) return
+  async checkUploadChanges(force = false, onlyQq = null, forcePublish = false) {
+    if (this._uploadChecking) return null
     const db = loadSettings()
-    if (!db.upload && !force) return
+    if (!db.upload && !force) return []
     this._uploadChecking = true
+    const results = []
     try {
       let users = { ...(db.uploadUsers || {}) }
-      if (!Object.keys(users).length) {
+      if (onlyQq) {
+        const qq = String(onlyQq)
+        if (!users[qq]) {
+          const rec = this.readStarCodeBindings().find((x) => x.qq === qq)
+          if (rec) users[qq] = { starCode: rec.starCode, uid: rec.uid, gameName: rec.gameName }
+        }
+        users = users[qq] ? { [qq]: users[qq] } : {}
+      } else if (!Object.keys(users).length) {
         for (const rec of this.readStarCodeBindings()) {
           users[rec.qq] = { starCode: rec.starCode, uid: rec.uid, gameName: rec.gameName }
         }
@@ -540,11 +551,21 @@ export class Community extends PlanetApp {
       }
 
       for (const [qq, info] of Object.entries(users)) {
+        if (!forcePublish && (this._uploadCooldown?.get(qq) || 0) > Date.now()) continue
+        const result = { qq, ok: 0, fail: 0, already: 0, errors: [], auth: false }
         try {
           const acc = await resolveHygAccount(qq)
-          if (!acc) continue
+          if (!acc) {
+            result.errors.push("未绑定可用账号")
+            results.push(result)
+            continue
+          }
           let token = await getHygToken(acc.ck, acc.uid, acc.region)
-          if (!token) continue
+          if (!token) {
+            result.errors.push("登录态获取失败")
+            results.push(result)
+            continue
+          }
           let home
           try {
             home = await fetchMarketHome(token)
@@ -559,10 +580,17 @@ export class Community extends PlanetApp {
           const goods = (home.goods || []).filter((g) => g?.name)
           const crops = home.crops || []
           const seeds = home.seeds || []
-          if (!goods.length && !crops.length && !seeds.length) continue
+          if (!goods.length && !crops.length && !seeds.length) {
+            results.push(result)
+            continue
+          }
 
           const starCode = String(info?.starCode || home.visitCode || "").toUpperCase()
-          if (!starCode) continue
+          if (!starCode) {
+            result.errors.push("缺少星空码")
+            results.push(result)
+            continue
+          }
           const state = db.uploadState?.[starCode] || {}
           let stateDirty = false
           const idt = {
@@ -574,14 +602,27 @@ export class Community extends PlanetApp {
           // 米游社官方好星友市集：整板上架（菜价 / 种子 / 格连商店）
           const withVisit = Boolean(home.visitAvailable && home.visitCode)
           const publishOfficial = async (key, signature, run, label) => {
-            if (state[key] === signature) return
+            if (!forcePublish && state[key] === signature) return
             try {
               await run()
               state[key] = signature
               stateDirty = true
+              result.ok++
               globalThis.logger?.mark?.(`[星布谷地] 米游社${label}已发布：${starCode}`)
             } catch (err) {
-              globalThis.logger?.warn?.(`[星布谷地] 米游社${label}发布失败：${err?.message || err}`)
+              const reason = err?.message || String(err)
+              if (/本时段已发布过/.test(reason)) {
+                state[key] = signature
+                stateDirty = true
+                result.ok++
+                result.already++
+                globalThis.logger?.mark?.(`[星布谷地] 米游社${label}本时段已发布过：${starCode}`)
+                return
+              }
+              result.fail++
+              result.errors.push(`${label}：${reason}`)
+              globalThis.logger?.warn?.(`[星布谷地] 米游社${label}发布失败：${starCode}：${reason}`)
+              if (/请登录|登录游戏|登录态|未登录/.test(reason)) result.auth = true
             }
           }
           await publishOfficial(
@@ -630,12 +671,22 @@ export class Community extends PlanetApp {
             saveSettings(db)
           }
         } catch (err) {
+          result.fail++
+          result.errors.push(String(err?.message || err))
           globalThis.logger?.warn?.(`[星布谷地] 货架变动检查失败：${qq}：${err?.message || err}`)
         }
+        if (result.auth && !forcePublish) {
+          this._uploadCooldown.set(qq, Date.now() + 10 * 60 * 1000)
+          globalThis.logger?.warn?.(`[星布谷地] ${info?.gameName || qq} 米游社登录态失效，10 分钟后再试`)
+        } else if (!result.fail) {
+          this._uploadCooldown?.delete(qq)
+        }
+        results.push(result)
       }
     } finally {
       this._uploadChecking = false
     }
+    return results
   }
 
   /** 后台把新增商品上传到公开站（p上传数据 开启时） */
@@ -689,11 +740,20 @@ export class Community extends PlanetApp {
     if (arg === "立即上传") {
       const idt = await this.identity(e)
       if (!idt) return this.needStarCode(e)
-      this.registerUploadUser(this.qq(e), idt)
-      this.checkUploadChanges(true).catch((err) =>
-        globalThis.logger?.warn?.(`[星布谷地] 立即上传失败：${err?.message || err}`)
-      )
-      return e.reply("正在检查官方货架，并同步到米游社好星友市集…", false, { at: false })
+      const qq = this.qq(e)
+      this.registerUploadUser(qq, idt)
+      const results = await this.checkUploadChanges(true, qq, true)
+      if (!results) return e.reply("正在检查中，请稍后再试。", false, { at: false })
+      const r = results.find((x) => x.qq === qq)
+      if (!r) return e.reply("没有找到可上传的账号。", false, { at: false })
+      if (!r.ok && !r.fail) {
+        return e.reply("已检查：当前没有需要上传的菜价、种子或格连商店内容。", false, { at: false })
+      }
+      const lines = [
+        `立即上传完成：成功 ${r.ok} 项${r.already ? `（其中 ${r.already} 项本时段已发布过）` : ""}${r.fail ? `，失败 ${r.fail} 项` : ""}。`
+      ]
+      if (r.errors.length) lines.push(...r.errors.slice(0, 3))
+      return e.reply(lines.join("\n"), false, { at: false })
     }
 
     // p上传数据 上传 / 上传全部：立即把本地识别到的自己的商品传到公开站
